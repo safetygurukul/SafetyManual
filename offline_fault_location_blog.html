@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ऑफलाइन फॉल्ट लोकेशन एवं सिग्नेचर एनालिसिस | CEA Safety Manual | Thermal Power Plant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0f1e;
+  --paper: #f5f0e8;
+  --accent1: #c0392b;
+  --accent2: #e67e22;
+  --accent3: #2980b9;
+  --accent4: #27ae60;
+  --gold: #f39c12;
+  --steel: #34495e;
+  --steel-light: #5d7083;
+  --bg-dark: #111827;
+  --bg-card: #ffffff;
+  --bg-alt: #f8f6f0;
+  --shadow: 0 4px 24px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+  --border: #ddd8cc;
+  --mono: 'Space Mono', monospace;
+  --hindi: 'Noto Sans Devanagari', sans-serif;
+  --display: 'Rajdhani', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--hindi);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.header-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(192,57,43,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192,57,43,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.header-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,57,43,0.18) 0%, transparent 70%);
+  top: -200px; right: -100px;
+  pointer-events: none;
+}
+
+.header-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 56px 28px 48px;
+  position: relative; z-index: 2;
+}
+
+.header-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 24px; flex-wrap: wrap;
+}
+
+.pill {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 3px;
+}
+.pill-red   { background: var(--accent1); color: #fff; }
+.pill-blue  { background: var(--accent3); color: #fff; }
+.pill-green { background: var(--accent4); color: #fff; }
+.pill-gold  { background: var(--gold); color: var(--ink); }
+.pill-outline { border: 1.5px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.65); }
+
+.header-title {
+  font-family: var(--hindi);
+  font-size: clamp(1.65rem, 4.5vw, 3rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+.header-title .hl { color: #f39c12; }
+
+.header-subtitle {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.5px;
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+.header-stats {
+  display: flex; gap: 32px; flex-wrap: wrap;
+}
+.hstat {
+  display: flex; flex-direction: column;
+}
+.hstat-num {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.hstat-lbl {
+  font-family: var(--display);
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.header-divider {
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent1) 0%, var(--gold) 40%, var(--accent3) 100%);
+}
+
+/* ─── NAV ─── */
+.sticky-nav {
+  background: var(--bg-dark);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky; top: 0; z-index: 200;
+}
+.nav-scroll {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-scroll::-webkit-scrollbar { display: none; }
+.nav-tab {
+  padding: 14px 22px;
+  font-family: var(--display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  border: none;
+  background: none;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.nav-tab:hover { color: rgba(255,255,255,0.8); }
+.nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ─── LAYOUT ─── */
+.page-body {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 32px;
+  align-items: start;
+}
+@media(max-width:920px) {
+  .page-body { grid-template-columns: 1fr; }
+  .sidebar { order: -1; }
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent1), var(--gold));
+}
+.card.blue::before { background: linear-gradient(90deg, var(--accent3), #6dd5fa); }
+.card.green::before { background: linear-gradient(90deg, var(--accent4), #a8edea); }
+.card.gold::before { background: linear-gradient(90deg, var(--gold), #f5a623); }
+.card.steel::before { background: linear-gradient(90deg, var(--steel), var(--steel-light)); }
+
+.card-title {
+  font-family: var(--hindi);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-title .icon { font-size: 1.4rem; }
+
+.card p { color: var(--steel); font-size: 0.94rem; margin-bottom: 12px; }
+
+.card h3 {
+  font-family: var(--hindi);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 20px 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--gold);
+}
+
+/* ─── CALLOUTS ─── */
+.callout {
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.callout-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+.callout.danger { background: #fdf2f2; border: 1px solid #f5c6c6; color: #7b1a1a; }
+.callout.warning { background: #fffbee; border: 1px solid #f6e09a; color: #7d5a00; }
+.callout.info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a5f; }
+.callout.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+.callout.tip { background: #fdf4ff; border: 1px solid #e9d5ff; color: #581c87; }
+
+/* ─── LISTS ─── */
+.check-list { list-style: none; padding: 0; }
+.check-list li {
+  padding: 8px 0 8px 32px;
+  position: relative;
+  color: var(--steel);
+  font-size: 0.92rem;
+  border-bottom: 1px solid #f0ede8;
+}
+.check-list li::before {
+  content: '✓';
+  position: absolute; left: 0;
+  color: var(--accent4); font-weight: 800;
+  background: #f0fdf4;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; top: 10px;
+  line-height: 22px; text-align: center;
+}
+
+.cross-list { list-style: none; padding: 0; }
+.cross-list li {
+  padding: 8px 0 8px 32px;
+  position: relative;
+  color: var(--steel);
+  font-size: 0.92rem;
+  border-bottom: 1px solid #fdf2f2;
+}
+.cross-list li::before {
+  content: '✗';
+  position: absolute; left: 0;
+  color: var(--accent1);
+  font-weight: 800;
+  background: #fdf2f2;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; top: 10px;
+  line-height: 22px; text-align: center;
+}
+
+.num-list { list-style: none; padding: 0; counter-reset: n; }
+.num-list li {
+  padding: 10px 0 10px 44px;
+  position: relative;
+  color: var(--steel);
+  font-size: 0.92rem;
+  border-bottom: 1px solid #f0ede8;
+  counter-increment: n;
+}
+.num-list li::before {
+  content: counter(n);
+  position: absolute; left: 0; top: 8px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: var(--mono);
+  display: flex; align-items: center; justify-content: center;
+  line-height: 28px; text-align: center;
+}
+
+/* ─── TABLE ─── */
+.table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 6px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+thead tr { background: var(--bg-dark); }
+th {
+  padding: 12px 16px;
+  color: var(--gold);
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: left;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+td { padding: 10px 16px; border-bottom: 1px solid var(--border); color: var(--steel); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #faf9f7; }
+tr:hover td { background: #eff6ff; }
+
+/* ─── GRID CARDS ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 14px 0; }
+@media(max-width:680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+.mini-card {
+  background: var(--bg-alt);
+  border-radius: 8px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.mini-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.mini-card .mc-icon { font-size: 1.8rem; margin-bottom: 10px; }
+.mini-card h4 {
+  font-family: var(--hindi);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.mini-card p { font-size: 0.82rem; color: var(--steel-light); margin: 0; }
+
+/* ─── STEP FLOW ─── */
+.steps { display: flex; flex-direction: column; }
+.step {
+  display: flex; gap: 16px;
+  padding-bottom: 24px;
+  position: relative;
+}
+.step::after {
+  content: '';
+  position: absolute;
+  left: 19px; top: 42px;
+  bottom: 0; width: 2px;
+  background: linear-gradient(180deg, var(--border), transparent);
+}
+.step:last-child::after { display: none; }
+.step-num {
+  width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.step-body h4 {
+  font-family: var(--hindi);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.step-body p { font-size: 0.86rem; color: var(--steel-light); margin: 0; }
+
+/* ─── BADGE TAGS ─── */
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+.tag-red { background: #fdf2f2; color: var(--accent1); border: 1px solid #f5c6c6; }
+.tag-blue { background: #eff6ff; color: var(--accent3); border: 1px solid #bfdbfe; }
+.tag-green { background: #f0fdf4; color: var(--accent4); border: 1px solid #bbf7d0; }
+.tag-gold { background: #fffbee; color: #92570a; border: 1px solid #f6d860; }
+
+/* ─── HIGHLIGHT BOX ─── */
+.highlight-box {
+  background: linear-gradient(135deg, #0a0f1e 0%, #1a2744 100%);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 16px 0;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.highlight-box::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(243,156,18,0.08);
+}
+.highlight-box .hb-title {
+  font-family: var(--display);
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.highlight-box p { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin: 0; line-height: 1.75; }
+
+/* ─── KV BOXES ─── */
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px,1fr));
+  gap: 12px; margin: 16px 0;
+}
+.kv-box {
+  background: var(--bg-dark);
+  border-radius: 8px;
+  padding: 16px 12px;
+  text-align: center;
+}
+.kv-val {
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.kv-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 4px; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ─── SIDEBAR ─── */
+.sidebar { position: sticky; top: 60px; }
+.sb-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.sb-card h3 {
+  font-family: var(--display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--steel-light);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.toc-item {
+  padding: 8px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--steel);
+  margin-bottom: 3px;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--hindi);
+}
+.toc-item:hover { background: var(--bg-alt); }
+.toc-item.active { background: var(--bg-dark); color: var(--gold); font-weight: 600; }
+
+.stat-box {
+  background: var(--bg-alt);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 12px;
+  border: 1px solid var(--border);
+}
+.stat-n {
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent1);
+  min-width: 48px;
+}
+.stat-l { font-size: 0.76rem; color: var(--steel-light); line-height: 1.4; }
+
+.sb-dark {
+  background: var(--bg-dark);
+  border: none;
+}
+.sb-dark h3 { color: rgba(255,255,255,0.4); border-bottom-color: rgba(255,255,255,0.08); }
+.sb-ref-item {
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.55);
+  font-family: var(--display);
+  letter-spacing: 0.3px;
+}
+.sb-ref-item:last-child { border-bottom: none; }
+
+/* ─── QUIZ ─── */
+.quiz-wrap { max-width: 720px; }
+.progress-bar-bg {
+  background: #e8e3da;
+  border-radius: 99px;
+  height: 6px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent3), var(--accent4));
+  border-radius: 99px;
+  transition: width 0.6s ease;
+}
+.q-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.q-label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent1);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.q-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+.opt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 18px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: var(--hindi);
+  color: var(--steel);
+  margin-bottom: 10px;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 12px;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--accent3); background: #eff6ff; color: var(--ink); }
+.opt-btn.correct { border-color: var(--accent4); background: #f0fdf4; color: var(--accent4); font-weight: 600; }
+.opt-btn.wrong { border-color: var(--accent1); background: #fdf2f2; color: var(--accent1); }
+.opt-letter {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--bg-alt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 700; flex-shrink: 0;
+  font-family: var(--mono);
+  border: 1px solid var(--border);
+}
+.opt-btn.correct .opt-letter { background: var(--accent4); color: #fff; border-color: var(--accent4); }
+.opt-btn.wrong .opt-letter { background: var(--accent1); color: #fff; border-color: var(--accent1); }
+
+.q-exp {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-size: 0.86rem;
+  color: #14532d;
+  display: none;
+  line-height: 1.7;
+}
+.q-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 16px;
+}
+.q-count {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--steel-light);
+}
+.btn-main {
+  padding: 12px 28px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: var(--hindi);
+  font-weight: 700;
+  transition: all 0.2s;
+}
+.btn-dark { background: var(--bg-dark); color: var(--gold); }
+.btn-dark:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+.btn-red { background: var(--accent1); color: #fff; }
+.btn-red:hover { background: #a93226; transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 2px solid var(--ink); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+.name-field {
+  padding: 13px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: var(--hindi);
+  color: var(--ink);
+  width: 100%;
+  max-width: 360px;
+  display: block;
+  margin: 12px auto;
+  background: #fff;
+  transition: border 0.2s;
+}
+.name-field:focus { outline: none; border-color: var(--accent3); }
+
+/* ─── SCORE / CERT ─── */
+.result-wrap { max-width: 720px; }
+.score-panel {
+  background: var(--bg-dark);
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.score-panel::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243,156,18,0.12) 0%, transparent 70%);
+  top: -150px; left: 50%; transform: translateX(-50%);
+}
+.score-big {
+  font-family: var(--mono);
+  font-size: 5.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  position: relative;
+}
+.score-msg { font-size: 1.15rem; font-weight: 700; color: #fff; margin: 12px 0 6px; }
+.score-sub { font-size: 0.88rem; color: rgba(255,255,255,0.5); font-family: var(--display); }
+
+.certificate {
+  background: #fff;
+  border-radius: 8px;
+  border: 3px solid var(--gold);
+  padding: 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.cert-bg-text {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 9rem;
+  font-weight: 700;
+  color: rgba(192,57,43,0.04);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.cert-inner {
+  border: 1.5px solid var(--gold);
+  border-radius: 6px;
+  padding: 36px;
+  position: relative;
+}
+.cert-logo { font-size: 3rem; margin-bottom: 6px; }
+.cert-org {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--steel-light);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.cert-title-main {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bg-dark);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.cert-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 18px 0;
+}
+.cert-presented { font-size: 0.82rem; color: var(--steel-light); margin-bottom: 8px; }
+.cert-name-display {
+  font-family: var(--hindi);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent1);
+  margin-bottom: 8px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+  display: inline-block;
+  min-width: 200px;
+}
+.cert-desc { font-size: 0.85rem; color: var(--steel); line-height: 1.7; margin: 14px 0; }
+.cert-score-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--bg-dark);
+  margin: 12px auto;
+}
+.cert-score-num { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+.cert-score-lbl { font-size: 0.55rem; color: rgba(255,255,255,0.6); font-family: var(--display); letter-spacing: 1px; text-transform: uppercase; }
+.cert-date { font-family: var(--mono); font-size: 0.72rem; color: var(--steel-light); margin-top: 18px; }
+.cert-seal { position: absolute; bottom: 50px; right: 50px; font-size: 4rem; opacity: 0.08; transform: rotate(-20deg); }
+
+/* ─── FAQ ─── */
+.faq-item {
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.faq-q {
+  padding: 18px 22px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.93rem;
+  color: var(--ink);
+  transition: background 0.2s;
+  font-family: var(--hindi);
+}
+.faq-q:hover { background: var(--bg-alt); }
+.faq-q.open { background: var(--bg-dark); color: var(--gold); }
+.faq-arrow { font-size: 1rem; transition: transform 0.3s; flex-shrink: 0; margin-left: 12px; }
+.faq-q.open .faq-arrow { transform: rotate(180deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 22px;
+  transition: max-height 0.4s ease, padding 0.3s;
+  font-size: 0.9rem;
+  color: var(--steel);
+  line-height: 1.8;
+}
+.faq-a.open { max-height: 500px; padding: 16px 22px 22px; }
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--bg-dark);
+  color: rgba(255,255,255,0.4);
+  padding: 36px 24px;
+  text-align: center;
+  margin-top: 40px;
+}
+.footer p { font-size: 0.8rem; font-family: var(--display); letter-spacing: 0.5px; margin-bottom: 6px; }
+.powered-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(192,57,43,0.35);
+}
+.powered-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(192,57,43,0.5);
+  color: #fff;
+}
+.yt-icon {
+  width: 22px; height: 22px;
+  background: #fff;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.yt-icon::after {
+  content: '';
+  border-style: solid;
+  border-width: 5px 0 5px 9px;
+  border-color: transparent transparent transparent var(--accent1);
+  margin-left: 2px;
+}
+
+/* State toggles */
+#quiz-start, #quiz-main, #quiz-result { display: none; }
+#quiz-start.show, #quiz-main.show, #quiz-result.show { display: block; }
+.cert-wrap { display: none; }
+.cert-wrap.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="header-grid-bg"></div>
+  <div class="header-glow"></div>
+  <div class="header-inner">
+    <div class="header-eyebrow">
+      <span class="pill pill-red">Safety Manual</span>
+      <span class="pill pill-blue">CEA Guidelines 2010</span>
+      <span class="pill pill-green">Thermal Power Plant</span>
+      <span class="pill pill-gold">Chapter 7</span>
+    </div>
+    <h1 class="header-title">
+      ⚡ <span class="hl">ऑफलाइन फॉल्ट लोकेशन</span> एवं<br>
+      सिग्नेचर एनालिसिस — विद्युत लाइनें
+    </h1>
+    <p class="header-subtitle">
+      Offline Fault Location &amp; Signature Analysis for Electric Lines in Thermal Power Plants
+    </p>
+    <div class="header-stats">
+      <div class="hstat">
+        <span class="hstat-num">CEA</span>
+        <span class="hstat-lbl">Reg. 2010</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">~18</span>
+        <span class="hstat-lbl">मिनट पढ़ने का समय</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">15</span>
+        <span class="hstat-lbl">क्विज़ प्रश्न</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num">IS/IEC</span>
+        <span class="hstat-lbl">मानक अनुसार</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-divider"></div>
+</header>
+
+<!-- ═══ STICKY NAV ═══ -->
+<nav class="sticky-nav">
+  <div class="nav-scroll">
+    <button class="nav-tab active" onclick="showSec('intro')">🏠 परिचय</button>
+    <button class="nav-tab" onclick="showSec('concepts')">📡 मूल अवधारणाएँ</button>
+    <button class="nav-tab" onclick="showSec('methods')">🔬 परीक्षण विधियाँ</button>
+    <button class="nav-tab" onclick="showSec('signature')">📈 सिग्नेचर एनालिसिस</button>
+    <button class="nav-tab" onclick="showSec('procedure')">📋 कार्य प्रक्रिया</button>
+    <button class="nav-tab" onclick="showSec('safety')">🦺 सुरक्षा उपाय</button>
+    <button class="nav-tab" onclick="showSec('regulations')">⚖️ CEA नियम</button>
+    <button class="nav-tab" onclick="showSec('quiz')">📝 क्विज़</button>
+    <button class="nav-tab" onclick="showSec('faq')">❓ FAQ</button>
+  </div>
+</nav>
+
+<!-- ═══ MAIN BODY ═══ -->
+<div class="page-body">
+
+<!-- ════════════════════════════
+     MAIN CONTENT
+════════════════════════════ -->
+<main>
+
+<!-- ══ INTRO ══ -->
+<div id="section-intro" class="section active">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚡</span>विषय परिचय एवं महत्व</div>
+    <p>थर्मल पावर प्लांट में विद्युत लाइनों (केबल, ओवरहेड लाइन, बस-बार, ट्रांसफॉर्मर वाइंडिंग आदि) में <strong>फॉल्ट (दोष)</strong> उत्पन्न होना एक सामान्य घटना है। जब लाइन को ऊर्जा रहित (De-energized / Offline) अवस्था में रखकर उसमें फॉल्ट की सटीक स्थिति ढूँढी जाती है, तो उसे <strong>ऑफलाइन फॉल्ट लोकेशन (Offline Fault Location)</strong> कहते हैं।</p>
+    <p><strong>सिग्नेचर एनालिसिस (Signature Analysis)</strong> वह तकनीक है जिसमें उपकरण या केबल की विद्युतीय विशेषताओं (वोल्टेज, धारा, प्रतिरोध, रिफ्लेक्शन) का माप लेकर उसे पहले से रखे गए संदर्भ (Reference/Baseline) से तुलना की जाती है। अंतर से दोष की पहचान होती है।</p>
+
+    <div class="callout danger">
+      <span class="callout-icon">⛔</span>
+      <div><strong>महत्वपूर्ण सुरक्षा चेतावनी:</strong> ऑफलाइन फॉल्ट लोकेशन तभी की जाती है जब लाइन पूरी तरह De-energized, Isolated, Earthed और Tagged हो। CEA Regulation 2010 के नियम 92 के अनुसार बिना Permit to Work के यह कार्य प्रारंभ करना दंडनीय है।</div>
+    </div>
+
+    <h3>इस मैनुअल के उद्देश्य</h3>
+    <ul class="check-list">
+      <li>ऑफलाइन फॉल्ट लोकेशन की मूल अवधारणाओं की जानकारी देना</li>
+      <li>TDR, Bridge Method, Megger, HiPot जैसी परीक्षण विधियों की व्याख्या</li>
+      <li>सिग्नेचर एनालिसिस की प्रक्रिया एवं महत्व समझाना</li>
+      <li>CEA दिशा-निर्देशों के अनुसार सुरक्षित कार्य प्रक्रिया बताना</li>
+      <li>आवश्यक PPE एवं उपकरणों की जानकारी देना</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title"><span class="icon">🔴</span>फॉल्ट के प्रकार एवं कारण</div>
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="mc-icon">⚡</div>
+        <h4>Earth Fault (भूसंपर्क दोष)</h4>
+        <p>केबल का एक या अधिक चालक पृथ्वी से संपर्क में आ जाना। सबसे सामान्य फॉल्ट।</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🔗</div>
+        <h4>Short Circuit (लघु-परिपथ)</h4>
+        <p>दो या अधिक चालकों के बीच अनजाने में विद्युत संपर्क। उच्च धारा प्रवाहित होती है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">✂️</div>
+        <h4>Open Circuit (खुला परिपथ)</h4>
+        <p>केबल का टूटना, Joint का खुलना या चालक का ऑक्सीकरण से परिपथ का टूटना।</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🌊</div>
+        <h4>Intermittent Fault (रुक-रुक कर)</h4>
+        <p>फॉल्ट कभी दिखता है, कभी नहीं। नमी, तापमान परिवर्तन से होता है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🏗️</div>
+        <h4>Mechanical Damage</h4>
+        <p>खुदाई, दबाव, कंपन या उपकरण से केबल की भौतिक क्षति।</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🌡️</div>
+        <h4>Insulation Degradation</h4>
+        <p>उम्र बढ़ने, अत्यधिक तापमान या रासायनिक प्रभाव से इंसुलेशन का कमजोर होना।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="card-title"><span class="icon">📊</span>फॉल्ट की पहचान क्यों जरूरी है?</div>
+    <div class="kv-grid">
+      <div class="kv-box"><div class="kv-val">↓90%</div><div class="kv-lbl">डाउनटाइम में कमी</div></div>
+      <div class="kv-box"><div class="kv-val">3X</div><div class="kv-lbl">उपकरण जीवनकाल</div></div>
+      <div class="kv-box"><div class="kv-val">Zero</div><div class="kv-lbl">अनुमानित खुदाई</div></div>
+      <div class="kv-box"><div class="kv-val">IS/IEC</div><div class="kv-lbl">मानक अनुपालन</div></div>
+    </div>
+    <div class="highlight-box" style="margin-top:16px">
+      <div class="hb-title">⚠️ बिना Fault Location के खुदाई का नुकसान</div>
+      <p>यदि सटीक फॉल्ट लोकेशन किए बिना केबल खोदी जाए, तो औसतन 3-5 गुना अधिक खुदाई, अनावश्यक केबल प्रतिस्थापन और अतिरिक्त डाउनटाइम होता है। सटीक फॉल्ट लोकेशन से ±1% तक सटीकता मिलती है।</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ CONCEPTS ══ -->
+<div id="section-concepts" class="section">
+
+  <div class="card blue">
+    <div class="card-title"><span class="icon">📡</span>मूल विद्युत अवधारणाएँ</div>
+    <h3>फॉल्ट प्रतिरोध (Fault Resistance)</h3>
+    <p>फॉल्ट स्थान पर चालक और पृथ्वी/दूसरे चालक के बीच का प्रतिरोध। यह फॉल्ट की गंभीरता निर्धारित करता है।</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>फॉल्ट प्रतिरोध</th><th>फॉल्ट का प्रकार</th><th>पहचान विधि</th><th>कठिनाई</th></tr></thead>
+        <tbody>
+          <tr><td>&lt; 10 Ω</td><td>Low Resistance Fault</td><td>Bridge Method, TDR</td><td><span class="tag tag-green">आसान</span></td></tr>
+          <tr><td>10Ω - 1kΩ</td><td>Medium Resistance Fault</td><td>TDR, Pre-Locate</td><td><span class="tag tag-gold">मध्यम</span></td></tr>
+          <tr><td>1kΩ - 1MΩ</td><td>High Resistance Fault</td><td>HiPot + TDR</td><td><span class="tag tag-red">कठिन</span></td></tr>
+          <tr><td>&gt; 1MΩ</td><td>Very High Resistance</td><td>Burn Down + TDR</td><td><span class="tag tag-red">अत्यंत कठिन</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>प्रसार वेग (Velocity of Propagation)</h3>
+    <p>TDR परीक्षण में सिग्नल की गति को <strong>Velocity of Propagation (VP)</strong> कहते हैं। यह केबल के Dielectric Material पर निर्भर करती है।</p>
+    <div class="callout info">
+      <span class="callout-icon">ℹ️</span>
+      <div><strong>VP फॉर्मूला:</strong> दूरी = (VP × c × t) / 2, जहाँ c = प्रकाश की गति (3×10⁸ m/s), t = Round Trip Time। XLPE केबल के लिए VP ≈ 0.6-0.7c।</div>
+    </div>
+
+    <h3>Characteristic Impedance (विशेषता प्रतिबाधा)</h3>
+    <p>केबल की विशेषता प्रतिबाधा (Z₀) TDR में reflection pattern निर्धारित करती है। इसमें असंगतता (Mismatch) होने पर reflection आता है।</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>केबल प्रकार</th><th>विशेषता प्रतिबाधा</th><th>VP</th><th>उपयोग</th></tr></thead>
+        <tbody>
+          <tr><td>XLPE 11 kV</td><td>20-40 Ω</td><td>0.65c</td><td>वितरण</td></tr>
+          <tr><td>XLPE 33 kV</td><td>15-30 Ω</td><td>0.67c</td><td>उप-ट्रांसमिशन</td></tr>
+          <tr><td>PILC 11 kV</td><td>30-50 Ω</td><td>0.50c</td><td>पुरानी लाइनें</td></tr>
+          <tr><td>Control Cable</td><td>50-120 Ω</td><td>0.60-0.70c</td><td>नियंत्रण परिपथ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><span class="icon">🔢</span>महत्वपूर्ण सूत्र एवं गणनाएँ</div>
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="mc-icon">📐</div>
+        <h4>Murray Loop Test</h4>
+        <p><strong>Lf = L × R₁ / (R₁ + R₂)</strong><br>Lf = फॉल्ट की दूरी<br>L = केबल की लंबाई<br>R₁, R₂ = Bridge readings</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">📡</div>
+        <h4>TDR Formula</h4>
+        <p><strong>d = (VP × c × t) / 2</strong><br>d = फॉल्ट दूरी (मीटर)<br>VP = Velocity Factor<br>t = Travel Time (ns)</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🔌</div>
+        <h4>Varley Loop Test</h4>
+        <p><strong>Lf = (R×L) / (2r+R)</strong><br>r = केबल का प्रतिरोध/मीटर<br>R = बाहरी प्रतिरोध<br>L = कुल केबल लंबाई</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">⚡</div>
+        <h4>Insulation Resistance</h4>
+        <p><strong>IR = V / I</strong><br>IR मान MΩ में<br>न्यूनतम: 1MΩ/kV<br>परीक्षण वोल्टेज: 500V DC</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🗺️</span>फॉल्ट लोकेशन के चरण</div>
+    <p>ऑफलाइन फॉल्ट लोकेशन तीन मुख्य चरणों में की जाती है:</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h4>प्री-लोकेशन (Pre-location)</h4>
+          <p>TDR, Bridge Method या Megger से फॉल्ट की अनुमानित दूरी ज्ञात करना। सटीकता ±2-5% होती है।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h4>रूट ट्रेसिंग (Route Tracing)</h4>
+          <p>Cable Locator से केबल का सटीक मार्ग ज़मीन पर चिह्नित करना। बिना खुदाई के रूट पता करना।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h4>पिनपॉइंटिंग (Pinpointing)</h4>
+          <p>Acoustic/Impulse Method से फॉल्ट का सटीक स्थान ±0.1m तक निर्धारित करना।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ METHODS ══ -->
+<div id="section-methods" class="section">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔬</span>परीक्षण विधियाँ — विस्तृत विवरण</div>
+
+    <h3>1. Time Domain Reflectometry (TDR)</h3>
+    <p>TDR सबसे आधुनिक एवं प्रचलित फॉल्ट लोकेशन विधि है। इसमें केबल में एक नाड़ी (Pulse) भेजी जाती है जो फॉल्ट स्थान से reflect होकर वापस आती है।</p>
+    <div class="callout info">
+      <span class="callout-icon">📡</span>
+      <div><strong>TDR सिद्धांत:</strong> भेजी गई pulse और reflected pulse के बीच का समय (t) मापकर दूरी = (VP × c × t) / 2 सूत्र से फॉल्ट की दूरी निकाली जाती है। Open Circuit पर Positive Reflection और Short Circuit पर Negative Reflection आती है।</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Reflection प्रकार</th><th>TDR Waveform</th><th>फॉल्ट का प्रकार</th></tr></thead>
+        <tbody>
+          <tr><td>Positive (+ve)</td><td>ऊपर जाती हुई pulse</td><td>Open Circuit, High Resistance Fault</td></tr>
+          <tr><td>Negative (-ve)</td><td>नीचे जाती हुई pulse</td><td>Short Circuit, Low Resistance Fault, Earth Fault</td></tr>
+          <tr><td>कोई reflection नहीं</td><td>सीधी रेखा</td><td>Matched termination (स्वस्थ केबल)</td></tr>
+          <tr><td>Multiple Reflections</td><td>कई दालें</td><td>एकाधिक दोष, केबल Joints</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2. Bridge Method (सेतु विधि)</h3>
+    <p>Murray Loop Test और Varley Loop Test इस श्रेणी की प्रमुख विधियाँ हैं।</p>
+    <div class="callout warning">
+      <span class="callout-icon">⚠️</span>
+      <div><strong>Murray Loop Test की सीमा:</strong> यह विधि केवल तब काम करती है जब फॉल्ट प्रतिरोध &lt; 1000 Ω हो। High Resistance Fault के लिए Burn Down तकनीक से पहले फॉल्ट प्रतिरोध कम करना पड़ता है।</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>विधि</th><th>फॉल्ट प्रकार</th><th>सटीकता</th><th>केबल प्रतिरोध आवश्यकता</th></tr></thead>
+        <tbody>
+          <tr><td>Murray Loop Test</td><td>Earth Fault, Short Circuit</td><td>±1-2%</td><td>ज्ञात प्रतिरोध/मीटर</td></tr>
+          <tr><td>Varley Loop Test</td><td>Earth Fault</td><td>±0.5-1%</td><td>ज्ञात प्रतिरोध/मीटर</td></tr>
+          <tr><td>Wheat Stone Bridge</td><td>Low Resistance</td><td>±0.1%</td><td>लूप प्रतिरोध</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3. Insulation Resistance (IR) Test — Megger</h3>
+    <p>Megger (Insulation Resistance Tester) से केबल के इंसुलेशन की स्थिति जाँची जाती है।</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>केबल रेटिंग</th><th>परीक्षण वोल्टेज</th><th>न्यूनतम IR मान</th><th>परिणाम</th></tr></thead>
+        <tbody>
+          <tr><td>LV (415V)</td><td>500V DC</td><td>1 MΩ</td><td>&lt;1MΩ = Replace</td></tr>
+          <tr><td>11 kV</td><td>5,000V DC</td><td>100 MΩ</td><td>&lt;100MΩ = Investigate</td></tr>
+          <tr><td>33 kV</td><td>10,000V DC</td><td>500 MΩ</td><td>&lt;500MΩ = Concern</td></tr>
+          <tr><td>66 kV+</td><td>15,000V DC</td><td>1,000 MΩ</td><td>&lt;1GΩ = Attention</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4. High Potential Test (HiPot / DC HiPot)</h3>
+    <p>केबल को उसकी Rated Voltage से अधिक DC वोल्टेज पर परखा जाता है। इससे कमजोर इंसुलेशन की पहचान होती है।</p>
+    <div class="callout danger">
+      <span class="callout-icon">☠️</span>
+      <div><strong>अत्यंत खतरनाक:</strong> HiPot Test के दौरान केबल के अन्य सिरे पर कोई भी व्यक्ति न हो। केबल के दोनों सिरों पर बैरिकेड लगाएँ। Authorized Person का Proximity Certificate अनिवार्य है।</div>
+    </div>
+
+    <h3>5. Impulse / Decay Method (Burn Down)</h3>
+    <p>High Resistance Fault को पहले High Voltage Impulse से जलाकर (Burn Down) उसका प्रतिरोध कम किया जाता है, फिर TDR/Bridge विधि से locate किया जाता है।</p>
+
+    <h3>6. Acoustic Pinpointing</h3>
+    <p>फॉल्ट स्थान पर HV Impulse देने पर ध्वनि उत्पन्न होती है जिसे Ground Microphone से सुना जाता है। ±0.1m तक सटीकता।</p>
+  </div>
+
+  <div class="card steel">
+    <div class="card-title"><span class="icon">📊</span>विधियों की तुलना</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>विधि</th><th>फॉल्ट प्रतिरोध</th><th>सटीकता</th><th>समय</th><th>लागत</th></tr></thead>
+        <tbody>
+          <tr><td>TDR</td><td>0-10 kΩ</td><td>±2-5%</td><td>कम</td><td><span class="tag tag-gold">मध्यम</span></td></tr>
+          <tr><td>Murray Loop</td><td>0-1 kΩ</td><td>±1-2%</td><td>कम</td><td><span class="tag tag-green">कम</span></td></tr>
+          <tr><td>Burn Down + TDR</td><td>1kΩ - 1MΩ</td><td>±2-3%</td><td>अधिक</td><td><span class="tag tag-red">अधिक</span></td></tr>
+          <tr><td>Acoustic Pinpoint</td><td>सभी (अंतिम चरण)</td><td>±0.1m</td><td>मध्यम</td><td><span class="tag tag-gold">मध्यम</span></td></tr>
+          <tr><td>IR Megger</td><td>सभी (स्क्रीनिंग)</td><td>Pass/Fail</td><td>कम</td><td><span class="tag tag-green">कम</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ SIGNATURE ANALYSIS ══ -->
+<div id="section-signature" class="section">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📈</span>सिग्नेचर एनालिसिस — मूल अवधारणा</div>
+    <p><strong>सिग्नेचर एनालिसिस (Signature Analysis)</strong> एक तुलनात्मक विधि है। इसमें किसी नए उपकरण/केबल की स्थापना के समय उसकी विद्युतीय विशेषताओं का माप (Baseline/Reference Signature) रिकॉर्ड किया जाता है।</p>
+    <p>बाद में नियमित अंतराल पर या संदिग्ध अवस्था में पुनः माप लिया जाता है। दोनों Signatures की तुलना से <strong>दोष की पहचान और स्थान</strong> निर्धारित होते हैं।</p>
+
+    <div class="highlight-box">
+      <div class="hb-title">🎯 सिग्नेचर एनालिसिस का सिद्धांत</div>
+      <p>एक स्वस्थ उपकरण हमेशा एक निश्चित विद्युतीय "हस्ताक्षर" (Signature) देता है। जैसे मानव हस्ताक्षर में बदलाव से चिंता होती है, वैसे ही उपकरण की Signature में बदलाव दोष का संकेत है।</p>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title"><span class="icon">🛠️</span>सिग्नेचर एनालिसिस की प्रमुख विधियाँ</div>
+
+    <h3>1. TDR Signature (Time Domain Reflectometry)</h3>
+    <p>केबल की TDR Waveform को Baseline के रूप में रखा जाता है। भविष्य की Waveform से तुलना करने पर किसी भी बदलाव (Joint, Degradation, Moisture) का पता चलता है।</p>
+
+    <h3>2. Current Signature Analysis (CSA)</h3>
+    <p>मोटर/ट्रांसफॉर्मर की आपूर्ति धारा के Harmonic Pattern का विश्लेषण। Rotor Bar Defect, Bearing Wear, Winding Fault की पहचान।</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>दोष का प्रकार</th><th>CSA में Signature</th><th>Sideband Frequency</th></tr></thead>
+        <tbody>
+          <tr><td>Broken Rotor Bar</td><td>f₀ ± 2sf₀</td><td>Slip frequency sideband</td></tr>
+          <tr><td>Bearing Defect</td><td>उच्च आवृत्ति noise</td><td>BPFO/BPFI frequencies</td></tr>
+          <tr><td>Winding Short</td><td>3rd Harmonic वृद्धि</td><td>150 Hz (50Hz system)</td></tr>
+          <tr><td>Eccentricity</td><td>f₀ ± fr</td><td>Rotation frequency</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3. Frequency Domain Reflectometry (FDR)</h3>
+    <p>TDR की जगह Frequency Domain में Sweep Signal भेजकर फॉल्ट ढूँढना। Intermittent Fault के लिए अधिक उपयोगी।</p>
+
+    <h3>4. Partial Discharge (PD) Signature</h3>
+    <p>उच्च वोल्टेज केबल/ट्रांसफॉर्मर में Partial Discharge की Pattern से Insulation की स्थिति जाँची जाती है।</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>PD Pattern</th><th>दोष का प्रकार</th><th>स्थान</th></tr></thead>
+        <tbody>
+          <tr><td>Symmetrical, Positive Half</td><td>Void in Insulation</td><td>केबल के अंदर</td></tr>
+          <tr><td>High at Peak Voltage</td><td>Surface Discharge</td><td>केबल का बाहरी भाग</td></tr>
+          <tr><td>Irregular Pattern</td><td>Contamination</td><td>जोड़ (Joint/Termination)</td></tr>
+          <tr><td>Narrow Pulses</td><td>Corona Discharge</td><td>Sharp edges, Conductors</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5. Dielectric Response Analysis</h3>
+    <p>Dielectric Spectroscopy या Polarization-Depolarization Current (PDC) विधि से Cable Insulation की Aging स्थिति जाँची जाती है।</p>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><span class="icon">📋</span>Baseline Signature कब लें?</div>
+    <ul class="check-list">
+      <li>नई केबल/उपकरण की स्थापना के तुरंत बाद</li>
+      <li>प्रत्येक बड़े Overhaul या Repair के बाद</li>
+      <li>Joint या Termination बदलने के बाद</li>
+      <li>Lightning Surge या Major Fault के बाद</li>
+      <li>वार्षिक Preventive Maintenance के दौरान</li>
+    </ul>
+    <div class="callout success">
+      <span class="callout-icon">✅</span>
+      <div><strong>सर्वोत्तम अभ्यास:</strong> Baseline Signature को Soft Copy और Hard Copy दोनों रूपों में संरक्षित रखें। केबल के Record Card पर Signature की तारीख और परिस्थितियाँ अवश्य दर्ज करें। IS 10028 के अनुसार रिकॉर्ड 10 वर्षों तक रखना अनिवार्य है।</div>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="card-title"><span class="icon">🔍</span>सिग्नेचर की व्याख्या — क्या सामान्य है?</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>परीक्षण</th><th>सामान्य Signature</th><th>असामान्य संकेत</th><th>कार्यवाही</th></tr></thead>
+        <tbody>
+          <tr><td>TDR Waveform</td><td>केवल End Reflection</td><td>मध्य में reflection</td><td>फॉल्ट की जाँच करें</td></tr>
+          <tr><td>IR (Megger)</td><td>स्थिर उच्च मान</td><td>समय के साथ घटना</td><td>केबल बदलें</td></tr>
+          <tr><td>PI Ratio</td><td>&gt; 2.0</td><td>&lt; 1.0</td><td>तुरंत बदलें</td></tr>
+          <tr><td>PD Level</td><td>&lt; 50 pC</td><td>&gt; 200 pC</td><td>HiPot Test</td></tr>
+          <tr><td>Tan δ</td><td>&lt; 0.005</td><td>&gt; 0.01</td><td>Monitor करें</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <div><strong>PI Ratio (Polarization Index):</strong> IR₁₀ मिनट / IR₁ मिनट। यदि यह मान 2.0 से अधिक है तो Insulation अच्छी अवस्था में है। 1.0-2.0 के बीच निगरानी आवश्यक है।</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ PROCEDURE ══ -->
+<div id="section-procedure" class="section">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📋</span>कार्य प्रक्रिया — Safety First</div>
+    <div class="callout danger">
+      <span class="callout-icon">🔴</span>
+      <div><strong>स्वर्णिम नियम:</strong> ऑफलाइन फॉल्ट लोकेशन प्रारंभ करने से पहले सुनिश्चित करें — लाइन De-energized है, Isolated है, Earthed है, Locked है और Tagged है। CEA Regulation 2010 नियम 92 के अनुसार Permit to Work अनिवार्य है।</div>
+    </div>
+
+    <h3>चरण 1: Permit to Work (PTW) प्राप्त करना</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1.1</div>
+        <div class="step-body">
+          <h4>आवेदन</h4>
+          <p>Shift Engineer को लिखित कार्य विवरण दें। Job Safety Analysis (JSA) तैयार करें।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">1.2</div>
+        <div class="step-body">
+          <h4>Isolation की जाँच</h4>
+          <p>Control Room से Confirm करें कि संबंधित feeder/cable का Circuit Breaker और Isolator खुला है।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">1.3</div>
+        <div class="step-body">
+          <h4>LOTO (Lock Out – Tag Out)</h4>
+          <p>सभी Isolation Points पर अपना व्यक्तिगत Safety Lock और "DANGER — MAN WORKING" Tag लगाएँ।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">1.4</div>
+        <div class="step-body">
+          <h4>Earthing</h4>
+          <p>Portable Earth को केबल के दोनों सिरों पर लगाएँ। Voltage Detector से वेरीफाई करें।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">1.5</div>
+        <div class="step-body">
+          <h4>PTW स्वीकार करें</h4>
+          <p>अधिकृत Electrical Supervisor से हस्ताक्षरित PTW प्राप्त करें। कार्य प्रारंभ करें।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title"><span class="icon">🔧</span>परीक्षण से पूर्व तैयारी</div>
+    <ul class="check-list">
+      <li>केबल का Route Card, Drawing और Specifications एकत्र करें</li>
+      <li>केबल की लंबाई, प्रकार और Joints की जानकारी नोट करें</li>
+      <li>पिछले IR Test, TDR Reports देखें (Baseline Comparison)</li>
+      <li>सभी परीक्षण उपकरणों की Calibration तिथि जाँचें</li>
+      <li>HiPot/TDR उपकरण का Battery/Supply चेक करें</li>
+      <li>केबल के दोनों सिरों पर Temporary Earth लगाएँ</li>
+      <li>परीक्षण क्षेत्र में Barricade और Warning Boards लगाएँ</li>
+      <li>दूसरे सिरे पर एक सहायक व्यक्ति (Standby) तैनात करें</li>
+    </ul>
+
+    <div class="callout warning">
+      <span class="callout-icon">⚠️</span>
+      <div><strong>परीक्षण से पूर्व Discharge करें:</strong> प्रत्येक परीक्षण के बाद केबल को डिस्चार्ज किए बिना न छुएँ। केबल की Capacitance में संचित ऊर्जा जानलेवा हो सकती है। Discharge Rod का उपयोग करें।</div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><span class="icon">📝</span>परीक्षण रिकॉर्ड एवं रिपोर्ट</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>रिकॉर्ड का विवरण</th><th>दर्ज करने वाला</th><th>संरक्षण अवधि</th></tr></thead>
+        <tbody>
+          <tr><td>Permit to Work (PTW)</td><td>Shift Engineer</td><td>10 वर्ष</td></tr>
+          <tr><td>TDR Waveform Print</td><td>Test Engineer</td><td>Cable Life तक</td></tr>
+          <tr><td>IR Test Report</td><td>Test Engineer</td><td>5 वर्ष</td></tr>
+          <tr><td>HiPot Test Results</td><td>Electrical Engineer</td><td>Cable Life तक</td></tr>
+          <tr><td>Fault Location Report</td><td>Section Incharge</td><td>5 वर्ष</td></tr>
+          <tr><td>Repair/Restoration Record</td><td>Maintenance Engineer</td><td>5 वर्ष</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout success">
+      <span class="callout-icon">✅</span>
+      <div><strong>CEA नियम 106 अनुसार:</strong> किसी भी विद्युत दुर्घटना की 24 घंटे में CEA को सूचना देना अनिवार्य है। फॉल्ट Location Report को Safety Register में दर्ज करें।</div>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="card-title"><span class="icon">🔄</span>परीक्षण के बाद की प्रक्रिया</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h4>केबल Discharge करें</h4>
+          <p>Discharge Rod से केबल को Earth के माध्यम से पूरी तरह Discharge करें। कम से कम 1 मिनट प्रतीक्षा करें।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h4>परीक्षण उपकरण हटाएँ</h4>
+          <p>सभी Testing Leads और उपकरण सुरक्षित रूप से हटाएँ। Portable Earth रखें।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h4>PTW Surrender</h4>
+          <p>Shift Engineer को PTW वापस करें। कार्य का विवरण लॉग में दर्ज करें।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h4>LOTO हटाएँ</h4>
+          <p>केवल अपना Lock हटाएँ। प्रत्येक व्यक्ति अपना ही Lock हटाएगा।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-body">
+          <h4>Energization</h4>
+          <p>Control Room से Restoration की अनुमति मिलने के बाद ही सर्किट Energize करें।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ SAFETY ══ -->
+<div id="section-safety" class="section">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🦺</span>व्यक्तिगत सुरक्षा उपकरण (PPE)</div>
+    <p>CEA Regulation 2010, नियम 44 के अनुसार उचित PPE प्रदान करना नियोक्ता की अनिवार्य जिम्मेदारी है।</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>PPE का नाम</th><th>मानक</th><th>परीक्षण अवधि</th><th>जीवनकाल</th></tr></thead>
+        <tbody>
+          <tr><td>⛑️ EEI Safety Helmet</td><td>IS 2925 / EN 50365</td><td>वार्षिक</td><td>5 वर्ष</td></tr>
+          <tr><td>🧤 Rubber Insulating Gloves (Class 2+)</td><td>IS 4770 / IEC 60903</td><td>6 माह</td><td>3 वर्ष</td></tr>
+          <tr><td>👟 Insulating Safety Boots</td><td>IS 5557 / IEC 60832</td><td>6 माह</td><td>5 वर्ष</td></tr>
+          <tr><td>😷 Face Shield (Arc Flash rated)</td><td>IS 8521 / ANSI Z87.1</td><td>दृश्य निरीक्षण</td><td>3 वर्ष</td></tr>
+          <tr><td>👕 FR Coverall / Arc Flash Suit</td><td>IS 11871 / IEC 61482</td><td>वार्षिक</td><td>5 वर्ष</td></tr>
+          <tr><td>🧰 Full Body Harness (ऊँचाई पर)</td><td>IS 3521 / EN 361</td><td>6 माह</td><td>5 वर्ष</td></tr>
+          <tr><td>🔴 Voltage Detector (Non-Contact)</td><td>IS 15000 / IEC 61243</td><td>6 माह</td><td>5 वर्ष</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout danger">
+      <span class="callout-icon">⚠️</span>
+      <div><strong>HiPot Test के लिए अतिरिक्त PPE:</strong> Arc Flash Hazard Analysis के आधार पर Arc Flash Suit पहनना अनिवार्य है। HiPot Test के दौरान Incident Energy की गणना NFPA 70E या IEEE 1584 के अनुसार करें।</div>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title"><span class="icon">⚡</span>HiPot Test में विशेष सुरक्षा</div>
+    <ul class="check-list">
+      <li>दोनों सिरों पर Barricade और "DANGER — HIGH VOLTAGE TESTING" Board लगाएँ</li>
+      <li>दूसरे सिरे पर एक सहायक (Watch Person) अनिवार्य रूप से तैनात करें</li>
+      <li>Radio Communication स्थापित करें — "Testing Starts" / "Testing Over" Signal</li>
+      <li>HiPot Machine को Earth से जुड़े स्थान पर रखें</li>
+      <li>परीक्षण के दौरान केबल के किसी भी भाग को न छुएँ</li>
+      <li>Emergency Stop का स्थान सभी को पता हो</li>
+      <li>स्वचालित Discharge Timer वाली मशीन का उपयोग करें</li>
+      <li>परीक्षण समाप्ति पर पहले मशीन Off करें, फिर Discharge करें</li>
+    </ul>
+  </div>
+
+  <div class="card green">
+    <div class="card-title"><span class="icon">🚨</span>आपातकालीन प्रक्रिया</div>
+    <div class="callout warning">
+      <span class="callout-icon">📞</span>
+      <div><strong>Emergency Numbers (Plant में प्रदर्शित करें):</strong><br>
+      Plant Emergency: _____ | First Aid Room: _____ | Fire Station: _____ | Control Room: _____</div>
+    </div>
+    <h3>विद्युत झटका लगने पर</h3>
+    <ul class="num-list">
+      <li>घबराएँ नहीं — शांत रहें</li>
+      <li>यदि व्यक्ति HV Cable से संपर्क में है — हाथ से न छुएँ</li>
+      <li>तुरंत HiPot Machine का Emergency Stop दबाएँ</li>
+      <li>Discharge Rod से Cable Discharge करें</li>
+      <li>तभी व्यक्ति को हटाएँ — CPR शुरू करें</li>
+      <li>Emergency 108 पर कॉल करें</li>
+      <li>घटना की रिपोर्ट Safety Officer को दें</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🌧️</span>परिस्थितिजन्य प्रतिबंध</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>परिस्थिति</th><th>TDR/Megger Test</th><th>HiPot Test</th><th>कारण</th></tr></thead>
+        <tbody>
+          <tr><td>⛈️ वर्षा (बाहर)</td><td>❌ बंद करें</td><td>❌ बंद करें</td><td>Leakage बढ़ना, Shock खतरा</td></tr>
+          <tr><td>🌫️ घना कोहरा</td><td>⚠️ सावधानी</td><td>❌ बंद करें</td><td>Surface Leakage</td></tr>
+          <tr><td>🌪️ आँधी</td><td>❌ बंद करें</td><td>❌ बंद करें</td><td>उड़ने वाले मलबे से खतरा</td></tr>
+          <tr><td>⚡ बिजली चमकना</td><td>❌ बंद करें</td><td>❌ बंद करें</td><td>Surge Protection विफल हो सकती है</td></tr>
+          <tr><td>☀️ साफ मौसम (बाहर)</td><td>✅ अनुमत</td><td>✅ अनुमत</td><td>आदर्श परिस्थिति</td></tr>
+          <tr><td>🏭 इनडोर (सुरक्षित)</td><td>✅ अनुमत</td><td>✅ अनुमत (Barricade के साथ)</td><td>नियंत्रित वातावरण</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ REGULATIONS ══ -->
+<div id="section-regulations" class="section">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚖️</span>CEA एवं विद्युत कानूनी प्रावधान</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>नियम</th><th>विषय</th><th>मुख्य प्रावधान</th></tr></thead>
+        <tbody>
+          <tr><td><strong>नियम 3</strong></td><td>सामान्य सुरक्षा</td><td>विद्युत झटके से बचाव — सभी कार्यों में लागू</td></tr>
+          <tr><td><strong>नियम 29</strong></td><td>Earthing</td><td>De-energized उपकरण की Temporary Earthing अनिवार्य</td></tr>
+          <tr><td><strong>नियम 44</strong></td><td>PPE</td><td>उचित PPE प्रदान करना नियोक्ता की जिम्मेदारी</td></tr>
+          <tr><td><strong>नियम 67</strong></td><td>HV Installation</td><td>उच्च वोल्टेज प्रतिष्ठान में विशेष सुरक्षा आवश्यकताएँ</td></tr>
+          <tr><td><strong>नियम 83</strong></td><td>Cable Work</td><td>केबल पर कार्य करने की विशेष सावधानियाँ</td></tr>
+          <tr><td><strong>नियम 92</strong></td><td>Permit to Work</td><td>सभी विद्युत कार्यों के लिए लिखित PTW अनिवार्य</td></tr>
+          <tr><td><strong>नियम 106</strong></td><td>Accident Report</td><td>दुर्घटना की 24 घंटे में CEA को लिखित सूचना</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title"><span class="icon">📜</span>प्रासंगिक भारतीय एवं अंतर्राष्ट्रीय मानक</div>
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="mc-icon">🇮🇳</div>
+        <h4>IS 10028</h4>
+        <p>Code of Practice for Selection, Installation and Maintenance of Transformers</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🌐</div>
+        <h4>IEC 60270</h4>
+        <p>Partial Discharge Measurement — HV Test Techniques</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🇮🇳</div>
+        <h4>IS 7098</h4>
+        <p>XLPE Cable Standard — Installation and Testing</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🌐</div>
+        <h4>IEC 60229</h4>
+        <p>Electric Cables — Tests on Extruded Oversheaths</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🌐</div>
+        <h4>IEEE 400</h4>
+        <p>IEEE Guide for Field Testing and Evaluation of the Insulation of Shielded Power Cable Systems</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🇮🇳</div>
+        <h4>IS 732</h4>
+        <p>Code of Practice for Electrical Wiring Installations</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <div class="card-title"><span class="icon">🎓</span>प्रशिक्षण एवं लाइसेंस आवश्यकताएँ</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>कार्य का प्रकार</th><th>आवश्यक योग्यता</th><th>नवीनीकरण</th></tr></thead>
+        <tbody>
+          <tr><td>IR Megger Test (LV)</td><td>Wireman License (CEA)</td><td>5 वर्ष</td></tr>
+          <tr><td>IR Megger Test (HV)</td><td>Electrical Supervisor License</td><td>5 वर्ष</td></tr>
+          <tr><td>TDR Test</td><td>Supervisor + TDR Training Certificate</td><td>3 वर्ष</td></tr>
+          <tr><td>HiPot / DC HiPot Test</td><td>Electrical Engineer + HiPot Authorization</td><td>वार्षिक</td></tr>
+          <tr><td>Partial Discharge Test</td><td>PD Test Specialist (IEC/IEEE Certified)</td><td>3 वर्ष</td></tr>
+          <tr><td>Fault Pinpointing</td><td>Trained Cable Jointer / Test Engineer</td><td>3 वर्ष</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚖️</span>उल्लंघन पर दंड का प्रावधान</div>
+    <div class="highlight-box">
+      <div class="hb-title">⚖️ Electricity Act 2003 — Section 135-150</div>
+      <p>
+        • CEA विनियमों का उल्लंघन: ₹5,000 से ₹5,00,000 तक जुर्माना<br><br>
+        • जानलेवा लापरवाही: 1-3 वर्ष कारावास एवं जुर्माना<br><br>
+        • दुर्घटना में मृत्यु: IPC की धारा 304A के तहत मुकदमा<br><br>
+        • बिना लाइसेंस के HV Test: तत्काल लाइसेंस रद्दीकरण
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div id="section-quiz" class="section">
+
+  <div id="quiz-start" class="show">
+    <div class="card">
+      <div style="text-align:center;padding:24px 0">
+        <div style="font-size:4rem;margin-bottom:12px">📝</div>
+        <div class="card-title" style="justify-content:center;font-size:1.5rem;margin-bottom:10px">सुरक्षा ज्ञान परीक्षा</div>
+        <p style="color:var(--steel-light);max-width:460px;margin:0 auto 24px">ऑफलाइन फॉल्ट लोकेशन एवं सिग्नेचर एनालिसिस पर अपना ज्ञान परखें और प्रमाण पत्र प्राप्त करें।</p>
+        <div class="grid-3" style="max-width:500px;margin:0 auto 26px">
+          <div class="mini-card" style="text-align:center">
+            <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--ink)">15</div>
+            <div style="font-size:0.76rem;color:var(--steel-light)">प्रश्न</div>
+          </div>
+          <div class="mini-card" style="text-align:center">
+            <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--accent2)">20</div>
+            <div style="font-size:0.76rem;color:var(--steel-light)">मिनट</div>
+          </div>
+          <div class="mini-card" style="text-align:center">
+            <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--accent4)">60%</div>
+            <div style="font-size:0.76rem;color:var(--steel-light)">पास अंक</div>
+          </div>
+        </div>
+        <label style="display:block;font-size:0.88rem;color:var(--steel-light);margin-bottom:8px">अपना नाम दर्ज करें (Certificate हेतु)</label>
+        <input type="text" id="userName" class="name-field" placeholder="आपका पूरा नाम यहाँ लिखें...">
+        <br>
+        <button class="btn-main btn-red" onclick="beginQuiz()" style="margin-top:8px;font-size:1rem;padding:14px 40px">🚀 परीक्षा शुरू करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quiz-main" class="quiz-wrap">
+    <div class="progress-bar-bg">
+      <div class="progress-fill" id="qProgress" style="width:0%"></div>
+    </div>
+    <div id="questionBox"></div>
+    <div class="q-nav">
+      <span class="q-count" id="qCounter"></span>
+      <button class="btn-main btn-dark" id="nextQBtn" onclick="goNext()" style="display:none">अगला →</button>
+    </div>
+  </div>
+
+  <div id="quiz-result" class="result-wrap">
+    <div class="score-panel" id="scorePanel"></div>
+    <div class="cert-wrap" id="certWrap">
+      <div class="certificate">
+        <div class="cert-bg-text">CERTIFIED</div>
+        <div class="cert-seal">🏆</div>
+        <div class="cert-inner">
+          <div class="cert-logo">⚡</div>
+          <div class="cert-org">Safety Gurukul · CEA Safety Manual · Thermal Power Plant</div>
+          <div class="cert-title-main">Certificate of Completion</div>
+          <div class="cert-divider"></div>
+          <div class="cert-presented">यह प्रमाण पत्र सफलतापूर्वक प्रदान किया जाता है</div>
+          <div class="cert-name-display" id="certNameDisplay"></div>
+          <div class="cert-desc">
+            ऑफलाइन फॉल्ट लोकेशन एवं सिग्नेचर एनालिसिस — विद्युत लाइनें<br>
+            <em>(Offline Fault Location &amp; Signature Analysis for Electric Lines)</em><br>
+            <strong>CEA Guidelines — Thermal Power Plant Safety Manual</strong>
+          </div>
+          <div class="cert-score-badge">
+            <span class="cert-score-num" id="certScoreNum"></span>
+            <span class="cert-score-lbl">Score</span>
+          </div>
+          <div class="cert-divider"></div>
+          <div class="cert-date" id="certDateDisplay"></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:18px;display:flex;gap:12px;justify-content:center">
+        <button class="btn-main btn-dark" onclick="printCertificate()">🖨️ प्रिंट करें</button>
+        <button class="btn-main btn-outline" onclick="restartQuiz()">🔄 दोबारा दें</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ FAQ ══ -->
+<div id="section-faq" class="section">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">❓</span>अक्सर पूछे जाने वाले प्रश्न (FAQ)</div>
+    <p>ऑफलाइन फॉल्ट लोकेशन एवं सिग्नेचर एनालिसिस से संबंधित महत्वपूर्ण प्रश्न।</p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>TDR और Murray Loop Test में क्या अंतर है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a"><strong>TDR (Time Domain Reflectometry)</strong> एक आधुनिक इलेक्ट्रॉनिक उपकरण है जो केबल में Pulse भेजकर reflection time से दूरी मापता है। यह Open और Short दोनों Faults को बिना Loop बनाए detect कर सकता है। इसे Healthy Cable के दूसरे सिरे की जरूरत नहीं होती।<br><br><strong>Murray Loop Test</strong> एक पुरानी Bridge Method है जिसमें केबल का Loop बनाना पड़ता है (दोनों सिरों को आपस में जोड़ना)। यह केवल Earth Fault और Short Circuit के लिए काम करती है और दूसरे सिरे तक पहुँचना आवश्यक है। TDR अधिक सुविधाजनक और सटीक है।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>High Resistance Fault को Locate करना क्यों कठिन है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a">High Resistance Fault (>1kΩ) में TDR Pulse इतनी कमजोर हो जाती है कि Reflection स्पष्ट नहीं दिखती। Bridge Method भी इतने उच्च प्रतिरोध पर काम नहीं करती।<br><br>इसके लिए <strong>Burn Down Technique</strong> का उपयोग किया जाता है: एक High Voltage Impulse Generator से Fault को जलाया (Burn) जाता है जिससे Fault Resistance कम हो जाता है। फिर TDR या Bridge से Location की जाती है। यह प्रक्रिया खतरनाक है और केवल प्रशिक्षित अभियंताओं द्वारा ही की जानी चाहिए।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>Polarization Index (PI) क्या होता है और इसका महत्व क्या है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a"><strong>Polarization Index (PI)</strong> = IR Test (10 मिनट पर) / IR Test (1 मिनट पर)।<br><br>यह Insulation की गुणवत्ता का एक महत्वपूर्ण संकेतक है:<br>• PI > 4.0 : उत्कृष्ट Insulation<br>• PI 2.0 - 4.0 : अच्छी Insulation<br>• PI 1.0 - 2.0 : संदिग्ध — निगरानी आवश्यक<br>• PI &lt; 1.0 : खराब Insulation — तुरंत बदलें<br><br>यदि Insulation गीली या दूषित है, तो 10 मिनट में IR मान 1 मिनट से कम हो जाता है (PI &lt; 1), जो स्पष्ट संकेत है।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>Velocity of Propagation (VP) गलत होने पर क्या होगा?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a">यदि TDR में गलत VP सेट किया जाए, तो फॉल्ट की दूरी गलत आएगी। उदाहरण: XLPE Cable के लिए VP = 0.65c है। यदि गलती से 0.80c सेट किया जाए, तो दूरी 23% अधिक दिखेगी।<br><br><strong>सही VP जानने के तरीके:</strong><br>1. Cable Manufacturer की Datasheet देखें<br>2. ज्ञात लंबाई की Cable का TDR लेकर VP कैलिब्रेट करें<br>3. Cable प्रकार के अनुसार Standard VP Table देखें (XLPE: 0.6-0.7c, PILC: 0.5c)</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>Intermittent Fault को Locate करना इतना कठिन क्यों है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a">Intermittent Fault कभी दिखता है, कभी नहीं। जब TDR Test किया जाता है तो Fault मौजूद नहीं होता और केबल स्वस्थ दिखती है।<br><br><strong>समाधान:</strong><br>1. <strong>FDR (Frequency Domain Reflectometry)</strong> — Sweep Signal से Fault को पकड़ना<br>2. <strong>TDR Comparison</strong> — Baseline TDR से तुलना<br>3. <strong>Partial Discharge Test</strong> — Insulation Defect की पहचान<br>4. <strong>Temperature Cycling</strong> — गर्म करके Fault को Reproducible बनाना<br>5. <strong>On-Line Monitoring</strong> — लाइव अवस्था में निगरानी</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>HiPot Test के बाद Cable को Discharge किए बिना क्या होता है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a">Cable एक Capacitor की तरह काम करती है। HiPot Test (जैसे 33 kV Cable को 52 kV DC) के बाद Cable में भारी मात्रा में विद्युत ऊर्जा संचित रहती है।<br><br>यदि बिना Discharge किए छुआ जाए:<br>• जानलेवा विद्युत झटका (10kV+ DC Shock)<br>• हृदय की धड़कन रुकना (Cardiac Arrest)<br>• गंभीर जलन और आंतरिक चोट<br><br><strong>Discharge करने का तरीका:</strong> Discharge Stick (Earthing Rod with Resistance) से Cable को कम से कम 1 मिनट Earth से जोड़ें। Discharge को Verify करें।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>Partial Discharge Test क्यों महत्वपूर्ण है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a">Partial Discharge (PD) एक प्रारंभिक चेतावनी है। जब Cable Insulation में Void, Crack या Contamination होती है, तो उस स्थान पर छोटे-छोटे विद्युत Discharge होते हैं। ये Discharge Insulation को धीरे-धीरे और खराब करते हैं।<br><br>PD Test से:<br>1. Cable की Aging स्थिति पता चलती है<br>2. संभावित Failure से पहले चेतावनी मिलती है<br>3. Fault का स्थान (Joint, Termination, Insulation Defect) पता चलता है<br>4. Unexpected Failure से बचाव होता है<br><br>IEC 60270 के अनुसार 11kV+ Cable के लिए PD Level < 100 pC होना चाहिए।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>Cable का Route Trace करना क्यों आवश्यक है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a">Fault Pre-Location से केवल अनुमानित दूरी मिलती है (जैसे 320 मीटर)। लेकिन ज़मीन में Cable का मार्ग ज्ञात न हो तो 320 मीटर पर खुदाई कहाँ करें?<br><br>Cable Route Tracing के लिए:<br>1. <strong>Cable Locator</strong> (Electromagnetic Method) — Signal Generator Cable में जोड़ा जाता है, Receiver से ऊपर ज़मीन पर मार्ग चिह्नित होता है<br>2. <strong>As-Built Drawings</strong> — Cable Route की पुरानी Drawing से मार्ग जाँचें<br>3. <strong>Ground Penetrating Radar (GPR)</strong> — बिना खुदाई के ज़मीन में Cable देखना<br><br>Route Tracing के बाद ही Acoustic Pinpointing से सटीक खुदाई बिंदु निर्धारित होता है।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>Current Signature Analysis से मोटर के किन दोषों का पता चलता है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a">Current Signature Analysis (CSA) / Motor Current Signature Analysis (MCSA) से निम्न दोषों की पहचान होती है:<br><br>
+    1. <strong>Broken Rotor Bar</strong> — f₀ ± 2sf₀ पर Sideband (f₀=Supply Frequency, s=Slip)<br>
+    2. <strong>Bearing Defect</strong> — BPFO (Ball Pass Frequency Outer), BPFI (Inner) पर Peaks<br>
+    3. <strong>Static/Dynamic Eccentricity</strong> — f₀ ± fr पर (fr=Rotation Frequency)<br>
+    4. <strong>Stator Winding Short</strong> — 3rd Harmonic (150 Hz) में वृद्धि<br>
+    5. <strong>Mechanical Imbalance</strong> — fr और उसके Multiples पर Peaks<br><br>
+    CSA का लाभ: मोटर चालू रहते हुए, बिना बंद किए परीक्षण। Baseline Signature से तुलना कर Trend Analysis किया जाता है।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>Fault Location Report में क्या-क्या दर्ज करना चाहिए?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-a">CEA Guidelines के अनुसार Fault Location Report में निम्न विवरण होना चाहिए:<br><br>
+    <strong>केबल/लाइन विवरण:</strong> ID, Feeder Number, Length, Type, Rating, Install Date<br><br>
+    <strong>फॉल्ट विवरण:</strong> दिनांक/समय, फॉल्ट प्रकार, Tripping परिस्थितियाँ<br><br>
+    <strong>परीक्षण विवरण:</strong> विधि, उपकरण, Operator का नाम व License, PTW Number<br><br>
+    <strong>परिणाम:</strong> Pre-Location Distance, Pinpointed Location, TDR Waveform Print, IR Values<br><br>
+    <strong>मरम्मत विवरण:</strong> Fault Nature (Dig Report), Repair Method, Restoration Date<br><br>
+    <strong>हस्ताक्षर:</strong> Test Engineer, Section Incharge, Safety Officer</div>
+  </div>
+
+</div>
+
+</main>
+
+<!-- ════════════════════════════
+     SIDEBAR
+════════════════════════════ -->
+<aside class="sidebar">
+
+  <div class="sb-card">
+    <h3>विषय सूची</h3>
+    <div class="toc-item active" onclick="showSec('intro')">🏠 परिचय एवं महत्व</div>
+    <div class="toc-item" onclick="showSec('concepts')">📡 मूल अवधारणाएँ</div>
+    <div class="toc-item" onclick="showSec('methods')">🔬 परीक्षण विधियाँ</div>
+    <div class="toc-item" onclick="showSec('signature')">📈 सिग्नेचर एनालिसिस</div>
+    <div class="toc-item" onclick="showSec('procedure')">📋 कार्य प्रक्रिया</div>
+    <div class="toc-item" onclick="showSec('safety')">🦺 सुरक्षा उपाय</div>
+    <div class="toc-item" onclick="showSec('regulations')">⚖️ CEA नियम</div>
+    <div class="toc-item" onclick="showSec('quiz')">📝 क्विज़ एवं प्रमाण पत्र</div>
+    <div class="toc-item" onclick="showSec('faq')">❓ FAQ</div>
+  </div>
+
+  <div class="sb-card">
+    <h3>मुख्य आँकड़े</h3>
+    <div class="stat-box"><div class="stat-n">±1%</div><div class="stat-l">TDR एवं Bridge Method की सटीकता</div></div>
+    <div class="stat-box"><div class="stat-n">24h</div><div class="stat-l">CEA को दुर्घटना सूचना की समयसीमा</div></div>
+    <div class="stat-box"><div class="stat-n">2.0+</div><div class="stat-l">अच्छे Insulation का PI Ratio</div></div>
+    <div class="stat-box"><div class="stat-n">10yr</div><div class="stat-l">TDR/HiPot Records की संरक्षण अवधि</div></div>
+  </div>
+
+  <div class="sb-card">
+    <h3>🚨 LOTO क्रम</h3>
+    <div style="font-size:0.8rem;color:var(--steel)">
+      <div style="padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);color:var(--accent1);font-weight:700">01</span> CB Trip करें</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);color:var(--accent1);font-weight:700">02</span> Isolator खोलें</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);color:var(--accent1);font-weight:700">03</span> Safety Lock लगाएँ</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);color:var(--accent1);font-weight:700">04</span> DANGER Tag लगाएँ</div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);color:var(--accent1);font-weight:700">05</span> Temporary Earth करें</div>
+      <div style="padding:7px 0;display:flex;align-items:center;gap:8px"><span style="font-family:var(--mono);color:var(--accent4);font-weight:700">06</span> Voltage Verify करें</div>
+    </div>
+  </div>
+
+  <div class="sb-card sb-dark">
+    <h3>उपयोगी संदर्भ</h3>
+    <div class="sb-ref-item">📋 CEA Regulations 2010</div>
+    <div class="sb-ref-item">🌐 IEC 60270 — PD Measurement</div>
+    <div class="sb-ref-item">🇮🇳 IS 7098 — XLPE Cable</div>
+    <div class="sb-ref-item">🌐 IEEE 400 — Cable Testing</div>
+    <div class="sb-ref-item">🇮🇳 IS 4770 — Rubber Gloves</div>
+    <div class="sb-ref-item">🌐 IEC 61482 — Arc Flash PPE</div>
+    <div class="sb-ref-item">📘 NFPA 70E — Arc Safety</div>
+  </div>
+
+</aside>
+
+</div><!-- end page-body -->
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <p>© 2024 | ऑफलाइन फॉल्ट लोकेशन एवं सिग्नेचर एनालिसिस सुरक्षा मैनुअल</p>
+  <p>CEA (Measures relating to Safety and Electric Supply) Regulations 2010 के अनुसार</p>
+  <p style="font-size:0.72rem;margin-top:4px;opacity:0.6">यह सामग्री केवल शैक्षणिक एवं प्रशिक्षण उद्देश्य के लिए है। कार्य प्रारंभ करने से पूर्व अपने Electrical Engineer/Supervisor से परामर्श करें।</p>
+  <div style="margin-top:22px;text-align:center">
+    <a href="https://www.youtube.com/@safetygurukul?sub_confirmation=1" target="_blank" class="powered-link">
+      <span class="yt-icon"></span>
+      Powered by Safety Gurukul
+    </a>
+  </div>
+</footer>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script>
+// ─── NAV ROUTING ───
+const SECTIONS = ['intro','concepts','methods','signature','procedure','safety','regulations','quiz','faq'];
+
+function showSec(name) {
+  SECTIONS.forEach(s => {
+    document.getElementById('section-' + s).classList.toggle('active', s === name);
+  });
+  document.querySelectorAll('.nav-tab').forEach((t, i) => {
+    t.classList.toggle('active', SECTIONS[i] === name);
+  });
+  document.querySelectorAll('.toc-item').forEach((t, i) => {
+    t.classList.toggle('active', SECTIONS[i] === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── FAQ ───
+function toggleFaq(el) {
+  const ans = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q.open').forEach(q => {
+    q.classList.remove('open');
+    q.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) { el.classList.add('open'); ans.classList.add('open'); }
+}
+
+// ─── QUIZ DATA ───
+const QUESTIONS = [
+  {
+    q: "TDR (Time Domain Reflectometry) में Open Circuit Fault पर किस प्रकार की Reflection आती है?",
+    opts: ["Negative (नीचे जाती हुई)", "Positive (ऊपर जाती हुई)", "कोई Reflection नहीं", "Oscillating Reflection"],
+    ans: 1,
+    exp: "TDR में Open Circuit Fault पर Positive Reflection (+ve, ऊपर जाती हुई) आती है, जबकि Short Circuit/Earth Fault पर Negative Reflection (-ve, नीचे जाती हुई) आती है।"
+  },
+  {
+    q: "Murray Loop Test का उपयोग किस प्रकार के Fault के लिए किया जाता है?",
+    opts: ["केवल Open Circuit", "Earth Fault और Short Circuit (Low Resistance)", "Intermittent Fault", "Partial Discharge"],
+    ans: 1,
+    exp: "Murray Loop Test Earth Fault और Short Circuit जैसे Low Resistance Fault (< 1kΩ) के लिए उपयोगी है। इसके लिए केबल का Loop बनाना (दोनों सिरों को जोड़ना) आवश्यक है।"
+  },
+  {
+    q: "XLPE Cable में Signal की Velocity of Propagation (VP) लगभग कितनी होती है?",
+    opts: ["0.3c", "0.5c", "0.65c", "0.99c"],
+    ans: 2,
+    exp: "XLPE Cable में VP लगभग 0.65c (प्रकाश की गति का 65%) होती है। यह Cable के Dielectric Material पर निर्भर करती है। गलत VP से फॉल्ट दूरी गलत आएगी।"
+  },
+  {
+    q: "CEA Regulation 2010 के किस नियम के अनुसार विद्युत दुर्घटना की 24 घंटे में रिपोर्ट करना अनिवार्य है?",
+    opts: ["नियम 44", "नियम 83", "नियम 92", "नियम 106"],
+    ans: 3,
+    exp: "CEA Regulation 2010 का नियम 106 दुर्घटना रिपोर्टिंग के बारे में है। इसके अनुसार विद्युत दुर्घटना होने पर 24 घंटे के अंदर CEA के क्षेत्रीय कार्यालय को लिखित सूचना देना अनिवार्य है।"
+  },
+  {
+    q: "Polarization Index (PI) का मान 1.0 से कम होने पर क्या संकेत मिलता है?",
+    opts: ["Insulation उत्कृष्ट है", "Insulation सामान्य है", "Insulation खराब है — तुरंत बदलें", "परीक्षण गलत है"],
+    ans: 2,
+    exp: "PI = IR₁₀min / IR₁min। PI < 1.0 का अर्थ है Insulation खराब (दूषित/गीली) है और तुरंत बदलना आवश्यक है। PI > 2.0 अच्छी Insulation दर्शाता है।"
+  },
+  {
+    q: "HiPot Test के बाद Cable को Discharge किए बिना छूने से क्या खतरा है?",
+    opts: ["केवल हल्का झटका", "Cable की Insulation खराब होती है", "जानलेवा विद्युत झटका — Cardiac Arrest का खतरा", "उपकरण खराब होता है"],
+    ans: 2,
+    exp: "HiPot Test के बाद Cable में Capacitance के कारण उच्च वोल्टेज ऊर्जा संचित रहती है। बिना Discharge किए छूने पर जानलेवा DC Shock लग सकता है जिससे Cardiac Arrest हो सकता है। हमेशा Discharge Rod से Discharge करें।"
+  },
+  {
+    q: "फॉल्ट लोकेशन के तीन चरण सही क्रम में कौन से हैं?",
+    opts: ["Pinpointing → Route Tracing → Pre-Location", "Pre-Location → Route Tracing → Pinpointing", "Route Tracing → Pre-Location → Pinpointing", "Pinpointing → Pre-Location → Route Tracing"],
+    ans: 1,
+    exp: "फॉल्ट लोकेशन के तीन चरण क्रमशः: (1) Pre-Location — TDR/Bridge से अनुमानित दूरी, (2) Route Tracing — Cable Locator से ज़मीन पर मार्ग, (3) Pinpointing — Acoustic Method से सटीक बिंदु।"
+  },
+  {
+    q: "Current Signature Analysis (CSA) में Broken Rotor Bar की पहचान किस Frequency पर होती है?",
+    opts: ["f₀ ± 2sf₀ (Slip Frequency Sideband)", "3rd Harmonic (150 Hz)", "fr (Rotation Frequency)", "इनमें से कोई नहीं"],
+    ans: 0,
+    exp: "Broken Rotor Bar की पहचान f₀ ± 2sf₀ पर Sideband से होती है, जहाँ f₀ = Supply Frequency (50 Hz) और s = Motor Slip। यह CSA की सबसे प्रचलित Application है।"
+  },
+  {
+    q: "11 kV Cable के लिए IR Test में न्यूनतम Insulation Resistance कितनी होनी चाहिए?",
+    opts: ["1 MΩ", "10 MΩ", "100 MΩ", "1000 MΩ"],
+    ans: 2,
+    exp: "11 kV Cable के लिए न्यूनतम IR मान 100 MΩ होना चाहिए (परीक्षण वोल्टेज: 5,000V DC)। इससे कम होने पर जाँच आवश्यक है। LV (415V) के लिए न्यूनतम 1 MΩ है।"
+  },
+  {
+    q: "ऑफलाइन फॉल्ट लोकेशन प्रारंभ करने से पहले सबसे पहले क्या करना अनिवार्य है?",
+    opts: ["TDR उपकरण चालू करें", "Permit to Work (PTW) प्राप्त करें", "कपड़े बदलें", "Control Room को Call करें"],
+    ans: 1,
+    exp: "CEA Regulation 2010 का नियम 92 स्पष्ट करता है कि सभी विद्युत कार्यों के लिए लिखित Permit to Work (PTW) प्राप्त करना अनिवार्य है। इसके बाद LOTO, Earthing और फिर कार्य।"
+  },
+  {
+    q: "Partial Discharge (PD) Level का सामान्य स्वीकार्य मान कितना है?",
+    opts: ["< 500 pC", "< 200 pC", "< 100 pC (IEC 60270 अनुसार)", "> 500 pC"],
+    ans: 2,
+    exp: "IEC 60270 के अनुसार 11kV+ Cable के लिए PD Level < 100 pC होना चाहिए। 200 pC से अधिक होने पर HiPot Test आवश्यक है। PD एक प्रारंभिक चेतावनी संकेत है।"
+  },
+  {
+    q: "High Resistance Fault को TDR से Locate करने से पहले कौन सी तकनीक प्रयुक्त होती है?",
+    opts: ["Acoustic Pinpointing", "Murray Loop Test", "Burn Down (HV Impulse) Technique", "Megger Test"],
+    ans: 2,
+    exp: "High Resistance Fault (>1kΩ) के लिए पहले Burn Down Technique प्रयुक्त होती है — HV Impulse से Fault प्रतिरोध कम किया जाता है, तब TDR/Bridge से Location होती है।"
+  },
+  {
+    q: "LOTO में 'T' (Tag Out) का क्या अर्थ है?",
+    opts: ["Temperature Test", "Test Out", "DANGER Tag लगाना", "Transformer Off"],
+    ans: 2,
+    exp: "LOTO = Lock Out – Tag Out। 'T' (Tag Out) का अर्थ है Isolation Point पर 'DANGER — MAN WORKING' Tag लगाना। Tag पर तारीख, समय, व्यक्ति का नाम और कार्य विवरण लिखा जाता है।"
+  },
+  {
+    q: "Acoustic Pinpointing विधि में Fault की सटीकता कितनी होती है?",
+    opts: ["±10 मीटर", "±2-5 मीटर", "±0.1 मीटर", "±50 मीटर"],
+    ans: 2,
+    exp: "Acoustic Pinpointing (Impulse + Ground Microphone) विधि में ±0.1 मीटर तक की सटीकता मिलती है। यह फॉल्ट लोकेशन का अंतिम चरण है जो Pinpoint Excavation के लिए उपयोगी है।"
+  },
+  {
+    q: "Fault Location Records को IS 10028 के अनुसार कितने वर्षों तक संरक्षित रखना अनिवार्य है?",
+    opts: ["2 वर्ष", "5 वर्ष", "10 वर्ष", "1 वर्ष"],
+    ans: 2,
+    exp: "IS 10028 के अनुसार TDR Waveform, HiPot Test Records और Cable Fault Reports को Cable के Lifetime तक (न्यूनतम 10 वर्ष) संरक्षित रखना अनिवार्य है।"
+  }
+];
+
+let curQ = 0, score = 0, answered = false, uName = '';
+
+function beginQuiz() {
+  uName = document.getElementById('userName').value.trim();
+  if (!uName) { alert('कृपया अपना नाम दर्ज करें।'); return; }
+  curQ = 0; score = 0;
+  document.getElementById('quiz-start').classList.remove('show');
+  document.getElementById('quiz-main').classList.add('show');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = QUESTIONS[curQ];
+  const pct = (curQ / QUESTIONS.length) * 100;
+  document.getElementById('qProgress').style.width = pct + '%';
+  document.getElementById('qCounter').textContent = `${curQ + 1} / ${QUESTIONS.length}`;
+  document.getElementById('nextQBtn').style.display = 'none';
+
+  document.getElementById('questionBox').innerHTML = `
+    <div class="q-card">
+      <div class="q-label">प्रश्न ${curQ + 1}</div>
+      <div class="q-text">${q.q}</div>
+      ${q.opts.map((o, i) => `
+        <button class="opt-btn" onclick="pickAnswer(${i})" id="opt${i}">
+          <span class="opt-letter">${['A','B','C','D'][i]}</span>${o}
+        </button>`).join('')}
+      <div class="q-exp" id="qExp">💡 ${q.exp}</div>
+    </div>`;
+}
+
+function pickAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = QUESTIONS[curQ];
+  document.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add('correct');
+    else if (i === idx && idx !== q.ans) b.classList.add('wrong');
+  });
+  if (idx === q.ans) score++;
+  document.getElementById('qExp').style.display = 'block';
+  const nb = document.getElementById('nextQBtn');
+  nb.style.display = 'block';
+  nb.textContent = curQ < QUESTIONS.length - 1 ? 'अगला प्रश्न →' : 'परिणाम देखें 🏆';
+}
+
+function goNext() {
+  curQ++;
+  if (curQ < QUESTIONS.length) renderQuestion();
+  else showResult();
+}
+
+function showResult() {
+  document.getElementById('quiz-main').classList.remove('show');
+  document.getElementById('quiz-result').classList.add('show');
+  document.getElementById('qProgress').style.width = '100%';
+
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  const passed = pct >= 60;
+
+  const levels = [
+    { min: 90, emoji: '🏆', msg: 'उत्कृष्ट! आप सुरक्षा विशेषज्ञ हैं!', sub: 'आपका ज्ञान असाधारण है।' },
+    { min: 75, emoji: '🌟', msg: 'बहुत अच्छा प्रदर्शन!', sub: 'सुरक्षा के प्रति आपकी जागरूकता सराहनीय है।' },
+    { min: 60, emoji: '✅', msg: 'अच्छा! उत्तीर्ण हुए।', sub: 'थोड़ा और अभ्यास आपको विशेषज्ञ बनाएगा।' },
+    { min: 0,  emoji: '📚', msg: 'पुनः प्रयास करें', sub: 'कृपया मैनुअल पुनः पढ़ें और परीक्षा दें।' }
+  ];
+  const lvl = levels.find(l => pct >= l.min);
+
+  document.getElementById('scorePanel').innerHTML = `
+    <div style="font-size:2.5rem;margin-bottom:8px">${lvl.emoji}</div>
+    <div class="score-big">${pct}%</div>
+    <div class="score-msg">${lvl.msg}</div>
+    <div class="score-sub">${QUESTIONS.length} में से ${score} सही | ${lvl.sub}</div>
+    ${passed ? `<p style="color:#4ade80;font-size:0.9rem;margin-top:14px;font-weight:700">🎉 बधाई! आप परीक्षा में उत्तीर्ण हुए।</p>` : `<p style="color:#f87171;font-size:0.88rem;margin-top:14px">उत्तीर्ण अंक: 60% | कृपया अध्ययन करके पुनः प्रयास करें।</p>`}
+  `;
+
+  if (passed) {
+    document.getElementById('certWrap').classList.add('show');
+    document.getElementById('certNameDisplay').textContent = uName;
+    document.getElementById('certScoreNum').textContent = pct + '%';
+    const now = new Date();
+    document.getElementById('certDateDisplay').textContent =
+      `दिनांक: ${now.toLocaleDateString('hi-IN', {day:'numeric',month:'long',year:'numeric'})} | Safety Gurukul | CEA Safety Manual`;
+  } else {
+    const retryDiv = document.createElement('div');
+    retryDiv.style.cssText = 'text-align:center;margin-top:18px';
+    retryDiv.innerHTML = `<button class="btn-main btn-red" onclick="restartQuiz()">🔄 दोबारा प्रयास करें</button>`;
+    document.getElementById('quiz-result').appendChild(retryDiv);
+  }
+}
+
+function restartQuiz() {
+  curQ = 0; score = 0;
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-start').classList.add('show');
+  document.getElementById('userName').value = '';
+  document.getElementById('certWrap').classList.remove('show');
+  document.getElementById('scorePanel').innerHTML = '';
+  document.querySelectorAll('#quiz-result > div:not(#scorePanel):not(#certWrap)').forEach(d => d.remove());
+}
+
+function printCertificate() {
+  const certHTML = document.querySelector('.certificate').outerHTML;
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Safety Certificate — ${uName}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800;900&family=Rajdhani:wght@700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Noto Sans Devanagari',sans-serif;background:#f5f0e8;margin:0;padding:40px;display:flex;flex-direction:column;align-items:center}
+    .certificate{background:#fff;border-radius:8px;border:3px solid #f39c12;padding:48px;text-align:center;max-width:680px;width:100%;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.15)}
+    .cert-bg-text{position:absolute;font-family:'Space Mono',monospace;font-size:9rem;font-weight:700;color:rgba(192,57,43,0.04);top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);white-space:nowrap;pointer-events:none}
+    .cert-seal{position:absolute;bottom:50px;right:50px;font-size:4rem;opacity:0.08;transform:rotate(-20deg)}
+    .cert-inner{border:1.5px solid #f39c12;border-radius:6px;padding:36px;position:relative}
+    .cert-logo{font-size:3rem;margin-bottom:6px}
+    .cert-org{font-family:'Space Mono',monospace;font-size:0.7rem;color:#5d7083;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px}
+    .cert-title-main{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;color:#0a0f1e;letter-spacing:3px;text-transform:uppercase}
+    .cert-divider{height:2px;background:linear-gradient(90deg,transparent,#f39c12,transparent);margin:18px 0}
+    .cert-presented{font-size:0.82rem;color:#5d7083;margin-bottom:8px}
+    .cert-name-display{font-size:2rem;font-weight:900;color:#c0392b;margin-bottom:8px;padding-bottom:10px;border-bottom:2px solid #ddd8cc;display:inline-block;min-width:200px}
+    .cert-desc{font-size:0.85rem;color:#34495e;line-height:1.7;margin:14px 0}
+    .cert-score-badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#0a0f1e;margin:12px auto}
+    .cert-score-num{font-family:'Space Mono',monospace;font-size:1.5rem;font-weight:700;color:#f39c12}
+    .cert-score-lbl{font-size:0.55rem;color:rgba(255,255,255,0.6);font-family:'Rajdhani',sans-serif;letter-spacing:1px;text-transform:uppercase}
+    .cert-date{font-family:'Space Mono',monospace;font-size:0.72rem;color:#5d7083;margin-top:18px}
+    p{text-align:center;color:#5d7083;font-size:0.8rem;margin-top:20px;font-family:'Rajdhani',sans-serif}
+  </style></head><body>${certHTML}<p>Powered by Safety Gurukul · safetygurukul</p></body></html>`);
+  win.document.close();
+  setTimeout(() => win.print(), 800);
+}
+</script>
+</body>
+</html>

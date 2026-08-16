@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>लाइव इन्सुलेटर धुलाई व परीक्षण सुरक्षा | Safety Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════ ROOT ═══════════════════ */
+:root{
+  --bg:#f4f7fb;
+  --white:#ffffff;
+  --navy:#0a1f44;
+  --navy2:#102a5e;
+  --blue:#1565c0;
+  --sky:#1e88e5;
+  --sky-light:#e3f2fd;
+  --teal:#00838f;
+  --green:#2e7d32;
+  --green-l:#e8f5e9;
+  --red:#c62828;
+  --red-l:#ffebee;
+  --orange:#e65100;
+  --orange-l:#fff3e0;
+  --yellow:#f57f17;
+  --yellow-l:#fffde7;
+  --text:#1a2535;
+  --text2:#3a4a5c;
+  --muted:#6b7f96;
+  --border:#d0dcea;
+  --shadow:0 2px 12px rgba(10,31,68,.1);
+  --shadow-lg:0 8px 32px rgba(10,31,68,.14);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Hind',sans-serif;
+  font-size:16px;
+  line-height:1.85;
+}
+
+/* ═══════════════════ TOPBAR ═══════════════════ */
+.topbar{
+  background:var(--navy);
+  color:#a8c4e8;
+  text-align:center;
+  padding:9px 20px;
+  font-family:'Baloo 2',cursive;
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.8px;
+  border-bottom:3px solid var(--sky);
+}
+.topbar span{color:#7dd3fc;font-weight:700;}
+
+/* ═══════════════════ HERO ═══════════════════ */
+.hero{
+  background:linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #1a3a7a 100%);
+  padding:64px 24px 56px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  top:-60px;right:-80px;
+  width:420px;height:420px;
+  background:radial-gradient(circle,rgba(30,136,229,.18) 0%,transparent 65%);
+  border-radius:50%;pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;
+  bottom:-40px;left:-50px;
+  width:280px;height:280px;
+  background:radial-gradient(circle,rgba(0,131,143,.14) 0%,transparent 65%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;gap:44px;flex-wrap:wrap;
+  position:relative;z-index:2;
+}
+.hero-badge-wrap{
+  flex-shrink:0;
+  width:130px;height:130px;
+  border-radius:50%;
+  background:rgba(255,255,255,.1);
+  border:3px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.8rem;
+  box-shadow:0 0 0 12px rgba(255,255,255,.05),0 8px 32px rgba(0,0,0,.3);
+  animation:badge-pulse 3s ease-in-out infinite;
+}
+@keyframes badge-pulse{
+  0%,100%{box-shadow:0 0 0 12px rgba(255,255,255,.05),0 8px 32px rgba(0,0,0,.3);}
+  50%{box-shadow:0 0 0 20px rgba(30,136,229,.12),0 8px 32px rgba(0,0,0,.3);}
+}
+.hero-text{flex:1;min-width:270px;}
+.hero-tag{
+  display:inline-block;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  color:#bcd9f5;
+  padding:5px 16px;border-radius:30px;
+  font-size:.76rem;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:14px;
+}
+.hero h1{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(1.7rem,4vw,2.7rem);
+  font-weight:800;color:#fff;
+  line-height:1.2;margin-bottom:10px;
+}
+.hero h1 em{color:#7dd3fc;font-style:normal;}
+.hero-sub{color:#a8c4e8;font-size:.98rem;margin-bottom:22px;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;}
+.hchip{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);
+  color:#bcd9f5;padding:5px 14px;
+  border-radius:18px;font-size:.77rem;
+  display:flex;align-items:center;gap:6px;
+}
+
+/* ═══════════════════ LAYOUT ═══════════════════ */
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
+section{padding:58px 0;}
+section.bg-white{background:var(--white);}
+section.bg-sky{background:var(--sky-light);}
+
+/* ═══════════════════ SECTION HEADS ═══════════════════ */
+.sec-head{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:32px;padding-bottom:14px;
+  border-bottom:2.5px solid var(--border);
+}
+.sec-ico{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+  box-shadow:var(--shadow);
+}
+.sec-title{
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(1.22rem,3vw,1.75rem);
+  font-weight:700;color:var(--navy);
+  line-height:1.2;
+}
+.sec-title span{color:var(--sky);}
+
+/* ═══════════════════ CARDS ═══════════════════ */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;padding:22px;
+  box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:4px;background:linear-gradient(90deg,var(--sky),var(--teal));
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.card-ico{font-size:1.9rem;margin-bottom:11px;}
+.card h3{
+  font-family:'Baloo 2',cursive;
+  font-size:1.05rem;color:var(--navy);
+  margin-bottom:8px;font-weight:700;
+}
+.card p{color:var(--text2);font-size:.9rem;}
+
+/* ═══════════════════ INFO BOXES ═══════════════════ */
+.box{
+  border-radius:12px;padding:16px 20px;
+  margin:16px 0;display:flex;gap:13px;
+  align-items:flex-start;
+}
+.bico{font-size:1.5rem;flex-shrink:0;margin-top:2px;}
+.box p,.box div{font-size:.93rem;color:var(--text);}
+.b-blue{background:var(--sky-light);border:1px solid #90caf9;border-left:4px solid var(--sky);}
+.b-green{background:var(--green-l);border:1px solid #a5d6a7;border-left:4px solid var(--green);}
+.b-red{background:var(--red-l);border:1px solid #ef9a9a;border-left:4px solid var(--red);}
+.b-orange{background:var(--orange-l);border:1px solid #ffcc80;border-left:4px solid var(--orange);}
+.b-yellow{background:var(--yellow-l);border:1px solid #ffe082;border-left:4px solid var(--yellow);}
+
+/* ═══════════════════ TABLE ═══════════════════ */
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;font-size:.89rem;}
+thead{background:var(--navy);}
+thead th{padding:13px 18px;color:#cce0ff;font-family:'Baloo 2',cursive;font-weight:700;text-align:left;white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background .18s;}
+tbody tr:hover{background:#f0f6ff;}
+tbody td{padding:12px 18px;color:var(--text2);vertical-align:top;}
+tbody td:first-child{color:var(--navy);font-weight:600;}
+tbody tr:last-child{border-bottom:none;}
+
+/* ═══════════════════ STEPS ═══════════════════ */
+.steps{display:flex;flex-direction:column;}
+.step{display:flex;gap:16px;position:relative;padding-bottom:26px;}
+.step:last-child{padding-bottom:0;}
+.sn{
+  flex-shrink:0;width:40px;height:40px;border-radius:50%;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:1rem;
+  color:#fff;position:relative;z-index:1;
+}
+.sl{position:absolute;left:20px;top:40px;bottom:0;width:2px;background:var(--border);}
+.step:last-child .sl{display:none;}
+.sb h4{font-family:'Baloo 2',cursive;color:var(--navy);font-size:1rem;font-weight:700;margin-bottom:4px;}
+.sb p{color:var(--text2);font-size:.9rem;}
+
+/* ═══════════════════ DOS & DONTS ═══════════════════ */
+.dd-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;}
+.dd-col{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);}
+.dd-header{
+  padding:14px 20px;
+  display:flex;align-items:center;gap:10px;
+}
+.dd-do .dd-header{background:#1b5e20;}
+.dd-dont .dd-header{background:#b71c1c;}
+.dd-header-title{font-family:'Baloo 2',cursive;font-size:1.15rem;font-weight:800;color:#fff;}
+.dd-header-ico{font-size:1.6rem;}
+.dd-body{background:var(--white);padding:18px;}
+.dd-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--border);
+  font-size:.91rem;color:var(--text2);
+}
+.dd-item:last-child{border-bottom:none;padding-bottom:0;}
+.dd-item .di{font-size:1.05rem;flex-shrink:0;margin-top:2px;}
+
+/* ═══════════════════ TOC ═══════════════════ */
+.toc{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;padding:22px;
+  box-shadow:var(--shadow);
+}
+.toc-title{
+  font-family:'Baloo 2',cursive;
+  font-size:1.05rem;font-weight:700;
+  color:var(--navy);margin-bottom:14px;
+}
+.toc-ul{list-style:none;padding:0;columns:2;gap:10px;}
+.toc-ul li{break-inside:avoid;padding:3px 0;}
+.toc-ul a{
+  color:var(--sky);text-decoration:none;font-size:.88rem;
+  display:flex;align-items:center;gap:6px;
+  transition:color .2s;
+}
+.toc-ul a:hover{color:var(--navy);}
+.toc-ul a::before{content:'›';font-size:1rem;color:var(--teal);}
+
+/* ═══════════════════ REVEAL ═══════════════════ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ═══════════════════ SLIST ═══════════════════ */
+.slist{list-style:none;padding:0;display:flex;flex-direction:column;gap:9px;}
+.slist li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 16px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:10px;font-size:.92rem;
+  color:var(--text2);
+  box-shadow:0 1px 4px rgba(10,31,68,.06);
+  transition:background .2s,box-shadow .2s;
+}
+.slist li:hover{background:var(--sky-light);box-shadow:var(--shadow);}
+.slist .ic{font-size:1.05rem;flex-shrink:0;margin-top:2px;}
+.slist strong{color:var(--navy);}
+
+/* ═══════════════════ PPE GRID ═══════════════════ */
+.ppe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;}
+.ppe-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-top:4px solid var(--sky);
+  border-radius:12px;padding:18px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s;
+}
+.ppe-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.ppe-ico{font-size:2.2rem;margin-bottom:8px;}
+.ppe-nm{font-family:'Baloo 2',cursive;font-size:.93rem;color:var(--navy);font-weight:700;margin-bottom:5px;}
+.ppe-ds{font-size:.78rem;color:var(--muted);}
+
+/* ═══════════════════ QUIZ ═══════════════════ */
+#quiz-sec{background:var(--navy);}
+#quiz-sec .sec-title{color:#fff;}
+#quiz-sec .sec-title span{color:#7dd3fc;}
+.quiz-wrap{max-width:780px;margin:0 auto;}
+.qprog{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.qpbar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;}
+.qpfill{height:100%;background:linear-gradient(90deg,#7dd3fc,#38bdf8);border-radius:10px;transition:width .5s ease;width:0%;}
+.qptxt{font-size:.82rem;color:#7dd3fc;white-space:nowrap;}
+.qcard{
+  background:var(--white);border-radius:16px;
+  padding:30px;min-height:300px;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow-lg);
+}
+.qnum{font-size:.78rem;color:var(--sky);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.qtext{font-family:'Baloo 2',cursive;font-size:1.15rem;color:var(--navy);font-weight:600;line-height:1.5;margin-bottom:20px;}
+.opts{display:flex;flex-direction:column;gap:10px;flex:1;}
+.opt{
+  background:var(--bg);border:2px solid var(--border);
+  border-radius:10px;padding:12px 16px;
+  color:var(--text);font-family:'Hind',sans-serif;
+  font-size:.93rem;text-align:left;cursor:pointer;
+  transition:all .22s;
+}
+.opt:hover:not(:disabled){background:var(--sky-light);border-color:var(--sky);color:var(--navy);}
+.opt.correct{background:#e8f5e9;border-color:var(--green);color:var(--green);}
+.opt.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.opt:disabled{cursor:default;}
+.qfb{margin-top:14px;padding:12px 16px;border-radius:10px;font-size:.9rem;font-weight:500;display:none;}
+.qfb.show{display:block;}
+.qfb.ok{background:#e8f5e9;border:1px solid #a5d6a7;color:var(--green);}
+.qfb.err{background:var(--red-l);border:1px solid #ef9a9a;color:var(--red);}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:12px;}
+.spill{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  padding:6px 16px;border-radius:30px;
+  font-size:.86rem;color:#7dd3fc;font-weight:600;
+}
+.btn{
+  background:var(--sky);border:none;border-radius:10px;
+  padding:11px 24px;color:#fff;
+  font-family:'Baloo 2',cursive;font-weight:700;
+  font-size:.94rem;cursor:pointer;transition:all .22s;
+}
+.btn:hover{background:var(--blue);transform:translateY(-2px);box-shadow:0 6px 18px rgba(21,101,192,.35);}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none;}
+.btn-outline{
+  background:transparent;border:2px solid #7dd3fc;
+  border-radius:10px;padding:10px 22px;color:#7dd3fc;
+  font-family:'Baloo 2',cursive;font-weight:700;
+  font-size:.92rem;cursor:pointer;transition:all .22s;
+}
+.btn-outline:hover{background:rgba(125,211,252,.15);}
+
+/* Quiz Result */
+.rbox{
+  background:var(--white);border-radius:16px;
+  padding:40px 30px;text-align:center;
+  display:none;box-shadow:var(--shadow-lg);
+}
+.rbox.show{display:block;}
+.re{font-size:3.5rem;margin-bottom:12px;}
+.rs{font-family:'Baloo 2',cursive;font-size:2.8rem;font-weight:800;color:var(--navy);margin-bottom:6px;}
+.rm{font-size:1.05rem;color:var(--text2);margin-bottom:22px;}
+.rbox-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* ═══════════════════ CERTIFICATE ═══════════════════ */
+#cert-modal{
+  position:fixed;inset:0;
+  background:rgba(10,31,68,.85);
+  z-index:2000;display:none;
+  align-items:center;justify-content:center;
+  padding:20px;
+}
+#cert-modal.show{display:flex;}
+.cert-wrap{
+  background:var(--white);
+  border-radius:20px;
+  max-width:760px;width:100%;
+  position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+  overflow:hidden;
+}
+.cert-inner{
+  border:8px solid var(--navy);
+  border-radius:14px;
+  margin:16px;
+  padding:40px 36px;
+  position:relative;
+  background:linear-gradient(135deg,#f0f6ff 0%,#ffffff 50%,#f0f6ff 100%);
+}
+.cert-inner::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(21,101,192,.05) 0%,transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(0,131,143,.05) 0%,transparent 40%);
+  pointer-events:none;
+}
+.cert-logo{font-size:3rem;margin-bottom:8px;}
+.cert-org{font-family:'Baloo 2',cursive;font-size:1rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.cert-title{font-family:'Baloo 2',cursive;font-size:1.5rem;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.cert-subtitle{font-size:.88rem;color:var(--muted);margin-bottom:24px;}
+.cert-divider{height:2px;background:linear-gradient(90deg,transparent,var(--sky),transparent);margin:16px 0;}
+.cert-presents{font-size:.85rem;color:var(--muted);margin-bottom:8px;font-style:italic;}
+.cert-name{font-family:'Baloo 2',cursive;font-size:2.2rem;font-weight:800;color:var(--sky);border-bottom:2px solid var(--border);padding-bottom:6px;margin-bottom:12px;min-height:50px;}
+.cert-for{font-size:.88rem;color:var(--text2);margin-bottom:6px;}
+.cert-course{font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:20px;}
+.cert-score-row{display:flex;justify-content:center;gap:40px;margin:16px 0;}
+.cert-score-item{text-align:center;}
+.cert-score-val{font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;color:var(--sky);}
+.cert-score-lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;}
+.cert-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;flex-wrap:wrap;gap:12px;}
+.cert-sig{text-align:center;}
+.cert-sig-line{width:140px;height:2px;background:var(--navy);margin-bottom:5px;}
+.cert-sig-name{font-family:'Baloo 2',cursive;font-size:.82rem;font-weight:700;color:var(--navy);}
+.cert-sig-role{font-size:.72rem;color:var(--muted);}
+.cert-stamp{
+  width:70px;height:70px;border-radius:50%;
+  background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo 2',cursive;font-size:.55rem;font-weight:700;
+  text-align:center;line-height:1.3;
+  letter-spacing:.5px;
+}
+.cert-close{
+  position:absolute;top:14px;right:14px;
+  background:var(--red);color:#fff;
+  border:none;border-radius:50%;
+  width:32px;height:32px;
+  font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);
+}
+.cert-actions{
+  padding:16px 20px;
+  display:flex;gap:10px;justify-content:center;
+  background:var(--bg);
+  flex-wrap:wrap;
+}
+
+/* Name input area */
+.name-section{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;
+  padding:16px 20px;
+  margin-top:16px;
+}
+.name-section label{
+  display:block;
+  font-size:.84rem;color:#7dd3fc;
+  margin-bottom:8px;font-weight:600;
+}
+.name-input{
+  width:100%;padding:10px 14px;
+  border-radius:8px;
+  border:2px solid rgba(125,211,252,.4);
+  background:rgba(255,255,255,.95);
+  color:var(--navy);font-family:'Hind',sans-serif;
+  font-size:1rem;outline:none;
+  transition:border-color .2s;
+}
+.name-input:focus{border-color:var(--sky);}
+
+/* ═══════════════════ FAQ ═══════════════════ */
+.faq-list{display:flex;flex-direction:column;gap:12px;}
+.fi{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:border-color .25s,box-shadow .25s;
+}
+.fi.open{border-color:var(--sky);box-shadow:var(--shadow-lg);}
+.fq{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;cursor:pointer;gap:12px;
+  transition:background .18s;
+}
+.fq:hover{background:var(--sky-light);}
+.fqt{font-family:'Baloo 2',cursive;font-size:.98rem;color:var(--navy);font-weight:700;flex:1;line-height:1.4;}
+.fic{
+  width:28px;height:28px;
+  background:var(--sky-light);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--sky);font-size:1rem;flex-shrink:0;
+  transition:transform .3s,background .25s;
+}
+.fi.open .fic{transform:rotate(45deg);background:var(--sky);color:#fff;}
+.fa{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease,padding .25s;
+  padding:0 20px;color:var(--text2);font-size:.92rem;line-height:1.85;
+}
+.fi.open .fa{max-height:600px;padding:0 20px 18px;}
+
+/* ═══════════════════ VISITOR COUNTER ═══════════════════ */
+.vc-box{
+  position:fixed;bottom:22px;left:18px;
+  background:var(--navy);
+  border:2px solid var(--sky);
+  border-radius:14px;padding:11px 16px;
+  z-index:999;
+  box-shadow:0 8px 24px rgba(10,31,68,.3);
+  min-width:118px;text-align:center;
+  transition:transform .2s;cursor:default;
+}
+.vc-box:hover{transform:scale(1.06);}
+.vi{font-size:1.25rem;}
+.vl{font-size:.66rem;color:#7dd3fc;letter-spacing:1px;text-transform:uppercase;margin:2px 0;}
+.vn{font-family:'Baloo 2',cursive;font-size:1.6rem;font-weight:800;color:#7dd3fc;line-height:1;}
+.vs{font-size:.65rem;color:#a8c4e8;}
+
+/* ═══════════════════ POWERED BY ═══════════════════ */
+.powered{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  background:var(--navy);
+  color:#7dd3fc;padding:8px 28px;
+  font-family:'Baloo 2',cursive;font-weight:800;font-size:.87rem;
+  letter-spacing:1px;text-decoration:none;
+  border-radius:12px 12px 0 0;
+  border:2px solid var(--sky);border-bottom:none;
+  box-shadow:0 -4px 16px rgba(10,31,68,.2);
+  z-index:1000;transition:all .25s;white-space:nowrap;
+}
+.powered:hover{padding-bottom:14px;color:#fff;text-decoration:none;}
+
+/* ═══════════════════ FOOTER ═══════════════════ */
+footer{
+  background:var(--navy);padding:28px 24px 84px;
+  text-align:center;border-top:3px solid var(--sky);
+}
+.fl{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;color:#7dd3fc;margin-bottom:5px;}
+.fd{height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.4),transparent);margin:14px 0;}
+.fc{font-size:.79rem;color:#7090a8;line-height:1.8;}
+
+/* ═══════════════════ TAGS ═══════════════════ */
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:.73rem;font-weight:700;margin-left:5px;vertical-align:middle;}
+.tr{background:#ffebee;color:var(--red);border:1px solid #ef9a9a;}
+.tg{background:var(--green-l);color:var(--green);border:1px solid #a5d6a7;}
+.tb{background:var(--sky-light);color:var(--blue);border:1px solid #90caf9;}
+.ty{background:var(--yellow-l);color:var(--yellow);border:1px solid #ffe082;}
+
+p{margin-bottom:12px;color:var(--text2);font-size:.95rem;}
+p:last-child{margin-bottom:0;}
+h4{font-family:'Baloo 2',cursive;color:var(--navy);font-size:1rem;font-weight:700;margin:18px 0 9px;}
+strong{color:var(--navy);}
+
+@media(max-width:640px){
+  .hero-inner{flex-direction:column;text-align:center;}
+  .hero-chips{justify-content:center;}
+  .dd-wrap{grid-template-columns:1fr;}
+  .toc-ul{columns:1;}
+  .qnav{flex-direction:column;align-items:stretch;}
+  .cert-footer{flex-direction:column;align-items:center;}
+  .cert-score-row{gap:20px;}
+  .cert-inner{padding:26px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- VISITOR COUNTER -->
+<div class="vc-box">
+  <div class="vi">💧</div>
+  <div class="vl">Visitors</div>
+  <div class="vn" id="vcNum">—</div>
+  <div class="vs">आज के दर्शक</div>
+</div>
+
+<!-- POWERED BY -->
+<a class="powered" href="https://www.youtube.com/@safetygurukul?sub_confirmation=1" target="_blank">
+  🎓 Powered by Safety Gurukul — Subscribe Now!
+</a>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>⚡ CEA विद्युत संयंत्र सुरक्षा विनियम 2011</span> | लाइव इन्सुलेटर धुलाई व परीक्षण — Safety Manual Series
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge-wrap">💧</div>
+    <div class="hero-text">
+      <div class="hero-tag">🏭 Thermal Power Plant · Safety Manual</div>
+      <h1>लाइव <em>इन्सुलेटर धुलाई</em><br>व परीक्षण सुरक्षा</h1>
+      <p class="hero-sub">Live Line Insulator Washing & Testing — CEA विनियम 2011, IE Rules 1956, IS 8399 एवं CBIP मैनुअल के अनुसार</p>
+      <div class="hero-chips">
+        <div class="hchip"><span>📋</span> CEA Regs 2011</div>
+        <div class="hchip"><span>📐</span> IE Rules 1956</div>
+        <div class="hchip"><span>🔬</span> IS 8399 / CBIP</div>
+        <div class="hchip"><span>💧</span> Live Line Technique</div>
+        <div class="hchip"><span>⚡</span> EHV/HV Safety</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TOC -->
+<section style="padding:34px 0 14px;" class="bg-white">
+  <div class="container">
+    <div class="toc reveal">
+      <div class="toc-title">📑 विषय-सूची</div>
+      <ul class="toc-ul">
+        <li><a href="#intro">परिचय एवं महत्व</a></li>
+        <li><a href="#standards">CEA / IE मानक</a></li>
+        <li><a href="#washing">लाइव धुलाई — प्रक्रिया</a></li>
+        <li><a href="#testing">लाइव परीक्षण — प्रक्रिया</a></li>
+        <li><a href="#weather">मौसम / Water Resistivity</a></li>
+        <li><a href="#safety-dist">सुरक्षित दूरी मानक</a></li>
+        <li><a href="#dos-donts">Dos & Don'ts</a></li>
+        <li><a href="#ppe">PPE आवश्यकताएं</a></li>
+        <li><a href="#permit">Permit to Work</a></li>
+        <li><a href="#checklist">निरीक्षण चेकलिस्ट</a></li>
+        <li><a href="#quiz-sec">प्रश्नोत्तरी + प्रमाणपत्र</a></li>
+        <li><a href="#faq-sec">सामान्य प्रश्न (FAQ)</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">💡</div>
+      <div><div class="sec-title">परिचय एवं <span>महत्व</span></div></div>
+    </div>
+    <div class="reveal">
+      <p>थर्मल पावर प्लांट में ट्रांसमिशन और डिस्ट्रीब्यूशन लाइनों पर लगे <strong>इन्सुलेटर</strong> समय के साथ धूल, राख, नमक, औद्योगिक प्रदूषण और पक्षियों की बीट से दूषित हो जाते हैं। दूषित इन्सुलेटर पर <strong>Flashover</strong> और <strong>Leakage Current</strong> बढ़ जाती है जिससे लाइन ट्रिपिंग, पावर आउटेज और गंभीर दुर्घटनाएं हो सकती हैं।</p>
+      <p><strong>Live Line Insulator Washing</strong> (लाइव इन्सुलेटर धुलाई) और <strong>Live Line Testing</strong> (लाइव परीक्षण) वे विशेष तकनीकें हैं जो विद्युत लाइन को De-energize किए बिना — अर्थात उस पर करंट प्रवाहित रहते हुए — इन्सुलेटर की सफाई और परीक्षण की अनुमति देती हैं। इससे विद्युत आपूर्ति बाधित नहीं होती, परंतु इसमें अत्यंत विशेष प्रशिक्षण, उपकरण और सुरक्षा प्रक्रियाओं की आवश्यकता होती है।</p>
+    </div>
+    <div class="grid reveal" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-ico">🧩</div>
+        <h3>Flashover — प्रमुख खतरा</h3>
+        <p>दूषित इन्सुलेटर पर Pollution Layer + नमी = Leakage Current → Flashover। EHV लाइन पर Flashover से बड़ी दुर्घटना और Power Outage।</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">💰</div>
+        <h3>आर्थिक महत्व</h3>
+        <p>Live Washing से Line Shutdown नहीं। 500 MW Unit के लिए प्रत्येक घंटे का Outage ₹25–50 लाख का नुकसान। Live Technique = Outage Zero।</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">⚖️</div>
+        <h3>कानूनी बाध्यता</h3>
+        <p>CEA Regulation 2011 Rule 44, IE Rules 1956 Rule 64 — Live Line Work के लिए Special Permit, Trained Gang, और निर्धारित Equipment अनिवार्य।</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">🔬</div>
+        <h3>Live Testing — आवश्यकता</h3>
+        <p>Zero-Value Disc, Cracked Porcelain, Flashover Damaged Insulator की पहचान — लाइन चालू रहते हुए। CBIP Manual के अनुसार Annual Insulator Survey।</p>
+      </div>
+    </div>
+    <div class="box b-red reveal" style="margin-top:20px;">
+      <div class="bico">🚨</div>
+      <p><strong>अत्यंत महत्वपूर्ण:</strong> Live Line Insulator Washing और Testing — थर्मल पावर प्लांट के सबसे खतरनाक कार्यों में से एक है। <strong>बिना विशेष प्रशिक्षण, प्रमाणित उपकरण और CEA-अनुमोदित Procedure के यह कार्य कभी न करें।</strong> अनुभवहीन व्यक्ति द्वारा किया गया एक छोटा-सा गलत कदम भी घातक हो सकता है।</p>
+    </div>
+  </div>
+</section>
+
+<!-- STANDARDS -->
+<section id="standards" class="bg-white">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">📋</div>
+      <div><div class="sec-title">CEA / IE <span>नियामक मानक</span></div></div>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>नियामक / मानक</th><th>नियम / भाग</th><th>प्रावधान</th><th>लागू</th></tr></thead>
+        <tbody>
+          <tr><td>CEA Regulation 2011</td><td>Rule 44, 45</td><td>Live Line Work — Permit, Trained Gang, Minimum Approach Distance</td><td>सभी विद्युत संयंत्र</td></tr>
+          <tr><td>IE Rules 1956</td><td>Rule 64, 66</td><td>HV/EHV Line Work Safety — Clearances, Qualified Person</td><td>भारत — सभी</td></tr>
+          <tr><td>IS 8399</td><td>Live Line Washing</td><td>Water Resistivity, Nozzle, Pressure, Min. Distance</td><td>Live Washing</td></tr>
+          <tr><td>CBIP Manual T-27</td><td>Insulator Testing</td><td>Live Testing Procedure — Disc Insulator, String</td><td>Live Testing</td></tr>
+          <tr><td>IS 2544</td><td>Porcelain Insulators</td><td>Design, Testing Standards for HV Insulators</td><td>Insulator Selection</td></tr>
+          <tr><td>IEC 60507</td><td>Pollution Testing</td><td>Artificial Pollution Test — Flashover Level</td><td>Insulator Rating</td></tr>
+          <tr><td>OSHA 1910.269</td><td>Electric Power</td><td>Minimum Approach Distance, Live-line Tools</td><td>Reference</td></tr>
+          <tr><td>Electricity Act 2003</td><td>Section 53</td><td>Safety Standards Compliance — Penalty</td><td>कानूनी दायित्व</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box b-blue reveal" style="margin-top:16px;">
+      <div class="bico">💡</div>
+      <p><strong>IS 8399 — Live Insulator Washing:</strong> यह भारतीय मानक Live Line Insulator Washing के लिए न्यूनतम Water Resistivity (50,000 Ω·cm for HV, 100,000 Ω·cm for EHV), Nozzle Pressure (3–5 kg/cm²), Stream Length, और Minimum Approach Distance निर्धारित करता है। IS 8399 का पालन CEA Regulation के अंतर्गत अनिवार्य है।</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE WASHING PROCEDURE -->
+<section id="washing">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">💧</div>
+      <div><div class="sec-title">लाइव इन्सुलेटर <span>धुलाई प्रक्रिया</span></div></div>
+    </div>
+    <div class="reveal">
+      <p>Live Line Insulator Washing में Pressurized Water Jet का उपयोग करके Energized Insulator String को बिना छुए साफ किया जाता है। IS 8399 और CEA Regulation के अनुसार निम्न प्रक्रिया का पालन अनिवार्य है:</p>
+    </div>
+
+    <h4 style="margin-top:24px;">🔧 उपकरण एवं पानी की आवश्यकताएं</h4>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>पैरामीटर</th><th>HV (11–33 kV)</th><th>EHV (66–220 kV)</th><th>UHV (400–765 kV)</th><th>IS/CEA संदर्भ</th></tr></thead>
+        <tbody>
+          <tr><td>Water Resistivity</td><td>≥ 50,000 Ω·cm</td><td>≥ 75,000 Ω·cm</td><td>≥ 100,000 Ω·cm</td><td>IS 8399</td></tr>
+          <tr><td>Nozzle Pressure</td><td>3–5 kg/cm²</td><td>4–6 kg/cm²</td><td>5–7 kg/cm²</td><td>IS 8399</td></tr>
+          <tr><td>Nozzle Diameter</td><td>6–8 mm</td><td>6–8 mm</td><td>5–7 mm</td><td>Manufacturer</td></tr>
+          <tr><td>Minimum Stream Length</td><td>3 m</td><td>5 m</td><td>8 m+</td><td>IS 8399</td></tr>
+          <tr><td>Min. Approach Distance (Operator to Live Part)</td><td>1.2 m</td><td>2.5 m</td><td>4.0 m+</td><td>IE Rule 64</td></tr>
+          <tr><td>Conductivity Test</td><td>Before Each Session</td><td>Before Each Session</td><td>Before Each Session</td><td>IS 8399</td></tr>
+          <tr><td>Wind Speed Limit</td><td>≤ 20 km/h</td><td>≤ 15 km/h</td><td>≤ 10 km/h</td><td>CEA/CBIP</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>📋 धुलाई की चरण-दर-चरण प्रक्रिया</h4>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="sn">1</div><div class="sl"></div>
+        <div class="sb">
+          <h4>✅ Pre-work Planning और Permit</h4>
+          <p>CEA Rule 44 — Written Work Permit अनिवार्य। Line Supervisor की अनुमति। Weather Forecast जाँच। Water Quality Test (Resistivity)। Gang Briefing। Emergency Plan तैयार।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">2</div><div class="sl"></div>
+        <div class="sb">
+          <h4>💧 Water Resistivity परीक्षण</h4>
+          <p>प्रत्येक धुलाई सत्र से पहले और हर 2 घंटे में Water Resistivity जाँचें। यदि Resistivity निर्धारित सीमा से कम हो — काम बंद। Test Record Permit के साथ संलग्न करें।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">3</div><div class="sl"></div>
+        <div class="sb">
+          <h4>🌤️ मौसम जाँच</h4>
+          <p>Rain, Fog, Mist, Thunderstorm, High Humidity (&gt;80%) — धुलाई बंद। Wind Speed Limit जाँचें। Temperature — Heavy Fog में न करें। Live Line Meter से Leakage Current Check।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">4</div><div class="sl"></div>
+        <div class="sb">
+          <h4>📍 Positioning — सही दूरी बनाए रखें</h4>
+          <p>IS 8399 के अनुसार Minimum Approach Distance। Insulator String के नीचे या ऊपर से धोएं — कभी किनारे से नहीं। Water Jet का Angle — सही दिशा में। Ground पर खड़े रहें — Tower पर चढ़ना वर्जित।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">5</div><div class="sl"></div>
+        <div class="sb">
+          <h4>🚿 धुलाई तकनीक</h4>
+          <p>Insulator के नीचे से शुरू करें (Earth End से Line End की तरफ)। Short Bursts — Continuous Stream नहीं। प्रत्येक Disc को Thorough Wash। Water Runoff Direction — Ground की तरफ, Line की तरफ नहीं।</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="sn">6</div><div class="sl"></div>
+        <div class="sb">
+          <h4>🔍 Post-washing Inspection</h4>
+          <p>धुलाई के बाद Visual Inspection। Leakage Current घटी या नहीं — Clamp Ammeter से। Contamination Level Assessment। Next Washing Schedule निर्धारण। Work Record लॉगबुक में।</p>
+        </div>
+      </div>
+    </div>
+    <div class="box b-orange reveal" style="margin-top:18px;">
+      <div class="bico">⚠️</div>
+      <p><strong>Water Jet एक Conductor है:</strong> पानी की धारा Energized Conductor तक विद्युत ला सकती है। इसीलिए Water Resistivity और Stream Length Critical हैं — इनमें कोई समझौता नहीं। एक बार भी गलत Water Quality से — Operator को Fatal Shock।</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TESTING PROCEDURE -->
+<section id="testing" class="bg-white">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">🔬</div>
+      <div><div class="sec-title">लाइव <span>इन्सुलेटर परीक्षण प्रक्रिया</span></div></div>
+    </div>
+    <div class="reveal">
+      <p>Live Line Insulator Testing में Energized String पर रहते हुए खराब (Zero-Value / Faulty) Disc Insulators की पहचान की जाती है। CBIP Manual T-27 और CEA के अनुसार:</p>
+    </div>
+    <div class="grid reveal" style="margin-top:20px;">
+      <div class="card">
+        <div class="card-ico">🔋</div>
+        <h3>Voltage Distribution Method</h3>
+        <p>Disc-to-Disc Voltage Measurement। प्रत्येक Disc का आदर्श Share ≈ Total Voltage ÷ No. of Discs। Zero-value Disc — 0V Reading। <strong>Spark Gap Tester / Field Meter</strong> उपयोग — Live Line Tool से।</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">⚡</div>
+        <h3>Impulse Tester (Corona Method)</h3>
+        <p>Healthy Disc पर Corona Discharge होती है — Faulty पर नहीं। UV Camera से Corona देखें (Remote, Safe Distance)। Sound Method — Healthy Disc पर Specific Sound।</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">📡</div>
+        <h3>Electrostatic Method</h3>
+        <p>Non-contact Voltage Detector। Each Disc का Voltage Distribution Pattern। Safe Distance से Measurement। Modern Digital HV Field Meter।</p>
+      </div>
+      <div class="card">
+        <div class="card-ico">🌡️</div>
+        <h3>Thermal Imaging (IR Survey)</h3>
+        <p>Energized Insulator की Thermal Camera से Survey। Hot Spot = Faulty Insulator। Safe Distance से — No Physical Contact। Annual Survey CBIP अनुशंसित।</p>
+      </div>
+    </div>
+
+    <h4>⚡ Testing Tools — Live Line के लिए</h4>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>उपकरण</th><th>उपयोग</th><th>IS / मानक</th><th>Calibration</th></tr></thead>
+        <tbody>
+          <tr><td>Disc Insulator Tester (Spark Gap)</td><td>Disc-by-Disc Voltage</td><td>CBIP T-27 / IS 8399</td><td>वार्षिक</td></tr>
+          <tr><td>Live Line HV Voltmeter</td><td>String Voltage Distribution</td><td>IS 8399 / IEC</td><td>6 माह</td></tr>
+          <tr><td>UV Camera (Remote)</td><td>Corona Detection</td><td>CBIP Rec.</td><td>वार्षिक</td></tr>
+          <tr><td>Thermal/Infrared Camera</td><td>Hot Spot Detection</td><td>IEEE 1024</td><td>वार्षिक</td></tr>
+          <tr><td>Capacitive Field Meter</td><td>Electric Field Measurement</td><td>OSHA 1910.269</td><td>6 माह</td></tr>
+          <tr><td>Insulation Tester (Megger)</td><td>Isolated String Test</td><td>IS 1248</td><td>वार्षिक</td></tr>
+          <tr><td>Clamp Ammeter (HV)</td><td>Leakage Current</td><td>IS 8399</td><td>6 माह</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box b-blue reveal" style="margin-top:16px;">
+      <div class="bico">🔬</div>
+      <p><strong>Critical Point — Zero Value Disc:</strong> एक String में एक Zero-Value (Short-circuited) Disc होने पर उस Disc की Voltage = 0 और बाकी Discs पर Voltage बढ़ जाती है। यदि ज्यादा Zero-Value Discs हों — Remaining Discs पर Overvoltage → Flashover। CBIP के अनुसार: 100 kV Line पर एक String में 14 Discs में से 2 से अधिक Zero-Value = String Replace करें।</p>
+    </div>
+  </div>
+</section>
+
+<!-- WEATHER & RESISTIVITY -->
+<section id="weather">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">🌤️</div>
+      <div><div class="sec-title">मौसम प्रतिबंध <span>व Water Resistivity</span></div></div>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>मौसम / स्थिति</th><th>Live Washing</th><th>Live Testing</th><th>कारण</th></tr></thead>
+        <tbody>
+          <tr><td>बारिश / Rain</td><td>❌ बंद</td><td>❌ बंद</td><td>Flashover खतरा, Water Conductivity बढ़ी</td></tr>
+          <tr><td>कोहरा / Fog / Mist</td><td>❌ बंद</td><td>❌ बंद</td><td>Visibility कम, Humidity अत्यधिक</td></tr>
+          <tr><td>आंधी-तूफान / Thunderstorm</td><td>❌ बंद</td><td>❌ बंद</td><td>Lightning खतरा, Induced Voltage</td></tr>
+          <tr><td>तेज हवा &gt;20 km/h</td><td>❌ बंद</td><td>⚠️ सावधानी</td><td>Water Drift — MAD भंग हो सकता है</td></tr>
+          <tr><td>Relative Humidity &gt;80%</td><td>❌ बंद</td><td>⚠️ सावधानी</td><td>Insulator Wet — Leakage बढ़ी</td></tr>
+          <tr><td>Temperature &lt;5°C</td><td>⚠️ सावधानी</td><td>✅ ठीक</td><td>Ice/Frost — Insulator पर</td></tr>
+          <tr><td>साफ मौसम, कम हवा</td><td>✅ उचित</td><td>✅ उचित</td><td>Ideal Conditions</td></tr>
+          <tr><td>Hot Sunny Day (&gt;40°C)</td><td>⚠️ Heat Stress</td><td>✅ ठीक</td><td>Operator Safety — Hydration</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box b-yellow reveal" style="margin-top:16px;">
+      <div class="bico">💧</div>
+      <p><strong>Water Quality — Daily Test अनिवार्य:</strong> प्रत्येक कार्य दिवस में Water Resistivity का Portable Conductivity Meter से Test अनिवार्य। पानी का Source बदलने पर तत्काल फिर Test करें। IS 8399 के अनुसार Test Record Maintenance Log में संरक्षित रखें।</p>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY DISTANCES -->
+<section id="safety-dist" class="bg-white">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">📏</div>
+      <div><div class="sec-title">सुरक्षित दूरी <span>मानक (MAD)</span></div></div>
+    </div>
+    <div class="reveal">
+      <p><strong>MAD (Minimum Approach Distance)</strong> — IE Rule 64 और CEA Regulation 2011 के अनुसार Live Line Work में Operator का Live Parts से न्यूनतम दूरी:</p>
+    </div>
+    <div class="tbl-wrap reveal" style="margin-top:14px;">
+      <table>
+        <thead><tr><th>वोल्टेज</th><th>Washing MAD (Operator)</th><th>Testing MAD</th><th>Water Stream (Min.)</th><th>Tower Clearance</th></tr></thead>
+        <tbody>
+          <tr><td>11 kV</td><td>0.9 m</td><td>0.9 m</td><td>3 m</td><td>1.2 m</td></tr>
+          <tr><td>33 kV</td><td>1.2 m</td><td>1.0 m</td><td>3.5 m</td><td>1.5 m</td></tr>
+          <tr><td>66 kV</td><td>1.5 m</td><td>1.2 m</td><td>4.0 m</td><td>1.8 m</td></tr>
+          <tr><td>132 kV</td><td>2.0 m</td><td>1.5 m</td><td>5.0 m</td><td>2.0 m</td></tr>
+          <tr><td>220 kV</td><td>2.5 m</td><td>2.0 m</td><td>6.0 m</td><td>2.5 m</td></tr>
+          <tr><td>400 kV</td><td>3.5 m</td><td>3.0 m</td><td>8.0 m</td><td>3.5 m</td></tr>
+          <tr><td>765 kV</td><td>5.0 m</td><td>4.5 m</td><td>10.0 m+</td><td>5.0 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box b-red reveal" style="margin-top:14px;">
+      <div class="bico">⛔</div>
+      <p><strong>MAD का उल्लंघन = तत्काल खतरा:</strong> MAD से कम दूरी पर किसी भी व्यक्ति या उपकरण का होना — Flash-over या Direct Arc के माध्यम से घातक विद्युत झटका। Water Stream का Angle गलत होने पर यह Conductor के माध्यम से Operator तक Voltage ला सकती है।</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOS & DONTS -->
+<section id="dos-donts">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">✅</div>
+      <div><div class="sec-title">Dos & <span>Don'ts</span></div></div>
+    </div>
+    <div class="dd-wrap reveal">
+      <!-- DOS -->
+      <div class="dd-col dd-do">
+        <div class="dd-header">
+          <div class="dd-header-ico">✅</div>
+          <div class="dd-header-title">क्या करें (Dos)</div>
+        </div>
+        <div class="dd-body">
+          <div class="dd-item"><span class="di">✅</span><span><strong>हमेशा</strong> CEA-अनुमोदित Written Work Permit लें — कोई भी Live Line Work बिना Permit के नहीं।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>प्रत्येक धुलाई से पहले</strong> Water Resistivity Test करें और IS 8399 की सीमा Verify करें।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>IE Rule 64</strong> के अनुसार Minimum Approach Distance हर समय बनाए रखें।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>Full PPE पहनें</strong> — HV Rubber Gloves, Arc Flash Face Shield, FR Clothing, Insulated Boots।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>प्रशिक्षित और Certified Linesman</strong> ही Live Line Work करेंगे — अनुभवी Supervisor की उपस्थिति में।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>मौसम की जाँच</strong> करें — Wind Speed, Humidity, Rain Forecast — काम से पहले।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>Earth End से Line End</strong> की दिशा में धोएं — कभी विपरीत नहीं।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>Buddy System</strong> — हमेशा 2+ trained persons। अकेले Live Line Work निषेध।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>Insulated Live Line Tools</strong> (Rated for Voltage) ही उपयोग करें — Visual Inspection पहले।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>Emergency Plan</strong> तैयार रखें — Medical Team, 108, First Aid Kit, SCBA।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>Post-work Record</strong> — Logbook में Water Resistivity, Weather, Observations सभी दर्ज करें।</span></div>
+          <div class="dd-item"><span class="di">✅</span><span><strong>Annual Medical</strong> — Live Line Workers का Fitness Certificate अनिवार्य।</span></div>
+        </div>
+      </div>
+      <!-- DONTS -->
+      <div class="dd-col dd-dont">
+        <div class="dd-header">
+          <div class="dd-header-ico">❌</div>
+          <div class="dd-header-title">क्या न करें (Don'ts)</div>
+        </div>
+        <div class="dd-body">
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — बारिश, कोहरे, आंधी या Thunderstorm में Live Washing या Testing करें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — बिना Water Resistivity Test किए पानी की धुलाई शुरू करें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — MAD से कम दूरी पर खड़े हों या उपकरण रखें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — नल के पानी, बोरवेल, या Unknown Source के पानी का बिना Test उपयोग करें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — Insulator के किनारे से या Conductor की तरफ Jet मारें — नीचे से मारें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — Uninsulated या अनुचित Voltage Rating के Tools उपयोग करें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — Supervisor की उपस्थिति के बिना Live Line Work शुरू करें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — Wind &gt;20 km/h में Washing करें — Water Stream Drift हो सकता है।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — Live Line Tester से Conductor को सीधे Touch करें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — PPE पहनने में लापरवाही — "बस थोड़ा सा काम है" सोचकर छोड़ें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — Damaged / Expired / Uncertified Tools का उपयोग करें।</span></div>
+          <div class="dd-item"><span class="di">❌</span><span><strong>कभी नहीं</strong> — Humidity &gt;80% में Washing करें — Leakage Current का खतरा।</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PPE -->
+<section id="ppe" class="bg-sky">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">🦺</div>
+      <div><div class="sec-title">PPE — <span>Live Line सुरक्षा उपकरण</span></div></div>
+    </div>
+    <div class="reveal">
+      <p>CEA Regulation 2011 और NFPA 70E के अनुसार Live Line Insulator Washing और Testing के लिए निम्न PPE अनिवार्य है:</p>
+    </div>
+    <div class="ppe-grid reveal" style="margin-top:20px;">
+      <div class="ppe-card">
+        <div class="ppe-ico">🧤</div>
+        <div class="ppe-nm">HV Rubber Gloves</div>
+        <div class="ppe-ds">IS 4770 / IEC 60903<br>Voltage-rated<br>Leather Over-glove<br>6 माह Test</div>
+      </div>
+      <div class="ppe-card">
+        <div class="ppe-ico">🥿</div>
+        <div class="ppe-nm">Insulated Boots</div>
+        <div class="ppe-ds">IS 13947 / IEC 61111<br>EHV Grade<br>Anti-slip + Waterproof<br>Annual Test</div>
+      </div>
+      <div class="ppe-card">
+        <div class="ppe-ico">🪖</div>
+        <div class="ppe-nm">Arc Flash Helmet</div>
+        <div class="ppe-ds">IS 2925 Class E<br>20kV Dielectric<br>Face Shield attached<br>Non-metallic</div>
+      </div>
+      <div class="ppe-card">
+        <div class="ppe-ico">🧥</div>
+        <div class="ppe-nm">FR / Arc Flash Suit</div>
+        <div class="ppe-ds">NFPA 70E Cat 2+<br>Flame Resistant<br>Waterproof outer<br>Full Body</div>
+      </div>
+      <div class="ppe-card">
+        <div class="ppe-ico">👓</div>
+        <div class="ppe-nm">Safety Glasses</div>
+        <div class="ppe-ds">IS 5983<br>Water Splash<br>Arc Flash rated<br>Side shields</div>
+      </div>
+      <div class="ppe-card">
+        <div class="ppe-ico">🔧</div>
+        <div class="ppe-nm">Insulated Live-line Tool</div>
+        <div class="ppe-ds">IEC 60900<br>Rated Voltage<br>No Cracks/Damage<br>Pre-use Inspect</div>
+      </div>
+      <div class="ppe-card">
+        <div class="ppe-ico">📡</div>
+        <div class="ppe-nm">HV Voltage Detector</div>
+        <div class="ppe-ds">IS 15652<br>Rated Voltage<br>"Test Before Touch"<br>6 माह Cal.</div>
+      </div>
+      <div class="ppe-card">
+        <div class="ppe-ico">⚡</div>
+        <div class="ppe-nm">Water Resistivity Meter</div>
+        <div class="ppe-ds">IS 8399<br>Portable<br>Calibrated<br>Daily Use</div>
+      </div>
+    </div>
+    <div class="box b-green reveal" style="margin-top:20px;">
+      <div class="bico">✅</div>
+      <p><strong>PPE याद रखें — "GABES":</strong> <strong>G</strong>loves (HV Rubber), <strong>A</strong>rc Flash Suit, <strong>B</strong>oots (Insulated), <strong>E</strong>ye Protection, <strong>S</strong>afety Helmet (Class E). इनमें से एक भी छूटा — काम बंद। Live Line Work में PPE पर कोई Compromise नहीं।</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERMIT TO WORK -->
+<section id="permit" class="bg-white">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">📄</div>
+      <div><div class="sec-title">Permit to Work <span>— CEA Rule 44</span></div></div>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>Permit Element</th><th>विवरण</th><th>CEA / IS संदर्भ</th></tr></thead>
+        <tbody>
+          <tr><td>Issuing Authority</td><td>Authorized Electrical Engineer (AEE) — CEA अनुमोदित</td><td>CEA Rule 44</td></tr>
+          <tr><td>Work Scope</td><td>Insulator Location, Voltage Level, Line ID, Tower/Pole No.</td><td>CEA Rule 44</td></tr>
+          <tr><td>Weather Clearance</td><td>Wind Speed &lt;20 km/h, No Rain/Fog, RH &lt;80%</td><td>IS 8399 / CEA</td></tr>
+          <tr><td>Water Resistivity Record</td><td>Test Reading + Time + Tester Name</td><td>IS 8399</td></tr>
+          <tr><td>Gang Qualification</td><td>Trained, Certified Live-line Workers — min. 2</td><td>CEA Rule 44</td></tr>
+          <tr><td>PPE Checklist</td><td>HV Gloves, FR Suit, Boots, Helmet, Face Shield — All Certified</td><td>IE Rules + CEA</td></tr>
+          <tr><td>Tool Inspection Record</td><td>All Tools — Rated Voltage, Visual OK, Calibration Current</td><td>IEC 60900 / IS</td></tr>
+          <tr><td>Emergency Plan</td><td>Nearest Hospital, 108, Medical Personnel, First Aid</td><td>CEA Rule 44</td></tr>
+          <tr><td>Validity</td><td>Specific Day + Shift only। Renewal for each session</td><td>CEA Rule 44</td></tr>
+          <tr><td>Post-work Clearance</td><td>Work Completion Certificate — Gang Leader + Supervisor sign</td><td>CEA Rule 44</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">✅</div>
+      <div><div class="sec-title">Pre-Work <span>निरीक्षण चेकलिस्ट</span></div></div>
+    </div>
+    <div class="reveal"><p>CEA Regulation 2011 के अनुसार प्रत्येक Live Line Washing/Testing से पहले यह चेकलिस्ट भरना अनिवार्य है:</p></div>
+    <div id="chk-wrap" class="reveal" style="margin-top:18px;"></div>
+    <div style="margin-top:14px;" class="reveal">
+      <button class="btn" onclick="resetCL()" style="background:var(--teal);">🔄 चेकलिस्ट रीसेट करें</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz-sec">
+  <div class="container">
+    <div class="sec-head reveal" style="border-color:rgba(255,255,255,.2);">
+      <div class="sec-ico" style="background:rgba(255,255,255,.15);">🧠</div>
+      <div><div class="sec-title">ज्ञान परीक्षण <span>+ प्रमाणपत्र</span></div></div>
+    </div>
+    <div class="reveal" style="margin-bottom:20px;">
+      <p style="color:#a8c4e8;">10 प्रश्नों का उत्तर दें। <strong style="color:#7dd3fc;">70% या अधिक अंक</strong> पाने पर आप Safety Certificate प्राप्त कर सकते हैं!</p>
+      <div class="name-section">
+        <label>📝 अपना नाम दर्ज करें (Certificate के लिए):</label>
+        <input type="text" class="name-input" id="studentName" placeholder="आपका पूरा नाम..." maxlength="60">
+      </div>
+    </div>
+    <div class="quiz-wrap reveal">
+      <div class="qprog">
+        <div class="qpbar"><div class="qpfill" id="qpf"></div></div>
+        <div class="qptxt" id="qpt">0/10</div>
+      </div>
+      <div class="qcard" id="qcard">
+        <div class="qnum" id="qnum">प्रश्न 1/10</div>
+        <div class="qtext" id="qtext"></div>
+        <div class="opts" id="qopts"></div>
+        <div class="qfb" id="qfb"></div>
+      </div>
+      <div class="rbox" id="rbox">
+        <div class="re" id="re"></div>
+        <div class="rs" id="rs"></div>
+        <div class="rm" id="rm"></div>
+        <div class="rbox-btns">
+          <button class="btn" id="certBtn" onclick="showCert()" style="display:none;">🏆 Certificate प्राप्त करें</button>
+          <button class="btn-outline" onclick="restartQ()">🔄 पुनः प्रयास करें</button>
+        </div>
+      </div>
+      <div class="qnav">
+        <div class="spill">स्कोर: <span id="scoreD">0</span>/10</div>
+        <button class="btn" id="nxtBtn" onclick="nextQ()" disabled>अगला प्रश्न →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq-sec" class="bg-white">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-ico">❓</div>
+      <div><div class="sec-title">सामान्य <span>प्रश्न (FAQ)</span></div></div>
+    </div>
+    <div class="faq-list reveal" id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div style="max-width:700px;margin:0 auto;">
+    <div class="fl">💧 Safety Gurukul</div>
+    <p style="color:#7090a8;font-size:.88rem;">लाइव इन्सुलेटर धुलाई व परीक्षण | CEA विनियम 2011 · IS 8399 · CBIP</p>
+    <div class="fd"></div>
+    <div class="fc">यह दस्तावेज़ शैक्षिक उद्देश्यों के लिए है। CEA, BIS एवं CBIP के अद्यतन विनियमों के लिए आधिकारिक वेबसाइट देखें।<br>© 2025 Safety Gurukul | सर्वाधिकार सुरक्षित</div>
+  </div>
+</footer>
+
+<!-- CERTIFICATE MODAL -->
+<div id="cert-modal">
+  <div class="cert-wrap">
+    <button class="cert-close" onclick="closeCert()">✕</button>
+    <div class="cert-inner">
+      <div class="cert-logo">🏆</div>
+      <div class="cert-org">Safety Gurukul · Safety Manual Series</div>
+      <div class="cert-title">सुरक्षा प्रमाणपत्र</div>
+      <div class="cert-subtitle">Certificate of Completion — Thermal Power Plant Safety</div>
+      <div class="cert-divider"></div>
+      <div class="cert-presents">यह प्रमाणित किया जाता है कि</div>
+      <div class="cert-name" id="certName">—</div>
+      <div class="cert-for">ने सफलतापूर्वक पूर्ण किया है</div>
+      <div class="cert-course">लाइव इन्सुलेटर धुलाई व परीक्षण<br>सुरक्षा प्रशिक्षण मॉड्यूल</div>
+      <div class="cert-divider"></div>
+      <div class="cert-score-row">
+        <div class="cert-score-item">
+          <div class="cert-score-val" id="certScore">—</div>
+          <div class="cert-score-lbl">अंक प्राप्त</div>
+        </div>
+        <div class="cert-score-item">
+          <div class="cert-score-val" id="certPct">—</div>
+          <div class="cert-score-lbl">प्रतिशत</div>
+        </div>
+        <div class="cert-score-item">
+          <div class="cert-score-val" id="certDate">—</div>
+          <div class="cert-score-lbl">दिनांक</div>
+        </div>
+      </div>
+      <div class="cert-footer">
+        <div class="cert-sig">
+          <div class="cert-sig-line"></div>
+          <div class="cert-sig-name">Safety Gurukul</div>
+          <div class="cert-sig-role">Safety Training Authority</div>
+        </div>
+        <div class="cert-stamp">
+          SAFETY<br>GURUKUL<br>CERTIFIED<br>✓
+        </div>
+        <div class="cert-sig">
+          <div class="cert-sig-line"></div>
+          <div class="cert-sig-name">Live Line Safety</div>
+          <div class="cert-sig-role">CEA Guidelines 2011</div>
+        </div>
+      </div>
+    </div>
+    <div class="cert-actions">
+      <button class="btn" onclick="printCert()">🖨️ Print / Save</button>
+      <button class="btn-outline" onclick="closeCert()" style="color:var(--navy);border-color:var(--border);">✕ बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── VISITOR COUNTER ── */
+(function(){
+  const K='sg_ins_vc',SK='sg_ins_sess';
+  let c=parseInt(localStorage.getItem(K)||'14320');
+  if(!sessionStorage.getItem(SK)){c++;localStorage.setItem(K,c);sessionStorage.setItem(SK,'1');}
+  const el=document.getElementById('vcNum');
+  let n=c-70;
+  const step=()=>{n=Math.min(n+Math.ceil((c-n)/7+1),c);el.textContent=n.toLocaleString('hi-IN');if(n<c)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+})();
+
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.06});
+document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+
+/* ── CHECKLIST ── */
+const clData=[
+  'Written Work Permit (CEA Rule 44) — Authorized Engineer से जारी और Signed',
+  'Gang Members — कम से कम 2 Trained और Certified Live-line Workers',
+  'Experienced Supervisor — उपस्थित है और Brief हुए हैं',
+  'Weather Check — Rain/Fog/Thunderstorm नहीं, Wind &lt;20 km/h, RH &lt;80%',
+  'Water Resistivity Test — IS 8399 के अनुसार Passed (Reading दर्ज)',
+  'Water Source — Clean, Known Conductivity, IS 8399 Compliant',
+  'Nozzle Pressure — 3–7 kg/cm² (Voltage Level अनुसार) Set है',
+  'HV Rubber Gloves — Air Test + Visual OK, Leather Over-gloves सहित',
+  'Arc Flash Face Shield — Voltage Rated, No Cracks',
+  'FR / Arc Flash Suit — Flame Resistant, Clean, Dry',
+  'Insulated Boots — Visual OK, No Damage',
+  'All Live-line Tools — Voltage Rated, Visual Inspection OK',
+  'HV Voltage Detector — Calibrated, Battery OK, Pre-test Done',
+  'Minimum Approach Distance (MAD) — Marked, All Workers Briefed',
+  'Emergency Contact Numbers — 108, Medical Officer, Line Control',
+  'First Aid Kit — Available and Stocked',
+  'Post-work Record Sheet — Ready for Entry',
+];
+function buildCL(){
+  const sv=JSON.parse(localStorage.getItem('sg_ins_cl')||'{}');
+  document.getElementById('chk-wrap').innerHTML=clData.map((t,i)=>`
+    <div class="ci" onclick="togCL(${i})" style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:${sv[i]?'#e8f5e9':''};border:1px solid ${sv[i]?'#a5d6a7':'var(--border)'};border-radius:10px;margin-bottom:9px;cursor:pointer;transition:all .2s;box-shadow:0 1px 4px rgba(10,31,68,.06);">
+      <div style="width:26px;height:26px;border-radius:8px;border:2px solid ${sv[i]?'var(--green)':'var(--border)'};background:${sv[i]?'var(--green)':'transparent'};display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;flex-shrink:0;transition:all .25s;">
+        ${sv[i]?'✓':''}
+      </div>
+      <span style="color:${sv[i]?'var(--green)':'var(--text2)'};font-size:.92rem;">${t}</span>
+    </div>`).join('');
+}
+function togCL(i){const sv=JSON.parse(localStorage.getItem('sg_ins_cl')||'{}');sv[i]=!sv[i];localStorage.setItem('sg_ins_cl',JSON.stringify(sv));buildCL();}
+function resetCL(){localStorage.removeItem('sg_ins_cl');buildCL();}
+buildCL();
+
+/* ── QUIZ ── */
+const Qs=[
+  {q:'IS 8399 के अनुसार EHV (132 kV) Live Insulator Washing के लिए न्यूनतम Water Resistivity क्या होनी चाहिए?',opts:['10,000 Ω·cm','50,000 Ω·cm','75,000 Ω·cm','100,000 Ω·cm'],ans:1,exp:'IS 8399 के अनुसार EHV (66–220 kV) Live Washing के लिए Water Resistivity ≥75,000 Ω·cm होनी चाहिए। UHV (400kV+) के लिए 100,000 Ω·cm।'},
+  {q:'Live Insulator Washing में Water Jet को किस दिशा में मारना चाहिए?',opts:['Conductor (Line End) से Earth End की तरफ','Earth End से Conductor (Line End) की तरफ','किसी भी किनारे से','ऊपर से नीचे की तरफ'],ans:1,exp:'IS 8399 — धुलाई हमेशा Earth End से Line (Conductor) End की दिशा में करनी चाहिए। इससे Contaminated Water Conductor की तरफ नहीं जाता।'},
+  {q:'CEA Regulation 2011 के किस Rule में Live Line Work Permit का प्रावधान है?',opts:['Rule 30','Rule 44','Rule 22','Rule 50'],ans:1,exp:'CEA विद्युत संयंत्र सुरक्षा विनियम 2011 के Rule 44 में Live Line Work के लिए Written Work Permit, Trained Gang, और MAD का विशेष प्रावधान है।'},
+  {q:'किस मौसम में Live Insulator Washing बिल्कुल बंद कर देनी चाहिए?',opts:['गर्म धूप में','बारिश और कोहरे में','ठंडी सुबह में','हल्की हवा में'],ans:1,exp:'बारिश, कोहरा, Mist और Thunderstorm में Live Washing पूरी तरह बंद होनी चाहिए। Wet Insulator + Water Jet = Flashover का अत्यंत उच्च जोखिम।'},
+  {q:'220 kV Live Line Washing में Operator से Live Parts की Minimum Approach Distance (MAD) कितनी है?',opts:['1.5 m','2.0 m','2.5 m','3.5 m'],ans:2,exp:'IE Rule 64 और IS 8399 के अनुसार 220 kV Live Line Washing में Operator से Live Parts की MAD 2.5 मीटर है।'},
+  {q:'Disc Insulator में "Zero Value Disc" से क्या खतरा होता है?',opts:['कोई खतरा नहीं','बाकी Discs पर Overvoltage → Flashover','String Weight बढ़ती है','Water Leakage होता है'],ans:1,exp:'Zero-Value Disc (Short-circuited) होने पर उसकी Voltage = 0 और बाकी Discs पर Voltage बढ़ जाती है। ज्यादा Zero-Value Discs = Remaining Discs पर Overvoltage → Flashover।'},
+  {q:'Water Resistivity Test — कब करना चाहिए?',opts:['केवल पहले दिन','हर सप्ताह','प्रत्येक धुलाई सत्र से पहले और हर 2 घंटे में','केवल बारिश के बाद'],ans:2,exp:'IS 8399 के अनुसार Water Resistivity Test प्रत्येक धुलाई सत्र से पहले और कार्य के दौरान हर 2 घंटे में करना अनिवार्य है। Water Source बदलने पर तत्काल Test।'},
+  {q:'Live Line Insulator Testing में Thermal Imaging (IR Survey) का क्या लाभ है?',opts:['Insulator का वजन मापना','Energized State में Hot Spot/Faulty Insulator पहचानना','पानी की गुणवत्ता जाँचना','Tower Height मापना'],ans:1,exp:'Thermal Imaging से Energized Insulator का Survey Safe Distance से किया जाता है। Hot Spot = Faulty/Damaged Insulator। इससे Line De-energize किए बिना फेल होने वाले Insulators पहले ही पहचान सकते हैं।'},
+  {q:'Live Line Work के दौरान Minimum Gang Size क्या होनी चाहिए?',opts:['1 Person — अकेले काम करना ठीक है','Minimum 2 Trained Persons','केवल Supervisor काफी है','3 Person जरूरी नहीं'],ans:1,exp:'CEA Rule 44 — Live Line Work में कम से कम 2 Trained और Certified Workers अनिवार्य हैं। Buddy System — अकेले Live Line Work पूर्णतः निषेध।'},
+  {q:'"Test Before Touch" नियम का क्या अर्थ है?',opts:['Test देने के बाद काम करें','काम से पहले HV Voltage Detector से Voltage 0 Verify करें','Morning Test के बाद Touch कर सकते हैं','केवल New Equipment पर Apply होता है'],ans:1,exp:'"Test Before Touch" — किसी भी उपकरण को छूने से पहले HV Voltage Detector से Verify करें कि Voltage 0 है। Live Line Work में भी — MAD Check, Voltage Reading, THEN Proceed।'},
+];
+let cq=0,sc=0,answered=false;
+function loadQ(){
+  const q=Qs[cq];
+  document.getElementById('qnum').textContent=`प्रश्न ${cq+1}/10`;
+  document.getElementById('qtext').textContent=q.q;
+  document.getElementById('qpf').style.width=`${cq*10}%`;
+  document.getElementById('qpt').textContent=`${cq}/10`;
+  document.getElementById('qfb').className='qfb';
+  document.getElementById('nxtBtn').disabled=true;
+  answered=false;
+  document.getElementById('qopts').innerHTML=q.opts.map((o,i)=>`<button class="opt" onclick="selO(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+}
+function selO(i){
+  if(answered)return;answered=true;
+  const q=Qs[cq],btns=document.querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);
+  const fb=document.getElementById('qfb');
+  if(i===q.ans){btns[i].classList.add('correct');sc++;document.getElementById('scoreD').textContent=sc;fb.className='qfb ok show';fb.textContent='✅ सही! '+q.exp;}
+  else{btns[i].classList.add('wrong');btns[q.ans].classList.add('correct');fb.className='qfb err show';fb.textContent='❌ गलत। '+q.exp;}
+  document.getElementById('nxtBtn').disabled=false;
+  if(cq===9)document.getElementById('nxtBtn').textContent='परिणाम देखें ✓';
+}
+function nextQ(){cq++;if(cq>=10){showR();return;}loadQ();}
+function showR(){
+  document.getElementById('qcard').style.display='none';
+  document.getElementById('rbox').classList.add('show');
+  document.getElementById('qpf').style.width='100%';
+  document.getElementById('qpt').textContent='10/10';
+  const p=sc/10;
+  const emoji=p===1?'🏆':p>=.8?'🌟':p>=.7?'👍':p>=.5?'📚':'💪';
+  const msg=p===1?'परफेक्ट! आप Live Line Safety Expert हैं!':p>=.8?'बहुत अच्छा! उत्कृष्ट प्रदर्शन।':p>=.7?'अच्छा! Certificate के योग्य।':'थोड़ा और प्रयास करें।';
+  document.getElementById('re').textContent=emoji;
+  document.getElementById('rs').textContent=`${sc}/10`;
+  document.getElementById('rm').textContent=msg;
+  const certBtn=document.getElementById('certBtn');
+  if(sc>=7){certBtn.style.display='inline-block';}
+  document.getElementById('nxtBtn').style.display='none';
+}
+function restartQ(){
+  cq=0;sc=0;answered=false;
+  document.getElementById('scoreD').textContent=0;
+  document.getElementById('rbox').classList.remove('show');
+  document.getElementById('qcard').style.display='flex';
+  document.getElementById('nxtBtn').style.display='';
+  document.getElementById('nxtBtn').textContent='अगला प्रश्न →';
+  document.getElementById('certBtn').style.display='none';
+  loadQ();
+}
+loadQ();
+
+/* ── CERTIFICATE ── */
+function showCert(){
+  const name=document.getElementById('studentName').value.trim()||'प्रतिभागी';
+  const pct=Math.round((sc/10)*100);
+  const today=new Date().toLocaleDateString('hi-IN',{day:'2-digit',month:'2-digit',year:'numeric'});
+  document.getElementById('certName').textContent=name;
+  document.getElementById('certScore').textContent=`${sc}/10`;
+  document.getElementById('certPct').textContent=`${pct}%`;
+  document.getElementById('certDate').textContent=today;
+  document.getElementById('cert-modal').classList.add('show');
+}
+function closeCert(){document.getElementById('cert-modal').classList.remove('show');}
+function printCert(){
+  const modal=document.getElementById('cert-modal');
+  const wrap=modal.querySelector('.cert-wrap');
+  const win=window.open('','_blank','width=800,height=600');
+  win.document.write(`
+    <html><head><title>Safety Certificate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Hind:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+      body{margin:0;padding:20px;background:#fff;font-family:'Hind',sans-serif;}
+      ${document.querySelector('style').textContent}
+      #cert-modal{position:static;background:none;padding:0;display:block;}
+      .cert-close,.cert-actions{display:none !important;}
+      .cert-wrap{max-width:100%;box-shadow:none;}
+    </style></head><body>
+    ${wrap.outerHTML}
+    <script>window.onload=function(){window.print();}<\/script>
+    </body></html>`);
+  win.document.close();
+}
+
+/* ── FAQ ── */
+const faqs=[
+  {q:'CEA Regulation 2011 में Live Insulator Washing के लिए क्या प्रावधान है?',a:'CEA विद्युत संयंत्र सुरक्षा विनियम 2011 के Rule 44 में Live Line Work के लिए: (1) Authorized Electrical Engineer द्वारा Written Work Permit अनिवार्य, (2) Minimum 2 Trained और Certified Live-line Workers, (3) IE Rule 64 के अनुसार MAD का पालन, (4) IS 8399 के अनुसार उपकरण और Water Quality, (5) Emergency Plan। उल्लंघन पर Electricity Act 2003 के तहत आपराधिक दायित्व।'},
+  {q:'Water Resistivity इतनी महत्वपूर्ण क्यों है?',a:'पानी Conductor है। Water Resistivity जितनी कम होगी — Water Stream उतना अधिक Current Conduct करेगा। यदि Water Resistivity IS 8399 की सीमा से कम हो और Water Stream Energized Insulator पर मारा जाए — Operator तक तत्काल Lethal Current Flow हो सकती है। इसीलिए Daily Test और हर 2 घंटे में Test अनिवार्य है। नल का पानी, Bore Water — सीधे उपयोग नहीं। DM/Deionized Water या Certified Source का उपयोग करें।'},
+  {q:'Zero-Value Disc की पहचान कैसे करें?',a:'CBIP Manual T-27 के अनुसार: (1) Spark Gap Tester से Disc-by-Disc Voltage Measurement — Zero Reading = Faulty Disc; (2) UV Camera से Corona Pattern — Healthy Disc पर Uniform Corona, Faulty पर Absent; (3) Thermal Camera से Hot Spot — Short-circuited Disc गर्म होगी; (4) Voltage Distribution Method — Total String Voltage / No. of Discs = Average, किसी Disc का 0 = Zero Value। CBIP के अनुसार निर्धारित से अधिक Zero-Value Discs = String Replace।'},
+  {q:'Live Washing के दौरान अचानक बारिश आ जाए तो क्या करें?',a:'तुरंत काम बंद करें: (1) Water Supply बंद करें, (2) सभी Workers MAD से पीछे हटें, (3) Insulated Tools सुरक्षित स्थान पर रखें, (4) Supervisor को सूचित करें, (5) Work Permit Cancel — बारिश बंद होने के बाद नई Permit और Weather Check के बाद ही काम शुरू हो सकता है। किसी भी स्थिति में बारिश में Live Washing जारी नहीं रखनी चाहिए।'},
+  {q:'Live Line Workers को क्या विशेष प्रशिक्षण मिलता है?',a:'CEA और Electricity Boards के अनुसार Live Line Workers को: (1) HV/EHV Live Line Theory — MAD, Water Resistivity, Hazards; (2) Practical Training — Mock Drills, Simulation; (3) Certified Training Center से 2–4 सप्ताह का Course; (4) Annual Refresher Training; (5) Medical Fitness Certificate; (6) On-the-Job Assessment by Senior Linesman। CBIP और PGCIL Training Centers में यह Training उपलब्ध है।'},
+  {q:'क्या Bare Hand Method (Potential Method) से Live Insulator Testing की जाती है?',a:'Bare Hand Method (या Potential Method) में Operator को Conductor के Potential पर लाया जाता है और वह Live Parts को Handle करता है — यह Ultra High Voltage (400 kV+) Lines पर Helicopter से या Tower से specialized Operations में किया जाता है। इसमें अत्यंत विशेष Training, Conducting Suit, और Protocol आवश्यक है। इसे साधारण Insulator Washing से भिन्न माना जाता है और इसके लिए Special CEA Authorization आवश्यक है।'},
+  {q:'Leakage Current Monitor का उपयोग क्यों करें?',a:'Leakage Current Monitor (Clamp Ammeter) से Real-time Insulator Health पता चलता है: (1) Clean Insulator पर Leakage Current न्यूनतम होती है; (2) Polluted/Wet Insulator पर Current बढ़ती है; (3) धुलाई के बाद Current कम होनी चाहिए — Washing Effectiveness Verify; (4) Current अचानक बढ़े — तुरंत काम बंद। IS 8399 और CBIP — Live Washing से पहले और बाद में Leakage Current Record अनुशंसित।'},
+  {q:'Live Line Tools का Maintenance कैसे करें?',a:'IEC 60900 / IS के अनुसार: (1) प्रत्येक उपयोग से पहले Visual Inspection — Cracks, Damage, Color Change; (2) Storage — Clean, Dry, Tool Box में। UV Light से दूर; (3) 6 माह में Electrical Dielectric Test — Certified Lab; (4) After Accident/Damage — तुरंत Retire, Never Repair; (5) Record — Tool ID, Purchase Date, Test Dates, Next Test Due; (6) Life Assessment — Manufacturer Guidelines। Expired या Uncertified Tool से काम — जानलेवा।'},
+];
+const fL=document.getElementById('faqList');
+faqs.forEach((f,i)=>{
+  const d=document.createElement('div');
+  d.className='fi';
+  d.innerHTML=`<div class="fq" onclick="togF(${i})"><div class="fqt">${f.q}</div><div class="fic">+</div></div><div class="fa">${f.a}</div>`;
+  fL.appendChild(d);
+});
+function togF(i){
+  const items=document.querySelectorAll('.fi');
+  const isOpen=items[i].classList.contains('open');
+  items.forEach(x=>x.classList.remove('open'));
+  if(!isOpen)items[i].classList.add('open');
+}
+</script>
+</body>
+</html>

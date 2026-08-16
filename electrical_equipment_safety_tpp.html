@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>विद्युत उपकरण सुरक्षा - बस-बार, ट्रांसफॉर्मर, सर्किट ब्रेकर, इंसुलेटर | थर्मल पावर प्लांट</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0d1b2a;
+            --primary-darker: #0a1420;
+            --primary-accent: #ff6b35;
+            --secondary-accent: #f7931e;
+            --tertiary-accent: #00d4ff;
+            --text-light: #ffffff;
+            --text-dark: #0d1b2a;
+            --bg-light: #f0f4f8;
+            --card-bg: #ffffff;
+            --success: #2ecc71;
+            --warning: #e74c3c;
+            --info: #3498db;
+            --border-color: #dfe6e9;
+            --shadow-color: rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a2f4a 50%, #0f2540 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a2f4a 50%, #0f2540 100%);
+            color: var(--text-light);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-accent);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            animation: pulse 20s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+            letter-spacing: -0.5px;
+        }
+
+        header .subtitle {
+            font-size: 1.3em;
+            color: var(--secondary-accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: var(--tertiary-accent);
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary-darker);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-bottom: 3px solid var(--primary-accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            font-size: 0.95em;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--secondary-accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        /* Content Sections */
+        section {
+            background: var(--card-bg);
+            margin-bottom: 35px;
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            border-left: 6px solid var(--primary-accent);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section h2 {
+            color: var(--primary-dark);
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid var(--secondary-accent);
+            font-weight: 700;
+        }
+
+        section h3 {
+            color: var(--primary-accent);
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        section p {
+            color: var(--text-dark);
+            margin-bottom: 18px;
+            line-height: 1.9;
+            font-size: 1.05em;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 20px 0 20px 45px;
+            color: var(--text-dark);
+        }
+
+        li {
+            margin-bottom: 14px;
+            line-height: 1.8;
+            font-size: 1.02em;
+        }
+
+        /* Highlight boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #fff8f0 0%, #fffbf5 100%);
+            border-left: 5px solid var(--primary-accent);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            color: var(--text-dark);
+        }
+
+        .highlight-box.warning {
+            background: linear-gradient(135deg, #ffe8e8 0%, #fff5f5 100%);
+            border-left-color: var(--warning);
+        }
+
+        .highlight-box.success {
+            background: linear-gradient(135deg, #e8f8f5 0%, #f5fdf9 100%);
+            border-left-color: var(--success);
+        }
+
+        .highlight-box.info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f5f9ff 100%);
+            border-left-color: var(--info);
+        }
+
+        .highlight-box strong {
+            color: var(--primary-dark);
+            font-size: 1.08em;
+        }
+
+        .highlight-box ul {
+            margin-left: 25px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.98em;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a2f4a 100%);
+            color: var(--text-light);
+            padding: 18px;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 3px solid var(--primary-accent);
+        }
+
+        table td {
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        table tr:hover {
+            background: linear-gradient(90deg, rgba(255, 107, 53, 0.05), transparent);
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--card-bg);
+            margin-bottom: 35px;
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            border-left: 6px solid var(--info);
+            animation: slideUp 0.6s ease;
+        }
+
+        .quiz-container h2 {
+            color: var(--primary-dark);
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid var(--info);
+            font-weight: 700;
+        }
+
+        .question {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f4f8 100%);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--info);
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+        }
+
+        .question p {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 18px;
+            font-size: 1.12em;
+        }
+
+        .option {
+            padding: 14px 18px;
+            margin: 12px 0;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            font-size: 1.02em;
+        }
+
+        .option:hover {
+            border-color: var(--info);
+            background: rgba(52, 152, 219, 0.08);
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: rgba(46, 204, 113, 0.12);
+        }
+
+        .option.incorrect {
+            border-color: var(--warning);
+            background: rgba(231, 76, 60, 0.12);
+        }
+
+        .result-message {
+            padding: 16px;
+            margin-top: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+            font-size: 1.02em;
+        }
+
+        .result-message.correct {
+            background: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+            border-left: 4px solid var(--success);
+        }
+
+        .result-message.incorrect {
+            background: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+            border-left: 4px solid var(--warning);
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            background: var(--card-bg);
+            margin-bottom: 35px;
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            border-left: 6px solid var(--secondary-accent);
+            animation: slideUp 0.6s ease;
+        }
+
+        .faq-container h2 {
+            color: var(--primary-dark);
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid var(--secondary-accent);
+            font-weight: 700;
+        }
+
+        .faq-item {
+            margin-bottom: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--secondary-accent);
+            box-shadow: 0 4px 12px rgba(247, 147, 30, 0.15);
+        }
+
+        .faq-question {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ebf0 100%);
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary-dark);
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(135deg, #eaeef5 0%, #dce2eb 100%);
+            padding-left: 25px;
+        }
+
+        .faq-question::after {
+            content: '▼';
+            font-size: 0.85em;
+            color: var(--primary-accent);
+            transition: transform 0.3s ease;
+            font-weight: 700;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 25px;
+            background: var(--card-bg);
+            color: var(--text-dark);
+            border-top: 2px solid var(--border-color);
+            line-height: 1.9;
+            font-size: 1.02em;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(135deg, var(--primary-accent) 0%, #ff5722 100%);
+            color: var(--text-light);
+            border: none;
+            padding: 15px 38px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+            background: linear-gradient(135deg, #ff5722 0%, var(--primary-accent) 100%);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Visitor Counter */
+        .visitor-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, var(--primary-accent) 0%, #ff5722 100%);
+            color: var(--text-light);
+            padding: 24px 28px;
+            border-radius: 60px;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+            font-weight: 800;
+            font-size: 1.2em;
+            z-index: 90;
+            animation: slideUp 0.6s ease;
+            text-align: center;
+            min-width: 110px;
+        }
+
+        .visitor-counter span {
+            display: block;
+            font-size: 0.75em;
+            opacity: 0.95;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .visitor-counter div {
+            font-size: 1.8em;
+            font-weight: 900;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-darker);
+            color: var(--text-light);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            border-top: 4px solid var(--primary-accent);
+        }
+
+        .powered-by {
+            font-size: 1.15em;
+            margin-bottom: 15px;
+        }
+
+        .powered-by a {
+            color: var(--secondary-accent);
+            text-decoration: none;
+            font-weight: 800;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 1.1em;
+        }
+
+        .powered-by a:hover {
+            color: var(--text-light);
+            text-shadow: 0 0 15px var(--secondary-accent);
+            transform: scale(1.08);
+        }
+
+        footer p {
+            font-size: 0.98em;
+            opacity: 0.92;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header .subtitle {
+                font-size: 1.1em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            nav a {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding: 12px;
+            }
+
+            section {
+                padding: 30px 20px;
+            }
+
+            section h2 {
+                font-size: 1.7em;
+            }
+
+            section h3 {
+                font-size: 1.3em;
+            }
+
+            .visitor-counter {
+                bottom: 20px;
+                left: 20px;
+                padding: 18px 22px;
+                font-size: 1em;
+            }
+
+            .question p {
+                font-size: 1.05em;
+            }
+
+            table {
+                font-size: 0.92em;
+            }
+
+            table th, table td {
+                padding: 12px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            nav, .visitor-counter, footer {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>⚡ विद्युत उपकरण सुरक्षा</h1>
+        <div class="subtitle">बस-बार, ट्रांसफॉर्मर, सर्किट ब्रेकर, इंसुलेटर</div>
+        <p>थर्मल पावर प्लांट सुरक्षा मैनुअल | CEA दिशानिर्देश अनुसार</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#introduction">परिचय</a></li>
+            <li><a href="#busbars">बस-बार</a></li>
+            <li><a href="#transformers">ट्रांसफॉर्मर</a></li>
+            <li><a href="#circuit-breakers">सर्किट ब्रेकर</a></li>
+            <li><a href="#insulators">इंसुलेटर</a></li>
+            <li><a href="#safety">सुरक्षा प्रक्रियाएं</a></li>
+            <li><a href="#quiz">क्विज़</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <!-- Visitor Counter -->
+    <div class="visitor-counter">
+        <span>आगंतुक</span>
+        <div id="counter">0</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Introduction Section -->
+        <section id="introduction">
+            <h2>परिचय</h2>
+            <p>थर्मल पावर प्लांट में उच्च वोल्टेज विद्युत उपकरणों जैसे बस-बार, ट्रांसफॉर्मर, सर्किट ब्रेकर और इंसुलेटर के साथ काम करना अत्यंत खतरनाक है। इन उपकरणों पर गलत तरीके से काम करने से गंभीर विद्युत झटका, जलन, मृत्यु या विस्फोट हो सकता है।</p>
+            
+            <div class="highlight-box warning">
+                <strong>⚠️ महत्वपूर्ण चेतावनी:</strong> ये उपकरण हजारों वोल्ट की विद्युत ऊर्जा को संभालते हैं। एक पल की असावधानी घातक परिणाम दे सकती है।
+            </div>
+
+            <h3>सुरक्षा मानक और दिशानिर्देश</h3>
+            <p>यह ब्लॉग Central Electricity Authority (CEA) द्वारा जारी दिशानिर्देशों और निम्नलिखित अंतर्राष्ट्रीय मानकों पर आधारित है:</p>
+            <ul>
+                <li>IEC 61936-1 (विद्युत संयंत्र सुरक्षा)</li>
+                <li>IS 1012-2004 (विद्युत सुरक्षा अभ्यास)</li>
+                <li>BS 7909 (संरक्षण प्रणाली)</li>
+                <li>NFPA 70 (राष्ट्रीय विद्युत संहिता)</li>
+                <li>भारतीय विद्युत अधिनियम 2003</li>
+            </ul>
+
+            <div class="highlight-box success">
+                <strong>✓ महत्वपूर्ण:</strong> सभी कर्मचारियों को इन दिशानिर्देशों का कड़ाई से पालन करना अनिवार्य है।
+            </div>
+        </section>
+
+        <!-- Bus-bars Section -->
+        <section id="busbars">
+            <h2>बस-बार (Bus-Bars)</h2>
+            
+            <h3>बस-बार क्या है?</h3>
+            <p>बस-बार तांबे, एल्यूमीनियम या अन्य चालक धातु की एक या अधिक छड़ें होती हैं जो विद्युत संयंत्र में उच्च प्रवाह विद्युत को एक स्थान से दूसरे स्थान पर ले जाती हैं। ये आमतौर पर कई किलोवोल्ट तक की विद्युत ऊर्जा को सहन करते हैं।</p>
+
+            <div class="highlight-box info">
+                <strong>ℹ️ विशेषताएं:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>बेहद उच्च विद्युत प्रवाह क्षमता (1000A तक)</li>
+                    <li>उच्च तापमान (60-80°C तक पहुंच सकता है)</li>
+                    <li>आसान विद्युत संचालक (कम विद्युत प्रतिरोध)</li>
+                    <li>अक्सर धातु फ्रेम से जुड़ा होता है</li>
+                </ul>
+            </div>
+
+            <h3>बस-बार पर काम करते समय सुरक्षा</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>सुरक्षा उपाय</th>
+                        <th>विवरण</th>
+                        <th>क्यों जरूरी है</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>लिखित अनुमति</strong></td>
+                        <td>काम शुरू करने से पहले सुपरवाइजर से अनुमति लें</td>
+                        <td>सभी जोखिमों का आकलन किया जा सकता है</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ऊर्जा निष्कर्षण</strong></td>
+                        <td>बस-बार को पूरी तरह बंद करें और ग्राउंड करें</td>
+                        <td>विद्युत का खतरा समाप्त करने के लिए</td>
+                    </tr>
+                    <tr>
+                        <td><strong>परीक्षा करें</strong></td>
+                        <td>वोल्टेज मीटर से सत्यापित करें कि ऊर्जा निष्कर्षित हुई</td>
+                        <td>दुहरी जांच से दुर्घटना का जोखिम कम होता है</td>
+                    </tr>
+                    <tr>
+                        <td><strong>इंसुलेटेड उपकरण</strong></td>
+                        <td>केवल इंसुलेटेड हाथ के औजार का उपयोग करें</td>
+                        <td>विद्युत का प्रवाह शरीर में नहीं होगा</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PPE पहनें</strong></td>
+                        <td>इंसुलेटेड दस्ताने, जूते, हेलमेट</td>
+                        <td>आकस्मिक संपर्क से सुरक्षा</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>बस-बार के प्रकार</h3>
+            <ul>
+                <li><strong>सिंगल बस-बार:</strong> सरल डिजाइन, छोटे संयंत्रों में उपयोग</li>
+                <li><strong>डबल बस-बार:</strong> बेहतर विश्वसनीयता, बड़े संयंत्रों में उपयोग</li>
+                <li><strong>रिंग मेन यूनिट (RMU):</strong> बंद धातु संरचना में बस-बार</li>
+                <li><strong>ट्रांसफर बस-बार:</strong> एक सर्किट से दूसरे में स्विच करने के लिए</li>
+            </ul>
+
+            <div class="highlight-box warning">
+                <strong>⚠️ सावधानी:</strong> बस-बार कभी भी गर्म हो सकता है भले ही वह "बंद" दिखे। हमेशा मानें कि विद्युत मौजूद है जब तक वोल्टेज मीटर से पुष्टि न हो।
+            </div>
+        </section>
+
+        <!-- Transformers Section -->
+        <section id="transformers">
+            <h2>ट्रांसफॉर्मर (Transformers)</h2>
+
+            <h3>ट्रांसफॉर्मर क्या है?</h3>
+            <p>ट्रांसफॉर्मर एक विद्युत उपकरण है जो विद्युत की वोल्टेज (दबाव) को कम या अधिक करता है। थर्मल पावर प्लांट में ट्रांसफॉर्मर लंबी दूरी के लिए विद्युत को 230kV या अधिक तक बढ़ाते हैं और फिर उपयोग के लिए कम करते हैं।</p>
+
+            <h3>ट्रांसफॉर्मर की संरचना</h3>
+            <div class="highlight-box">
+                <strong>प्रमुख भाग:</strong>
+                <ul style="margin-top: 10px;">
+                    <li><strong>कोर:</strong> लोहे या इस्पात की परतें (विद्युत चुंबकीय प्रवाह)</li>
+                    <li><strong>प्राइमरी कुंडली:</strong> इनपुट विद्युत प्राप्त करती है</li>
+                    <li><strong>सेकेंडरी कुंडली:</strong> आउटपुट विद्युत देती है</li>
+                    <li><strong>तेल:</strong> ठंडा रखने और इंसुलेशन के लिए (आमतौर पर खनिज तेल)</li>
+                    <li><strong>टैंक:</strong> धातु का बॉक्स जो सब कुछ रखता है</li>
+                </ul>
+            </div>
+
+            <h3>ट्रांसफॉर्मर के साथ काम करते समय खतरे</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>खतरा</th>
+                        <th>कारण</th>
+                        <th>परिणाम</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>उच्च वोल्टेज</strong></td>
+                        <td>लाखों वोल्ट तक की विद्युत</td>
+                        <td>तत्काल विद्युत झटका और मृत्यु</td>
+                    </tr>
+                    <tr>
+                        <td><strong>विस्फोट का जोखिम</strong></td>
+                        <td>गर्मी और दबाव में तेल बहार निकल सकता है</td>
+                        <td>जलन और संपत्ति को नुकसान</td>
+                    </tr>
+                    <tr>
+                        <td><strong>रासायनिक जोखिम</strong></td>
+                        <td>ट्रांसफॉर्मर तेल विषाक्त हो सकता है</td>
+                        <td>त्वचा को नुकसान या जहर</td>
+                    </tr>
+                    <tr>
+                        <td><strong>तापीय जलन</strong></td>
+                        <td>ट्रांसफॉर्मर बहुत गर्म हो सकता है</td>
+                        <td>गंभीर जलन</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>ट्रांसफॉर्मर पर काम के नियम</h3>
+            <ol>
+                <li><strong>निष्कर्षण का दस्तावेज़:</strong> सभी कनेक्शन अलग करें और दस्तावेज़ बनाएं</li>
+                <li><strong>ग्राउंडिंग:</strong> तीनों चरणों और तटस्थ को ग्राउंड करें</li>
+                <li><strong>तेल का हैंडलिंग:</strong> विशेष कंटेनर में तेल निकालें</li>
+                <li><strong>तापमान जांच:</strong> ट्रांसफॉर्मर के ठंडा होने का इंतजार करें</li>
+                <li><strong>वेंटिलेशन:</strong> ताजी हवा सुनिश्चित करें</li>
+                <li><strong>आग सुरक्षा:</strong> अग्नि灭 यंत्र पास में रखें</li>
+            </ol>
+
+            <div class="highlight-box success">
+                <strong>✓ अच्छी प्रथा:</strong> ट्रांसफॉर्मर के साथ काम करने के बाद, सभी कनेक्शन की सूची बनाएं और फॉटो लें ताकि पुनः स्थापना सही हो सके।
+            </div>
+        </section>
+
+        <!-- Circuit Breakers Section -->
+        <section id="circuit-breakers">
+            <h2>सर्किट ब्रेकर (Circuit Breakers)</h2>
+
+            <h3>सर्किट ब्रेकर क्या है?</h3>
+            <p>सर्किट ब्रेकर एक स्विच है जो स्वचालित रूप से विद्युत की आपूर्ति को बंद कर देता है यदि विद्युत का प्रवाह एक निर्धारित सीमा से अधिक हो जाए। ये विद्युत उपकरणों और लोगों को अधिक विद्युत प्रवाह से बचाते हैं।</p>
+
+            <h3>सर्किट ब्रेकर के प्रकार</h3>
+            <ul>
+                <li><strong>तरल तेल सर्किट ब्रेकर (OCB):</strong> पुराने डिजाइन, बहुत कम उपयोग में</li>
+                <li><strong>एयर ब्लास्ट सर्किट ब्रेकर (ABCB):</strong> संपीड़ित हवा का उपयोग करते हैं</li>
+                <li><strong>वैक्यूम सर्किट ब्रेकर (VCB):</strong> वर्तमान में सबसे आधुनिक और सुरक्षित</li>
+                <li><strong>SF6 सर्किट ब्रेकर:</strong> विशेष गैस (SF6) का उपयोग करते हैं</li>
+            </ul>
+
+            <h3>सर्किट ब्रेकर के साथ काम करते समय सावधानियां</h3>
+            <div class="highlight-box warning">
+                <strong>⚠️ महत्वपूर्ण:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>कभी भी एक वर्तमान सर्किट ब्रेकर को खोलने या बंद करने का प्रयास न करें</li>
+                    <li>सर्किट ब्रेकर को संभालने से पहले, मुख्य डिस्कनेक्ट स्विच को बंद करें</li>
+                    <li>यदि सर्किट ब्रेकर ट्रिप हो गया है, तो इसे तुरंत रीसेट न करें</li>
+                    <li>विस्फोटक गैसों से जांच करें (SF6 या वायु सर्किट ब्रेकर)</li>
+                    <li>सर्किट ब्रेकर को परीक्षण करने के लिए केवल प्रशिक्षित कर्मचारियों को अनुमति दें</li>
+                </ul>
+            </div>
+
+            <h3>सर्किट ब्रेकर का रखरखाव</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>कार्य</th>
+                        <th>आवृत्ति</th>
+                        <th>विवरण</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>दृश्य निरीक्षण</td>
+                        <td>मासिक</td>
+                        <td>क्षति, जंग, या लीकेज के लिए जांच करें</td>
+                    </tr>
+                    <tr>
+                        <td>संचालन परीक्षण</td>
+                        <td>त्रैमासिक</td>
+                        <td>सर्किट ब्रेकर को खोलने और बंद करने का परीक्षण</td>
+                    </tr>
+                    <tr>
+                        <td>तेल विश्लेषण</td>
+                        <td>अर्ध-वार्षिक</td>
+                        <td>विद्युत प्रवाह और प्रदूषण के लिए जांच</td>
+                    </tr>
+                    <tr>
+                        <td>संपूर्ण परीक्षण</td>
+                        <td>वार्षिक</td>
+                        <td>सभी विद्युत और यांत्रिक पहलुओं का परीक्षण</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Insulators Section -->
+        <section id="insulators">
+            <h2>इंसुलेटर (Insulators)</h2>
+
+            <h3>इंसुलेटर क्या है?</h3>
+            <p>इंसुलेटर एक उपकरण है जो विद्युत को एक स्थान से दूसरे स्थान पर जाने से रोकता है। ये आमतौर पर चीनी मिट्टी, कांच, या सिंथेटिक सामग्री से बने होते हैं और बहुत अधिक वोल्टेज को झेल सकते हैं।</p>
+
+            <h3>इंसुलेटर के कार्य</h3>
+            <ul>
+                <li><strong>यांत्रिक समर्थन:</strong> विद्युत तारों और चालकों को संरचना से अलग रखना</li>
+                <li><strong>विद्युत इंसुलेशन:</strong> विद्युत को अवांछित पथों में जाने से रोकना</li>
+                <li><strong>सुरक्षा:</strong> जमीन और संरचनाओं को विद्युत झटके से बचाना</li>
+            </ul>
+
+            <h3>इंसुलेटर के प्रकार</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>प्रकार</th>
+                        <th>सामग्री</th>
+                        <th>उपयोग</th>
+                        <th>वोल्टेज रेटिंग</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>पोर्सिलेन इंसुलेटर</td>
+                        <td>चीनी मिट्टी</td>
+                        <td>ओवरहेड लाइन</td>
+                        <td>तक 765 kV</td>
+                    </tr>
+                    <tr>
+                        <td>ग्लास इंसुलेटर</td>
+                        <td>मजबूत कांच</td>
+                        <td>ओवरहेड लाइन, सबस्टेशन</td>
+                        <td>तक 400 kV</td>
+                    </tr>
+                    <tr>
+                        <td>कंपोजिट इंसुलेटर</td>
+                        <td>पॉलिमर + फाइबर</td>
+                        <td>उच्च प्रदूषण क्षेत्र</td>
+                        <td>तक 765 kV</td>
+                    </tr>
+                    <tr>
+                        <td>बुशिंग इंसुलेटर</td>
+                        <td>पोर्सिलेन/कंपोजिट</td>
+                        <td>ट्रांसफॉर्मर, सर्किट ब्रेकर</td>
+                        <td>तक 345 kV</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>इंसुलेटर के साथ काम करते समय सुरक्षा</h3>
+            <div class="highlight-box success">
+                <strong>✓ सुरक्षा उपाय:</strong>
+                <ul style="margin-top: 10px;">
+                    <li>इंसुलेटर को न छुएं जब तक विद्युत मौजूद है</li>
+                    <li>टूटे हुए इंसुलेटर को तुरंत बदलें</li>
+                    <li>इंसुलेटर की सफाई के लिए सूखे कपड़े का उपयोग करें</li>
+                    <li>नमी या प्रदूषण इंसुलेशन को कमजोर करता है</li>
+                    <li>इंसुलेटर को यांत्रिक नुकसान से बचाएं</li>
+                </ul>
+            </div>
+
+            <h3>इंसुलेटर का निरीक्षण</h3>
+            <ol>
+                <li><strong>दृश्य निरीक्षण:</strong> दरार, चिप, या टूटने के लिए जांच</li>
+                <li><strong>सतह की स्वच्छता:</strong> प्रदूषण या अवशेष साफ करें</li>
+                <li><strong>संरचनात्मक अखंडता:</strong> मजबूती से जुड़े हुए हैं यह सुनिश्चित करें</li>
+                <li><strong>विद्युत परीक्षण:</strong> उच्च वोल्टेज से इंसुलेशन प्रतिरोध परीक्षा</li>
+                <li><strong>पर्यावरणीय कारक:</strong> नमी, तापमान, और प्रदूषण स्तर मापें</li>
+            </ol>
+
+            <div class="highlight-box warning">
+                <strong>⚠️ खतरनाक:</strong> प्रदूषण और नमी इंसुलेटर की क्षमता को 50% तक कम कर सकते हैं। नियमित सफाई और रखरखाव अनिवार्य है।
+            </div>
+        </section>
+
+        <!-- Safety Procedures Section -->
+        <section id="safety">
+            <h2>व्यापक सुरक्षा प्रक्रियाएं</h2>
+
+            <h3>ऊर्जा निष्कर्षण (Lock-out Tag-out)</h3>
+            <p>यह सबसे महत्वपूर्ण सुरक्षा प्रक्रिया है। इसे LOTO कहते हैं।</p>
+            
+            <div class="highlight-box info">
+                <strong>LOTO के 6 चरण:</strong>
+                <ol style="margin-top: 10px;">
+                    <li><strong>अवगत करना:</strong> सभी कर्मचारियों को सूचित करें कि काम होने वाला है</li>
+                    <li><strong>बंद करना:</strong> मुख्य स्विच को बंद करें</li>
+                    <li><strong>तालाबंदी:</strong> स्विच पर अपना व्यक्तिगत ताला लगाएं</li>
+                    <li><strong>टैग लगाना:</strong> स्विच पर एक टैग लगाएं ("काम चल रहा है")</li>
+                    <li><strong>परीक्षण:</strong> वोल्टेज मीटर से सत्यापित करें कि विद्युत बंद है</li>
+                    <li><strong>ग्राउंडिंग:</strong> सभी चरणों को पृथ्वी से जोड़ें</li>
+                </ol>
+            </div>
+
+            <h3>व्यक्तिगत सुरक्षा उपकरण (PPE)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>उपकरण</th>
+                        <th>विनिर्देश</th>
+                        <th>बदलने की अवधि</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>इंसुलेटेड दस्ताने</td>
+                        <td>Class IV (33 kV तक) या Class 2 (17 kV)</td>
+                        <td>6 महीने या क्षतिग्रस्त होने पर</td>
+                    </tr>
+                    <tr>
+                        <td>इंसुलेटेड जूते</td>
+                        <td>विद्युत प्रतिरोधक सोल, कम से कम 100 MΩ</td>
+                        <td>12 महीने</td>
+                    </tr>
+                    <tr>
+                        <td>सुरक्षा हेलमेट</td>
+                        <td>विद्युत प्रतिरोधक, IS 2309</td>
+                        <td>2-3 साल या क्षतिग्रस्त होने पर</td>
+                    </tr>
+                    <tr>
+                        <td>सुरक्षा कक्षा</td>
+                        <td>UV संरक्षण, एंटी-स्क्रैच</td>
+                        <td>6 महीने या क्षतिग्रस्त होने पर</td>
+                    </tr>
+                    <tr>
+                        <td>फेस शील्ड</td>
+                        <td>विद्युत चाप से सुरक्षा, कम से कम 4 mm पॉली</td>
+                        <td>12 महीने</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>विद्युत दुर्घटना में प्राथमिक चिकित्सा</h3>
+            <div class="highlight-box warning">
+                <strong>तत्काल कार्रवाई:</strong>
+                <ol style="margin-top: 10px;">
+                    <li><strong>बिजली से हटाना:</strong> गैर-चालक (लकड़ी की छड़, सूखा कपड़ा) से पीड़ित को विद्युत स्रोत से अलग करें</li>
+                    <li><strong>आपातकालीन सेवाएं:</strong> 108 पर कॉल करें (चिकित्सा सेवा) + अपने कार्यस्थल की आपातकालीन संख्या</li>
+                    <li><strong>CPR:</strong> यदि व्यक्ति बेहोश है और सांस नहीं ले रहा तो तुरंत CPR दें</li>
+                    <li><strong>स्थिर स्थिति:</strong> व्यक्ति को स्थिर रखें, न हिलाएं</li>
+                    <li><strong>जली हुई त्वचा:</strong> ठंडे पानी से धोएं लेकिन बर्फ न लगाएं</li>
+                    <li><strong>निगरानी:</strong> चिकित्सा सहायता आने तक निरंतर निगरानी करें</li>
+                </ol>
+            </div>
+
+            <h3>काम से पहले जांच सूची</h3>
+            <ul>
+                <li>✓ क्या अनुमति पत्र प्राप्त है?</li>
+                <li>✓ क्या ऊर्जा निष्कर्षण किया गया है?</li>
+                <li>✓ क्या तीनों चरण और तटस्थ ग्राउंडेड हैं?</li>
+                <li>✓ क्या वोल्टेज मीटर से परीक्षण किया गया है?</li>
+                <li>✓ क्या सभी PPE पहन लिए गए हैं?</li>
+                <li>✓ क्या नियंत्रक व्यक्ति उपस्थित है?</li>
+                <li>✓ क्या प्राथमिक चिकित्सा दल तैयार है?</li>
+                <li>✓ क्या अग्नि灭 यंत्र पास में हैं?</li>
+            </ul>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="quiz-container">
+            <h2>⚡ अपने ज्ञान का परीक्षण करें</h2>
+
+            <div class="question">
+                <p>1. LOTO का पूरा नाम क्या है?</p>
+                <label class="option">
+                    <input type="radio" name="q1" value="a">
+                    Look-out Turn-on
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="b">
+                    Lock-out Tag-out
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="c">
+                    Lower Order Turn-over
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="d">
+                    Load Operating Time Output
+                </label>
+                <div class="result-message"></div>
+            </div>
+
+            <div class="question">
+                <p>2. बस-बार पर काम करने से पहले क्या आवश्यक है?</p>
+                <label class="option">
+                    <input type="radio" name="q2" value="a">
+                    बस में कुछ देर बैठना
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="b">
+                    ऊर्जा निष्कर्षण और ग्राउंडिंग
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="c">
+                    चाय पीना
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="d">
+                    कोई भी आवश्यकता नहीं
+                </label>
+                <div class="result-message"></div>
+            </div>
+
+            <div class="question">
+                <p>3. ट्रांसफॉर्मर विस्फोट का मुख्य कारण क्या है?</p>
+                <label class="option">
+                    <input type="radio" name="q3" value="a">
+                    तेल में आग लगना
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="b">
+                    शोर बहुत अधिक होना
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="c">
+                    दबाव अत्यधिक होना
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="d">
+                    तापमान कम होना
+                </label>
+                <div class="result-message"></div>
+            </div>
+
+            <div class="question">
+                <p>4. सर्किट ब्रेकर ट्रिप हो जाने के बाद क्या करना चाहिए?</p>
+                <label class="option">
+                    <input type="radio" name="q4" value="a">
+                    तुरंत इसे दोबारा शुरू करें
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="b">
+                    समस्या का पता लगाएं, फिर रीसेट करें
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="c">
+                    इसे खुला छोड़ दें
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="d">
+                    सुपरवाइजर को बताएं
+                </label>
+                <div class="result-message"></div>
+            </div>
+
+            <div class="question">
+                <p>5. टूटा हुआ इंसुलेटर कितनी जल्दी बदला जाना चाहिए?</p>
+                <label class="option">
+                    <input type="radio" name="q5" value="a">
+                    एक सप्ताह में
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="b">
+                    तुरंत (समान दिन में)
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="c">
+                    एक महीने में
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="d">
+                    अगले वर्ष में
+                </label>
+                <div class="result-message"></div>
+            </div>
+
+            <div class="question">
+                <p>6. विद्युत दुर्घटना के बाद प्राथमिक चिकित्सा में पहला कदम क्या है?</p>
+                <label class="option">
+                    <input type="radio" name="q6" value="a">
+                    तुरंत घाव को बांधना
+                </label>
+                <label class="option">
+                    <input type="radio" name="q6" value="b">
+                    पीड़ित को विद्युत स्रोत से अलग करना
+                </label>
+                <label class="option">
+                    <input type="radio" name="q6" value="c">
+                    फोटो लेना
+                </label>
+                <label class="option">
+                    <input type="radio" name="q6" value="d">
+                    पीड़ित को मालिश करना
+                </label>
+                <div class="result-message"></div>
+            </div>
+
+            <div class="question">
+                <p>7. इंसुलेटेड दस्तानों को कितने समय में बदला जाना चाहिए?</p>
+                <label class="option">
+                    <input type="radio" name="q7" value="a">
+                    3 महीने में
+                </label>
+                <label class="option">
+                    <input type="radio" name="q7" value="b">
+                    6 महीने में या क्षतिग्रस्त होने पर
+                </label>
+                <label class="option">
+                    <input type="radio" name="q7" value="c">
+                    12 महीने में
+                </label>
+                <label class="option">
+                    <input type="radio" name="q7" value="d">
+                    कभी नहीं
+                </label>
+                <div class="result-message"></div>
+            </div>
+
+            <button onclick="submitQuiz()">क्विज़ जमा करें और परिणाम देखें</button>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-container">
+            <h2>❓ अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">क्या मैं अकेले विद्युत उपकरण पर काम कर सकता हूँ?</div>
+                <div class="faq-answer">
+                    नहीं, कभी भी अकेले विद्युत उपकरण पर काम न करें। हमेशा कम से कम एक प्रशिक्षित नियंत्रक व्यक्ति आपके साथ होना चाहिए। यदि दुर्घटना होती है, तो दूसरा व्यक्ति तुरंत मदद दे सकता है।
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">क्या नम हाथों से विद्युत स्विच को छूना सुरक्षित है?</div>
+                <div class="faq-answer">
+                    बिल्कुल नहीं! पानी विद्युत का एक अच्छा सुचालक है। नम हाथों से विद्युत स्विच को छूने से गंभीर चोट या मृत्यु हो सकती है। हमेशा सूखे हाथों से विद्युत उपकरणों को हैंडल करें।
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">LOTO प्रक्रिया कितनी महत्वपूर्ण है?</div>
+                <div class="faq-answer">
+                    LOTO प्रक्रिया अत्यंत महत्वपूर्ण है। यह सुनिश्चित करती है कि विद्युत उपकरण पूरी तरह से बंद है और कोई अप्रत्याशित रूप से इसे चालू नहीं कर सकता। विश्वव्यापी 80% विद्युत दुर्घटनाएं LOTO की विफलता के कारण होती हैं।
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">अगर वोल्टेज मीटर विद्युत दिखाता है तो क्या करें?</div>
+                <div class="faq-answer">
+                    अगर वोल्टेज मीटर विद्युत दिखाता है, तो काम को रोक दें। तुरंत सुपरवाइजर को सूचित करें। संभवतः विद्युत पूरी तरह से निष्कर्षित नहीं हुई है। अधिक वोल्टेज को ट्रेस करें और सभी संपर्कों को बंद करें।
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">ट्रांसफॉर्मर के साथ काम करने के बाद तेल को कहाँ फेंका जाए?</div>
+                <div class="faq-answer">
+                    ट्रांसफॉर्मर का तेल विषाक्त और पर्यावरण को नुकसान पहुंचाने वाला है। इसे कभी भी सीधे जमीन में या नाली में न डालें। इसे विशेष कंटेनर में इकट्ठा करें और निर्धारित अपशिष्ट प्रबंधन साइट पर भेजें। यह कानून द्वारा आवश्यक है।
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">क्या बारिश में विद्युत उपकरण पर काम किया जा सकता है?</div>
+                <div class="faq-answer">
+                    नहीं, बारिश में विद्युत उपकरण पर काम करना बहुत खतरनाक है। नमी विद्युत चालकता को बढ़ाती है और इंसुलेशन को कमजोर करती है। केवल आपातकालीन मरम्मत के मामले में ही, और केवल पूर्ण सुरक्षा उपायों के साथ।
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">इंसुलेटर की सफाई कैसे की जाए?</div>
+                <div class="faq-answer">
+                    इंसुलेटर की सफाई सावधानी से की जानी चाहिए। सूखे कपड़े या नरम ब्रश का उपयोग करें। यदि गीली सफाई आवश्यक है, तो विद्युत बंद करें। कभी भी कठोर रसायन या अपघर्षक का उपयोग न करें क्योंकि यह इंसुलेटर को नुकसान पहुंचा सकता है।
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">CPR कैसे दिया जाता है?</div>
+                <div class="faq-answer">
+                    CPR (Cardiopulmonary Resuscitation) देने के लिए: (1) 30 बार छाती को दबाएं तेजी से, (2) फिर 2 बार सांस दें, (3) यह क्रम दोहराएं जब तक चिकित्सा सहायता न आए। यह तकनीक जीवन बचा सकती है। सभी कर्मचारियों को CPR प्रशिक्षण लेना चाहिए।
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">साफ करने के बाद इंसुलेटर को फिर से कब परीक्षण किया जाना चाहिए?</div>
+                <div class="faq-answer">
+                    गीली सफाई के बाद, इंसुलेटर को सूखने दें और फिर विद्युत परीक्षण करें। आमतौर पर 12-24 घंटे सूखने का समय दिया जाता है। सफाई के बाद, पहली बार विद्युत दिए जाने से पहले, मेगा ओम मीटर से परीक्षा लें।
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">क्या तीनों चरणों को अलग से ग्राउंड करना आवश्यक है?</div>
+                <div class="faq-answer">
+                    हां, बहुत आवश्यक है। तीनों चरण, तटस्थ, और यदि कोई अर्थिंग कंडक्टर है, तो सभी को अलग से ग्राउंड किया जाना चाहिए। यह सुनिश्चित करता है कि कोई भी चार्ज बचा नहीं है। विशेष रूप से, मुख्य स्विच के तुरंत बाद एक अच्छा ग्राउंडिंग बिंदु चुनें।
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="powered-by">
+            Powered by <a href="https://www.youtube.com/@safetygurukul?sub_confirmation=1" target="_blank">Safety Gurukul</a>
+        </div>
+        <p>&copy; 2024 विद्युत सुरक्षा शिक्षा | सभी अधिकार सुरक्षित</p>
+        <p>CEA दिशानिर्देशों के अनुसार तैयार किया गया | प्रशिक्षण और संदर्भ उद्देश्य के लिए</p>
+    </footer>
+
+    <script>
+        // Visitor Counter
+        function initVisitorCounter() {
+            let visitors = localStorage.getItem('visitCount') || 0;
+            visitors = parseInt(visitors) + 1;
+            localStorage.setItem('visitCount', visitors);
+            document.getElementById('counter').textContent = visitors;
+        }
+
+        // Quiz Functions
+        const quizAnswers = {
+            q1: 'b',
+            q2: 'b',
+            q3: 'a',
+            q4: 'b',
+            q5: 'b',
+            q6: 'b',
+            q7: 'b'
+        };
+
+        function submitQuiz() {
+            let score = 0;
+            let totalQuestions = 7;
+
+            for (const [question, correctAnswer] of Object.entries(quizAnswers)) {
+                const selectedOption = document.querySelector(`input[name="${question}"]:checked`);
+                const questionDiv = document.querySelector(`input[name="${question}"]`).closest('.question');
+                const resultMessage = questionDiv.querySelector('.result-message');
+
+                if (!selectedOption) {
+                    resultMessage.textContent = '⚠️ कृपया इस प्रश्न का उत्तर दें';
+                    resultMessage.className = 'result-message incorrect';
+                    resultMessage.style.display = 'block';
+                    continue;
+                }
+
+                const optionLabels = questionDiv.querySelectorAll('.option');
+                optionLabels.forEach(label => {
+                    label.classList.remove('correct', 'incorrect');
+                });
+
+                if (selectedOption.value === correctAnswer) {
+                    score++;
+                    const selectedLabel = selectedOption.closest('.option');
+                    selectedLabel.classList.add('correct');
+                    resultMessage.textContent = '✓ सही उत्तर!';
+                    resultMessage.className = 'result-message correct';
+                } else {
+                    const selectedLabel = selectedOption.closest('.option');
+                    selectedLabel.classList.add('incorrect');
+                    const correctLabel = questionDiv.querySelector(`input[value="${correctAnswer}"]`).closest('.option');
+                    correctLabel.classList.add('correct');
+                    resultMessage.textContent = '✗ गलत उत्तर। सही उत्तर ऊपर दिखाया गया है।';
+                    resultMessage.className = 'result-message incorrect';
+                }
+                resultMessage.style.display = 'block';
+            }
+
+            const percentage = (score / totalQuestions) * 100;
+            setTimeout(() => {
+                alert(`आपका स्कोर: ${score}/${totalQuestions} (${percentage.toFixed(1)}%)\n\n${
+                    percentage >= 85 ? '🎉 शानदार! आप सुरक्षा में विशेषज्ञ हैं।' :
+                    percentage >= 70 ? '👍 अच्छा प्रयास! और अधिक सीखें।' :
+                    percentage >= 50 ? '📚 अधिक ध्यान दें और दोबारा प्रयास करें।' :
+                    '⚠️ कृपया दोबारा अध्ययन करें।'
+                }`);
+            }, 500);
+        }
+
+        // FAQ Toggle Function
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const item = this.parentElement;
+                
+                // Close other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', initVisitorCounter);
+    </script>
+</body>
+</html>
