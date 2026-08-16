@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>पंक्चर्ड इंसुलेटर डिटेक्शन | सुरक्षा मैनुअल | CEA Guidelines | Thermal Power Plant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0e1a;
+  --paper: #f5f3ee;
+  --cream: #faf8f3;
+  --signal: #d4380d;
+  --signal-light: #ff6b35;
+  --amber: #fa8c16;
+  --safe: #237804;
+  --safe-light: #52c41a;
+  --steel: #1d3557;
+  --steel-mid: #2d5282;
+  --steel-light: #457b9d;
+  --gold: #d4a017;
+  --gold-light: #f5c842;
+  --warn: #ad6800;
+  --muted: #5c6b7a;
+  --border: #ddd9d0;
+  --card: #ffffff;
+  --shadow: rgba(10,14,26,0.08);
+  --shadow-deep: rgba(10,14,26,0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans Devanagari', 'Rajdhani', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  background: var(--steel);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.header-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.header-glow {
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(212,56,13,0.25) 0%, transparent 70%);
+}
+
+.header-glow-2 {
+  position: absolute;
+  bottom: -150px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(69,123,157,0.3) 0%, transparent 70%);
+}
+
+.header-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 56px 28px 48px;
+  position: relative; z-index: 2;
+}
+
+.header-eyebrow {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 3px;
+}
+.pill-red { background: var(--signal); color: white; }
+.pill-blue { background: var(--steel-light); color: white; }
+.pill-amber { background: var(--amber); color: var(--ink); }
+.pill-green { background: var(--safe); color: white; }
+
+.header h1 {
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+
+.header h1 em {
+  font-style: normal;
+  color: var(--signal-light);
+  position: relative;
+}
+
+.header-sub {
+  font-size: 0.97rem;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 32px;
+  max-width: 680px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.header-stats {
+  display: flex; gap: 28px; flex-wrap: wrap;
+}
+
+.hstat {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+
+.hstat-icon { font-size: 1.4rem; }
+.hstat-text { font-size: 0.78rem; color: rgba(255,255,255,0.7); font-family: 'JetBrains Mono', monospace; }
+.hstat-text strong { display: block; color: white; font-size: 0.88rem; }
+
+/* ─── NAV ─── */
+.sticky-nav {
+  background: var(--ink);
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 20px var(--shadow-deep);
+}
+
+.nav-scroll {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-scroll::-webkit-scrollbar { display: none; }
+
+.nav-item {
+  padding: 15px 20px;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.82rem;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+  background: none;
+  border-bottom: 3px solid transparent;
+  transition: all 0.25s;
+  letter-spacing: 0.3px;
+}
+
+.nav-item:hover { color: rgba(255,255,255,0.9); }
+.nav-item.active {
+  color: var(--signal-light);
+  border-bottom-color: var(--signal-light);
+  background: rgba(255,107,53,0.08);
+}
+
+/* ─── LAYOUT ─── */
+.page-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 36px 20px 60px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 30px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .sidebar { order: -1; }
+}
+
+/* ─── SECTIONS ─── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 16px var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.card-signal { border-top: 4px solid var(--signal); }
+.card-steel { border-top: 4px solid var(--steel); }
+.card-safe { border-top: 4px solid var(--safe); }
+.card-amber { border-top: 4px solid var(--amber); }
+.card-gold { border-top: 4px solid var(--gold); }
+
+.card h2 {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--steel);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 2px solid var(--paper);
+  padding-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--steel);
+  margin: 20px 0 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.card p {
+  color: var(--muted);
+  margin-bottom: 12px;
+  font-size: 0.93rem;
+}
+
+/* ─── CALLOUTS ─── */
+.callout {
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  display: flex; gap: 14px;
+  font-size: 0.88rem;
+}
+.callout-icon { font-size: 1.5rem; flex-shrink: 0; }
+.callout-body { flex: 1; }
+.callout-body strong { display: block; margin-bottom: 4px; }
+
+.c-danger { background: #fff2f0; border: 1px solid #ffccc7; color: #a8071a; }
+.c-warn { background: #fffbe6; border: 1px solid #ffe58f; color: #7c4a00; }
+.c-info { background: #e6f4ff; border: 1px solid #91caff; color: #002c8c; }
+.c-success { background: #f6ffed; border: 1px solid #b7eb8f; color: #135200; }
+
+/* ─── LISTS ─── */
+.tick-list, .cross-list, .step-list { list-style: none; padding: 0; }
+
+.tick-list li, .cross-list li {
+  padding: 9px 0 9px 34px;
+  position: relative;
+  color: var(--muted);
+  font-size: 0.91rem;
+  border-bottom: 1px solid var(--paper);
+}
+.tick-list li::before {
+  content: '✓';
+  position: absolute; left: 0; top: 9px;
+  color: var(--safe); font-weight: 700; font-size: 1rem;
+  width: 22px; height: 22px;
+  background: #f6ffed;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem;
+}
+.cross-list li::before {
+  content: '✕';
+  position: absolute; left: 0; top: 9px;
+  color: var(--signal); font-weight: 700;
+  width: 22px; height: 22px;
+  background: #fff2f0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem;
+}
+
+/* ─── STEP FLOW ─── */
+.step-flow { display: flex; flex-direction: column; }
+.step-item {
+  display: flex; gap: 18px;
+  padding-bottom: 24px;
+  position: relative;
+}
+.step-item::after {
+  content: '';
+  position: absolute;
+  left: 19px; top: 42px; bottom: 0;
+  width: 2px;
+  background: linear-gradient(var(--border), transparent);
+}
+.step-item:last-child::after { display: none; }
+.step-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--steel);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(29,53,87,0.35);
+  z-index: 1;
+}
+.step-content h4 {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.step-content p {
+  font-size: 0.86rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ─── TABLES ─── */
+.table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+thead th {
+  background: var(--steel);
+  color: white;
+  padding: 13px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 0.3px;
+}
+tbody td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #f0f7ff; color: var(--ink); }
+tbody tr:nth-child(even) td { background: var(--cream); }
+tbody tr:nth-child(even):hover td { background: #e8f4fd; }
+
+/* ─── GRID CARDS ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+@media (max-width: 700px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+.mini-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+.mini-card .micon { font-size: 2rem; margin-bottom: 10px; }
+.mini-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--steel); margin-bottom: 6px; }
+.mini-card p { font-size: 0.82rem; color: var(--muted); margin: 0; }
+
+/* ─── STAT HIGHLIGHT ─── */
+.stat-band {
+  background: linear-gradient(135deg, var(--steel) 0%, var(--steel-mid) 100%);
+  border-radius: 12px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold-light);
+  font-family: 'JetBrains Mono', monospace;
+  display: block;
+}
+.stat-label { font-size: 0.76rem; color: rgba(255,255,255,0.7); }
+
+/* ─── TAGS ─── */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  margin: 2px;
+}
+.t-red { background: #fff2f0; color: var(--signal); border: 1px solid #ffccc7; }
+.t-amber { background: #fffbe6; color: var(--warn); border: 1px solid #ffe58f; }
+.t-green { background: #f6ffed; color: var(--safe); border: 1px solid #b7eb8f; }
+.t-blue { background: #e6f4ff; color: var(--steel); border: 1px solid #91caff; }
+
+/* ─── DIVIDER ─── */
+.divider {
+  height: 3px;
+  background: linear-gradient(90deg, var(--steel), var(--signal), var(--amber));
+  border-radius: 3px;
+  margin: 24px 0;
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar { position: sticky; top: 60px; }
+
+.sb-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.sb-card h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--steel);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-family: 'JetBrains Mono', monospace;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 2px solid var(--paper);
+  padding-bottom: 10px;
+}
+
+.toc-link {
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 3px;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.toc-link:hover { background: var(--cream); color: var(--steel); border-left-color: var(--steel-light); }
+.toc-link.active { background: #e6f4ff; color: var(--steel); border-left-color: var(--steel); font-weight: 600; }
+
+.quick-ref-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--paper);
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.quick-ref-item:last-child { border-bottom: none; }
+.qr-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.qr-text { font-size: 0.78rem; color: var(--muted); }
+.qr-text strong { display: block; color: var(--ink); font-size: 0.83rem; }
+
+/* ─── QUIZ ─── */
+.quiz-wrap { max-width: 760px; }
+
+.quiz-header {
+  background: linear-gradient(135deg, var(--steel) 0%, var(--steel-mid) 100%);
+  border-radius: 14px;
+  padding: 32px;
+  text-align: center;
+  color: white;
+  margin-bottom: 24px;
+  position: relative; overflow: hidden;
+}
+
+.quiz-header::before {
+  content: '🔌';
+  position: absolute;
+  font-size: 8rem;
+  opacity: 0.07;
+  right: -20px; bottom: -20px;
+}
+
+.quiz-header h2 { font-size: 1.6rem; margin-bottom: 8px; color: white; border: none; padding: 0; }
+.quiz-header p { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin: 0 0 22px; }
+
+.quiz-meta-grid {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;
+}
+.qm-item {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 12px 20px;
+  text-align: center;
+}
+.qm-num { font-size: 1.6rem; font-weight: 800; color: var(--gold-light); font-family: 'JetBrains Mono', monospace; }
+.qm-label { font-size: 0.73rem; color: rgba(255,255,255,0.65); }
+
+.name-field {
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  padding: 13px 18px;
+  font-size: 1rem;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: white;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto 18px;
+  display: block;
+  text-align: center;
+  transition: border 0.2s;
+}
+.name-field::placeholder { color: rgba(255,255,255,0.45); }
+.name-field:focus { outline: none; border-color: var(--gold-light); }
+
+.progress-bar-wrap {
+  background: rgba(255,255,255,0.15);
+  border-radius: 8px;
+  height: 8px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--safe-light), var(--gold-light));
+  border-radius: 8px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+.q-card {
+  background: white;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 4px 24px var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.q-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--signal);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.q-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 20px;
+  line-height: 1.65;
+}
+
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--cream);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: var(--muted);
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--steel-light);
+  background: #e6f4ff;
+  color: var(--steel);
+  transform: translateX(4px);
+}
+
+.opt-btn.correct {
+  border-color: var(--safe);
+  background: #f6ffed;
+  color: var(--safe);
+  font-weight: 600;
+}
+
+.opt-btn.wrong {
+  border-color: var(--signal);
+  background: #fff2f0;
+  color: var(--signal);
+}
+
+.opt-letter {
+  width: 30px; height: 30px;
+  border-radius: 6px;
+  background: white;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.opt-btn.correct .opt-letter { background: var(--safe); color: white; border-color: var(--safe); }
+.opt-btn.wrong .opt-letter { background: var(--signal); color: white; border-color: var(--signal); }
+
+.q-explain {
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+  border-radius: 9px;
+  padding: 14px 18px;
+  margin-top: 14px;
+  font-size: 0.87rem;
+  color: var(--safe);
+  display: none;
+  line-height: 1.7;
+}
+
+.q-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.q-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ─── BUTTONS ─── */
+.btn {
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-steel { background: var(--steel); color: white; }
+.btn-steel:hover { background: var(--steel-mid); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(29,53,87,0.35); }
+.btn-signal { background: var(--signal); color: white; }
+.btn-signal:hover { background: #b52d0b; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,56,13,0.4); }
+.btn-outline { background: transparent; border: 2px solid var(--steel); color: var(--steel); }
+.btn-outline:hover { background: var(--steel); color: white; }
+
+/* ─── SCORE CARD ─── */
+.score-display {
+  text-align: center;
+  padding: 40px 24px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px var(--shadow-deep);
+  margin-bottom: 24px;
+}
+.score-emoji { font-size: 4rem; margin-bottom: 8px; }
+.score-pct {
+  font-size: 5.5rem;
+  font-weight: 900;
+  font-family: 'JetBrains Mono', monospace;
+  background: linear-gradient(135deg, var(--steel), var(--signal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.score-msg { font-size: 1.2rem; font-weight: 700; margin: 10px 0 6px; }
+.score-sub { font-size: 0.9rem; color: var(--muted); }
+
+/* ─── CERTIFICATE ─── */
+.cert-outer { display: none; }
+.cert-outer.visible { display: block; }
+
+.certificate {
+  background: white;
+  border-radius: 18px;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 60px var(--shadow-deep);
+  margin-bottom: 24px;
+}
+
+.cert-bg-pattern {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(29,53,87,0.02) 40px,
+    rgba(29,53,87,0.02) 41px
+  );
+  pointer-events: none;
+}
+
+.cert-border {
+  border: 4px solid var(--steel);
+  border-radius: 16px;
+  margin: 12px;
+  padding: 40px 44px;
+  border-image: none;
+  position: relative;
+}
+
+.cert-corner {
+  position: absolute;
+  width: 32px; height: 32px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.cert-corner-tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+.cert-corner-tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+.cert-corner-bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+.cert-corner-br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+.cert-header-band {
+  background: linear-gradient(135deg, var(--steel), var(--steel-mid));
+  margin: -40px -44px 32px;
+  padding: 28px 44px;
+  text-align: center;
+  color: white;
+}
+
+.cert-logo-row { font-size: 2.8rem; margin-bottom: 6px; }
+.cert-org-name { font-size: 0.8rem; color: rgba(255,255,255,0.7); font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; }
+.cert-main-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.3px; margin-top: 8px; }
+.cert-sub-title { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+.cert-gold-line {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 20px 0;
+}
+
+.cert-present-text {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.cert-name-display {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--steel);
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 10px;
+  margin: 0 auto 16px;
+  display: inline-block;
+  min-width: 220px;
+}
+
+.cert-name-wrap { text-align: center; }
+
+.cert-description {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 16px 0;
+}
+
+.cert-score-ring {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--steel), var(--steel-mid));
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin: 16px auto;
+  color: white;
+  box-shadow: 0 4px 20px rgba(29,53,87,0.4);
+}
+.csr-num { font-size: 1.7rem; font-weight: 900; font-family: 'JetBrains Mono', monospace; }
+.csr-label { font-size: 0.6rem; opacity: 0.8; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; }
+
+.cert-date-row {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 20px;
+}
+
+.cert-seal {
+  position: absolute;
+  bottom: 50px; right: 50px;
+  font-size: 4rem;
+  opacity: 0.08;
+  transform: rotate(-20deg);
+}
+
+.cert-actions { text-align: center; margin-bottom: 20px; }
+.cert-actions .btn { margin: 0 8px; }
+
+/* ─── FAQ ─── */
+.faq-item {
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.faq-item:hover { box-shadow: 0 4px 16px var(--shadow); }
+
+.faq-question {
+  padding: 18px 22px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--steel);
+  transition: background 0.2s;
+  user-select: none;
+}
+.faq-question:hover { background: var(--cream); }
+.faq-question.open {
+  background: var(--steel);
+  color: white;
+}
+
+.faq-arrow {
+  font-size: 0.9rem;
+  transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+  flex-shrink: 0;
+  margin-left: 12px;
+  opacity: 0.7;
+}
+.faq-question.open .faq-arrow { transform: rotate(180deg); opacity: 1; }
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(.4,0,.2,1), padding 0.3s;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.85;
+  padding: 0 22px;
+}
+.faq-answer.open {
+  max-height: 500px;
+  padding: 16px 22px 20px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.55);
+  padding: 40px 24px;
+  margin-top: 60px;
+  text-align: center;
+}
+footer p { font-size: 0.83rem; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+footer p.small { font-size: 0.72rem; opacity: 0.6; }
+
+.powered-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--signal), var(--signal-light));
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(212,56,13,0.45);
+}
+.powered-link:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 32px rgba(212,56,13,0.55);
+  color: white;
+}
+.powered-link .yt-icon {
+  width: 28px; height: 20px;
+  background: white;
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.powered-link .yt-icon::after {
+  content: '';
+  border-left: 9px solid var(--signal);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  margin-left: 3px;
+}
+
+/* ─── QUIZ STATES ─── */
+#qstate-start, #qstate-active, #qstate-done { display: none; }
+#qstate-start.show, #qstate-active.show, #qstate-done.show { display: block; }
+
+/* ─── SPECIAL BOXES ─── */
+.definition-box {
+  background: linear-gradient(135deg, #e6f4ff, #f0f9ff);
+  border: 1px solid #91caff;
+  border-left: 5px solid var(--steel);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.definition-box .def-title { font-weight: 700; color: var(--steel); font-size: 1rem; margin-bottom: 8px; }
+.definition-box p { color: #003a8c; margin: 0; font-size: 0.9rem; }
+
+.method-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.method-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--steel), var(--steel-light));
+}
+.method-card .mc-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--signal);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.method-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--steel); margin-bottom: 8px; }
+.method-card p { font-size: 0.84rem; color: var(--muted); margin: 0; }
+
+.danger-strip {
+  background: linear-gradient(135deg, var(--signal), #b52d0b);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  color: white;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.danger-strip strong { display: block; font-size: 0.95rem; margin-bottom: 6px; }
+.danger-strip p { font-size: 0.86rem; color: rgba(255,255,255,0.85); margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     SITE HEADER
+════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-grid-bg"></div>
+  <div class="header-glow"></div>
+  <div class="header-glow-2"></div>
+  <div class="header-inner">
+    <div class="header-eyebrow">
+      <span class="pill pill-red">सुरक्षा मैनुअल</span>
+      <span class="pill pill-blue">CEA GUIDELINES 2010</span>
+      <span class="pill pill-amber">THERMAL POWER PLANT</span>
+      <span class="pill pill-green">2024 EDITION</span>
+    </div>
+    <h1>पंक्चर्ड इंसुलेटर की पहचान<br><em>विद्युत लाइनों में</em></h1>
+    <p class="header-sub">
+      Punctured Insulator Detection for Electric Lines — थर्मल पावर प्लांट सुरक्षा मैनुअल<br>
+      CEA (Measures relating to Safety and Electric Supply) Regulations के अनुरूप
+    </p>
+    <div class="header-stats">
+      <div class="hstat">
+        <span class="hstat-icon">📋</span>
+        <div class="hstat-text"><strong>CEA Regulation 2010</strong>नियम 91, 92, 106</div>
+      </div>
+      <div class="hstat">
+        <span class="hstat-icon">⚡</span>
+        <div class="hstat-text"><strong>EHV से LT तक</strong>सभी वोल्टेज स्तर</div>
+      </div>
+      <div class="hstat">
+        <span class="hstat-icon">⏱️</span>
+        <div class="hstat-text"><strong>~18 मिनट</strong>पढ़ने का समय</div>
+      </div>
+      <div class="hstat">
+        <span class="hstat-icon">📝</span>
+        <div class="hstat-text"><strong>15 प्रश्न</strong>क्विज़ + प्रमाण पत्र</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     STICKY NAV
+════════════════════════════════════════════ -->
+<nav class="sticky-nav">
+  <div class="nav-scroll">
+    <button class="nav-item active" onclick="goTo('intro')">01 परिचय</button>
+    <button class="nav-item" onclick="goTo('what')">02 पंक्चर्ड इंसुलेटर</button>
+    <button class="nav-item" onclick="goTo('detection')">03 पहचान विधियाँ</button>
+    <button class="nav-item" onclick="goTo('procedure')">04 कार्य प्रक्रिया</button>
+    <button class="nav-item" onclick="goTo('ppe')">05 PPE & उपकरण</button>
+    <button class="nav-item" onclick="goTo('cea')">06 CEA नियम</button>
+    <button class="nav-item" onclick="goTo('quiz')">07 क्विज़</button>
+    <button class="nav-item" onclick="goTo('faq')">08 FAQ</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════ -->
+<div class="page-wrap">
+<div class="content-grid">
+<main>
+
+<!-- ─── SECTION 1: INTRO ─── -->
+<div id="sec-intro" class="section active">
+
+  <div class="card card-signal">
+    <h2>🔴 विषय परिचय एवं सुरक्षा महत्व</h2>
+    <p><strong>थर्मल पावर प्लांट</strong> में उच्च वोल्टेज विद्युत लाइनों पर हजारों इंसुलेटर लगे होते हैं। ये इंसुलेटर <strong>विद्युत प्रवाह को टॉवर/पोल से अलग रखते हैं</strong>। जब कोई इंसुलेटर अंदर से क्षतिग्रस्त (Punctured) हो जाता है तो उसकी बाहरी बनावट सामान्य दिखती है परन्तु वह अपनी विद्युत रोधक क्षमता खो देता है — यह <strong>अत्यंत खतरनाक स्थिति</strong> है।</p>
+
+    <div class="danger-strip">
+      <div style="font-size:2rem;flex-shrink:0">☠️</div>
+      <div>
+        <strong>पंक्चर्ड इंसुलेटर — छिपा हुआ खतरा</strong>
+        <p>बाहर से देखने में पूरी तरह सामान्य दिखने वाला पंक्चर्ड इंसुलेटर अचानक Flashover, Line Tripping या जानलेवा विद्युत दुर्घटना का कारण बन सकता है। CEA दिशा-निर्देशों के अनुसार नियमित परीक्षण अनिवार्य है।</p>
+      </div>
+    </div>
+
+    <div class="stat-band">
+      <div class="stat-item"><span class="stat-num">85%</span><span class="stat-label">ट्रिपिंग घटनाएँ इंसुलेटर दोष से</span></div>
+      <div class="stat-item"><span class="stat-num">Zero</span><span class="stat-label">Disc में वोल्टेज वितरण नहीं</span></div>
+      <div class="stat-item"><span class="stat-num">1-3%</span><span class="stat-label">String में Zero Disc सामान्य दर</span></div>
+      <div class="stat-item"><span class="stat-num">IEC 60305</span><span class="stat-label">Cap & Pin Insulator मानक</span></div>
+    </div>
+  </div>
+
+  <div class="card card-steel">
+    <h2>⚡ थर्मल पावर प्लांट में इंसुलेटर का कार्य</h2>
+    <p>विद्युत लाइनों में इंसुलेटर निम्नलिखित कार्य करते हैं:</p>
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="micon">🔌</div>
+        <h4>विद्युत रोधन (Electrical Insulation)</h4>
+        <p>Conductor को Tower/Pole से विद्युत रूप से अलग रखता है ताकि Current का रिसाव न हो।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🏗️</div>
+        <h4>यांत्रिक समर्थन (Mechanical Support)</h4>
+        <p>Conductor का भार, तनाव एवं हवा का झटका झेलने की यांत्रिक क्षमता प्रदान करता है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🌧️</div>
+        <h4>मौसम प्रतिरोध</h4>
+        <p>बारिश, धूल, ओस एवं प्रदूषण में भी विद्युत रोधन बनाए रखता है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">📏</div>
+        <h4>निर्धारित दूरी बनाए रखना</h4>
+        <p>Conductor और Tower के बीच न्यूनतम विद्युत अंतराल (Electrical Clearance) बनाए रखता है।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-amber">
+    <h2>🏭 थर्मल पावर प्लांट में इंसुलेटर के प्रकार</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>इंसुलेटर का प्रकार</th><th>उपयोग स्थान</th><th>वोल्टेज रेंज</th><th>मानक</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cap & Pin (Disc) Insulator</strong></td><td>Transmission Lines, EHV Towers</td><td>66 kV – 765 kV</td><td>IEC 60305 / IS 731</td></tr>
+          <tr><td><strong>Long Rod Insulator</strong></td><td>High Tension Lines</td><td>11 kV – 220 kV</td><td>IEC 60433 / IS 5350</td></tr>
+          <tr><td><strong>Post Insulator</strong></td><td>Substation Bus Bar</td><td>11 kV – 400 kV</td><td>IEC 60168 / IS 2544</td></tr>
+          <tr><td><strong>Shackle Insulator</strong></td><td>LT Distribution Lines</td><td>Up to 1 kV</td><td>IS 1445</td></tr>
+          <tr><td><strong>Strain Insulator</strong></td><td>Angle Towers, Dead End</td><td>11 kV – 400 kV</td><td>IEC 60305</td></tr>
+          <tr><td><strong>Composite/Polymer</strong></td><td>Pollution-prone Areas</td><td>11 kV – 765 kV</td><td>IEC 61109</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-safe">
+    <h2>📌 इंसुलेटर दोष के प्रमुख कारण</h2>
+    <div class="grid-3">
+      <div class="mini-card">
+        <div class="micon">⚡</div>
+        <h4>Lightning Stroke</h4>
+        <p>बिजली गिरने से उत्पन्न अत्यधिक वोल्टेज से इंसुलेटर Puncture हो जाता है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🔋</div>
+        <h4>Switching Surge</h4>
+        <p>Circuit Breaker Operation से उत्पन्न Transient Voltage से इंसुलेटर दोषपूर्ण होता है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🌫️</div>
+        <h4>प्रदूषण/Contamination</h4>
+        <p>Fly Ash, नमक, धुआँ से Tracking Path बनती है जो Puncture का कारण बनती है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🌡️</div>
+        <h4>Thermal Stress</h4>
+        <p>तापमान के उतार-चढ़ाव से Porcelain में आंतरिक दरारें आती हैं।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🪨</div>
+        <h4>Manufacturing Defect</h4>
+        <p>उत्पादन में आंतरिक Void या दोष जो उपयोग के बाद सामने आता है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">💥</div>
+        <h4>Vandalism/Physical Damage</h4>
+        <p>पत्थर लगने, यांत्रिक आघात से भी इंसुलेटर Puncture हो सकता है।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card card-signal">
+    <h2>🚫 पंक्चर्ड इंसुलेटर के दुष्परिणाम</h2>
+    <ul class="cross-list">
+      <li><strong>Line Tripping:</strong> बार-बार विद्युत आपूर्ति बाधित होती है जिससे उत्पादन हानि होती है</li>
+      <li><strong>Ground Fault:</strong> Earth Fault Relay Operate होती है और System Instability आती है</li>
+      <li><strong>Flashover:</strong> इंसुलेटर के आर-पार विद्युत चाप (Arc) उत्पन्न होता है</li>
+      <li><strong>Equipment Damage:</strong> Transformer, Breaker आदि उपकरणों को नुकसान पहुँचता है</li>
+      <li><strong>Worker Safety Risk:</strong> Maintenance कार्य के दौरान Lineman को विद्युत झटका लग सकता है</li>
+      <li><strong>Fire Hazard:</strong> Flashover से Tower या आस-पास आग लग सकती है</li>
+      <li><strong>आर्थिक हानि:</strong> अनियोजित Outage से करोड़ों की उत्पादन हानि</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ─── SECTION 2: WHAT IS PUNCTURED ─── -->
+<div id="sec-what" class="section">
+
+  <div class="card card-signal">
+    <h2>🔍 पंक्चर्ड इंसुलेटर — विस्तृत परिभाषा</h2>
+
+    <div class="definition-box">
+      <div class="def-title">📖 परिभाषा — Punctured Insulator</div>
+      <p>वह इंसुलेटर जिसका <strong>Porcelain/Glass Body आंतरिक रूप से क्षतिग्रस्त</strong> हो गया हो और जिसमें Pin से Cap तक एक <strong>विद्युत चालक पथ (Conducting Path)</strong> बन गया हो, Punctured Insulator कहलाता है। इसका बाहरी स्वरूप सामान्य दिख सकता है परन्तु यह विद्युत रोधन का कार्य नहीं करता।</p>
+    </div>
+
+    <h3>🆚 Zero Disc vs Punctured Insulator</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>विशेषता</th><th>Zero Disc (Electrical)</th><th>Punctured Insulator</th></tr></thead>
+        <tbody>
+          <tr><td>प्रतिरोध</td><td>शून्य (≈0 Ω)</td><td>बहुत कम परन्तु शून्य नहीं</td></tr>
+          <tr><td>वोल्टेज वितरण</td><td>Disc पर Zero Voltage</td><td>असामान्य वोल्टेज</td></tr>
+          <tr><td>दृश्य स्थिति</td><td>सामान्य दिखता है</td><td>Crack/Tracking दिख सकती है</td></tr>
+          <tr><td>मुख्य कारण</td><td>Lightning, Manufacturing Defect</td><td>Lightning, Thermal Stress, Surge</td></tr>
+          <tr><td>खतरा स्तर</td><td><span class="tag t-red">अति उच्च</span></td><td><span class="tag t-red">अति उच्च</span></td></tr>
+          <tr><td>पहचान विधि</td><td>Tong Tester, Disc Testing Tool</td><td>Same methods + Infrared</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-steel">
+    <h2>🧪 Punctured Insulator की भौतिकी</h2>
+
+    <h3>🔬 आंतरिक पंक्चर की प्रक्रिया</h3>
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Overvoltage आना</h4>
+          <p>Lightning Stroke या Switching Surge से अत्यधिक वोल्टेज इंसुलेटर पर आता है।</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Porcelain में Partial Discharge</h4>
+          <p>अत्यधिक Electric Field से Porcelain के अंदर Partial Discharge (PD) प्रारंभ होती है।</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Carbonization / Tracking</h4>
+          <p>PD से Porcelain की आंतरिक सतह Carbonize होने लगती है — एक Carbon Track बनती है।</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Complete Breakdown</h4>
+          <p>Carbon Track Pin से Cap तक पहुँच जाती है — इंसुलेटर पूरी तरह Puncture हो जाता है।</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Zero Disc / Short Circuit</h4>
+          <p>अब इंसुलेटर का प्रतिरोध शून्य है — यह String में Short Circuit की तरह व्यवहार करता है।</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout c-danger">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-body">
+        <strong>String में Zero Disc का प्रभाव</strong>
+        यदि 220 kV String में 14 Disc हैं और 1 Disc Zero हो जाए, तो शेष 13 Disc पर अधिक Voltage Stress पड़ता है। 3-4 Zero Disc होने पर String Failure और Line Fall की आशंका होती है।
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-amber">
+    <h2>📊 वोल्टेज स्तर अनुसार Disc की संख्या</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>वोल्टेज स्तर</th><th>Disc की संख्या</th><th>अनुमेय Zero Disc</th><th>तत्काल कार्यवाही</th></tr></thead>
+        <tbody>
+          <tr><td>66 kV</td><td>4 – 6 Disc</td><td>1 Disc</td><td><span class="tag t-amber">निगरानी करें</span></td></tr>
+          <tr><td>110 kV</td><td>7 – 8 Disc</td><td>1 Disc</td><td><span class="tag t-amber">निगरानी करें</span></td></tr>
+          <tr><td>132 kV</td><td>8 – 9 Disc</td><td>1 Disc</td><td><span class="tag t-amber">Planned Replacement</span></td></tr>
+          <tr><td>220 kV</td><td>13 – 14 Disc</td><td>2 Disc</td><td><span class="tag t-amber">Planned Replacement</span></td></tr>
+          <tr><td>400 kV</td><td>22 – 24 Disc</td><td>3 Disc</td><td><span class="tag t-red">अनिवार्य Replacement</span></td></tr>
+          <tr><td>765 kV</td><td>40 – 44 Disc</td><td>4 Disc</td><td><span class="tag t-red">अनिवार्य Replacement</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── SECTION 3: DETECTION METHODS ─── -->
+<div id="sec-detection" class="section">
+
+  <div class="card card-signal">
+    <h2>🔬 पंक्चर्ड इंसुलेटर पहचान विधियाँ</h2>
+    <p>CEA दिशा-निर्देशों के अनुसार नियमित इंसुलेटर परीक्षण अनिवार्य है। निम्नलिखित विधियाँ उपयोग की जाती हैं:</p>
+
+    <div class="grid-2">
+      <div class="method-card">
+        <div class="mc-num">विधि 01</div>
+        <h4>🔦 Tong Tester / Disc Testing Tool</h4>
+        <p>Hot Line पर सबसे अधिक उपयोग की जाने वाली विधि। प्रत्येक Disc के आर-पार वोल्टेज मापकर Zero Disc पहचानते हैं।</p>
+      </div>
+      <div class="method-card">
+        <div class="mc-num">विधि 02</div>
+        <h4>🌡️ Infrared Thermography</h4>
+        <p>Thermal Camera से Punctured Disc का Hot Spot पकड़ा जाता है। बिना संपर्क, सुरक्षित, त्वरित विधि।</p>
+      </div>
+      <div class="method-card">
+        <div class="mc-num">विधि 03</div>
+        <h4>🔊 Ultrasonic Corona Detection</h4>
+        <p>Punctured Disc से Corona Discharge उत्पन्न होती है जिसे Ultrasonic Detector पकड़ता है।</p>
+      </div>
+      <div class="method-card">
+        <div class="mc-num">विधि 04</div>
+        <h4>📷 UV Camera (Day-Light Corona)</h4>
+        <p>UV Camera से Corona Discharge की UV Radiation दिखती है — दिन में भी उपयोग संभव।</p>
+      </div>
+      <div class="method-card">
+        <div class="mc-num">विधि 05</div>
+        <h4>⚙️ Insulation Resistance Test</h4>
+        <p>Shutdown लेकर Megger से Insulation Resistance मापा जाता है। Zero = Punctured।</p>
+      </div>
+      <div class="method-card">
+        <div class="mc-num">विधि 06</div>
+        <h4>🔩 Power Frequency Test (Lab)</h4>
+        <p>निकाले गए इंसुलेटर पर प्रयोगशाला में Power Frequency Withstand Test किया जाता है।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-steel">
+    <h2>⚡ Tong Tester द्वारा Disc Testing (सबसे महत्वपूर्ण)</h2>
+
+    <div class="callout c-info">
+      <span class="callout-icon">📖</span>
+      <div class="callout-body">
+        <strong>Tong Tester कार्य सिद्धांत</strong>
+        इस उपकरण को Hot Stick पर लगाकर प्रत्येक Disc के Pin और Cap पर रखा जाता है। जो Disc सामान्य है उस पर निर्धारित Voltage Reading आती है। Zero Disc पर वोल्टेज नहीं आता — यही Punctured होने का प्रमाण है।
+      </div>
+    </div>
+
+    <h3>📊 सामान्य vs दोषपूर्ण Disc में अंतर</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>वोल्टेज स्तर</th><th>Disc की संख्या</th><th>सामान्य Disc पर वोल्टेज</th><th>Zero Disc का संकेत</th></tr></thead>
+        <tbody>
+          <tr><td>66 kV</td><td>4-6</td><td>8–12 kV/Disc</td><td>0 kV = Punctured</td></tr>
+          <tr><td>110 kV</td><td>7-8</td><td>10–14 kV/Disc</td><td>0 kV = Punctured</td></tr>
+          <tr><td>220 kV</td><td>13-14</td><td>12–16 kV/Disc</td><td>0 kV = Punctured</td></tr>
+          <tr><td>400 kV</td><td>22-24</td><td>15–18 kV/Disc</td><td>0 kV = Punctured</td></tr>
+          <tr><td>765 kV</td><td>40-44</td><td>16–20 kV/Disc</td><td>0 kV = Punctured</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="step-flow" style="margin-top:20px">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content"><h4>Work Permit प्राप्त करें</h4><p>Hot Line Testing Permit + Chief Electrical Engineer की अनुमति लें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content"><h4>PPE पहनें और उपकरण तैयार करें</h4><p>Insulated Gloves, FR Suit, Hot Stick, Tong Tester — सभी की जाँच करें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content"><h4>MAD बनाए रखें</h4><p>वोल्टेज अनुसार न्यूनतम सुरक्षित दूरी सुनिश्चित करें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content"><h4>Tong Tester को Hot Stick पर लगाएँ</h4><p>पहली Disc (Conductor की ओर से) से शुरू करें। प्रत्येक Disc Reading रिकॉर्ड करें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content"><h4>Zero Reading वाली Disc चिह्नित करें</h4><p>Tower Number + String Position + Disc Number रिकॉर्ड करें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">6</div>
+        <div class="step-content"><h4>रिपोर्ट तैयार करें</h4><p>Supervisor को सूचित करें। Replacement Schedule बनाएँ।</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-safe">
+    <h2>🌡️ Infrared Thermography — विस्तृत जानकारी</h2>
+    <p>यह <strong>सबसे सुरक्षित और त्वरित</strong> परीक्षण विधि है क्योंकि इसमें लाइन के नजदीक जाने की आवश्यकता नहीं होती।</p>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="micon">✅</div>
+        <h4>अनुकूल परिस्थितियाँ</h4>
+        <p>• लाइन पर 75%+ Load हो<br>• ΔT ≥ 10°C (परिवेश तापमान से)<br>• धूप न हो — बादलयुक्त मौसम<br>• सुबह या शाम का समय</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">⚠️</div>
+        <h4>सावधानियाँ</h4>
+        <p>• तेज धूप में False Reading आ सकती है<br>• Camera को Calibrate रखें<br>• Report में Ambient Temp. दर्ज करें<br>• ATEX Certified Camera उपयोग करें</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>तापमान अंतर (ΔT)</th><th>स्थिति</th><th>कार्यवाही</th></tr></thead>
+        <tbody>
+          <tr><td>0 – 5°C</td><td><span class="tag t-green">सामान्य</span></td><td>कोई तत्काल कार्यवाही नहीं</td></tr>
+          <tr><td>5 – 15°C</td><td><span class="tag t-amber">निगरानी आवश्यक</span></td><td>अगले Inspection में पुनः जाँच</td></tr>
+          <tr><td>15 – 30°C</td><td><span class="tag t-amber">Planned Action</span></td><td>3 माह में Replacement</td></tr>
+          <tr><td>30°C से अधिक</td><td><span class="tag t-red">Emergency</span></td><td>तत्काल Shutdown + Replacement</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-amber">
+    <h2>📡 विधियों की तुलना</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>विधि</th><th>Line Status</th><th>सटीकता</th><th>सुरक्षा</th><th>लागत</th><th>समय</th></tr></thead>
+        <tbody>
+          <tr><td>Tong Tester</td><td>Live / Shutdown</td><td><span class="tag t-green">उच्च</span></td><td><span class="tag t-amber">मध्यम</span></td><td><span class="tag t-green">कम</span></td><td>1-2 घंटे/Tower</td></tr>
+          <tr><td>Infrared Camera</td><td>Live</td><td><span class="tag t-amber">मध्यम-उच्च</span></td><td><span class="tag t-green">उच्च</span></td><td><span class="tag t-red">अधिक</span></td><td>त्वरित</td></tr>
+          <tr><td>UV Camera</td><td>Live</td><td><span class="tag t-green">उच्च</span></td><td><span class="tag t-green">उच्च</span></td><td><span class="tag t-red">बहुत अधिक</span></td><td>त्वरित</td></tr>
+          <tr><td>Ultrasonic</td><td>Live</td><td><span class="tag t-amber">मध्यम</span></td><td><span class="tag t-green">उच्च</span></td><td><span class="tag t-amber">मध्यम</span></td><td>त्वरित</td></tr>
+          <tr><td>Megger Test</td><td>Shutdown</td><td><span class="tag t-green">अत्यधिक उच्च</span></td><td><span class="tag t-green">उच्च</span></td><td><span class="tag t-green">कम</span></td><td>तेज़</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── SECTION 4: PROCEDURE ─── -->
+<div id="sec-procedure" class="section">
+
+  <div class="card card-signal">
+    <h2>📋 कार्य अनुमति प्रणाली (Permit to Work)</h2>
+    <p>CEA नियम 92 के अनुसार सभी विद्युत लाइन परीक्षण कार्यों के लिए <strong>लिखित Permit to Work (PTW)</strong> अनिवार्य है।</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>परमिट प्रकार</th><th>कार्य</th><th>जारी करने वाला</th><th>वैधता</th></tr></thead>
+        <tbody>
+          <tr><td>Hot Line Testing Permit</td><td>Live Line पर Disc Testing</td><td>Chief Electrical Engineer</td><td>Single Job</td></tr>
+          <tr><td>Electrical Work Permit</td><td>Shutdown पर Replacement</td><td>Electrical Supervisor</td><td>Shift</td></tr>
+          <tr><td>Height Work Permit</td><td>Tower पर चढ़ना</td><td>Safety Officer</td><td>Single Job</td></tr>
+          <tr><td>Line Clear Certificate</td><td>Shutdown Maintenance</td><td>Shift Engineer + Load Dispatch</td><td>Shutdown Duration</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-steel">
+    <h2>🔄 Punctured Insulator Replacement प्रक्रिया (Shutdown)</h2>
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content"><h4>Shutdown Request और Planning</h4><p>Load Dispatch Centre को Outage Request दें। Replacement Disc, Tools तैयार करें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content"><h4>Line Clear Certificate प्राप्त करें</h4><p>Shift Engineer एवं Load Dispatch से लिखित Line Clear प्राप्त करें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content"><h4>LOTO और Earthing</h4><p>Circuit Breaker, Isolator पर Lock लगाएँ। Portable Earth लगाएँ। Voltage Tester से जाँचें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content"><h4>Tower पर Safety Precautions</h4><p>Full Body Harness पहनें। Life Line लगाएँ। Anti-fall Arrest Device उपयोग करें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content"><h4>Punctured Disc निकालें</h4><p>Disc Clamp और Hot Line Tools से Zero/Punctured Disc String से अलग करें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">6</div>
+        <div class="step-content"><h4>नई Disc स्थापित करें</h4><p>Tested, IS/IEC Approved नई Disc लगाएँ। Clevis Pin और Cotter Pin ठीक से लगाएँ।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">7</div>
+        <div class="step-content"><h4>String का परीक्षण</h4><p>नई String का Tong Test करें। सभी Disc पर Voltage Distribution जाँचें।</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">8</div>
+        <div class="step-content"><h4>Earthing हटाएँ और Permit Surrender</h4><p>Portable Earth सावधानी से हटाएँ। LOTO हटाएँ। Line Clear Certificate Surrender करें।</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-safe">
+    <h2>🚫 इस कार्य में क्या न करें</h2>
+    <ul class="cross-list">
+      <li>बिना Line Clear Certificate के Tower पर न चढ़ें</li>
+      <li>बिना Earthing के De-energized Line पर काम न करें — Induced Voltage का खतरा</li>
+      <li>अकेले Tower पर न चढ़ें — कम से कम 2 व्यक्ति + नीचे एक Observer हों</li>
+      <li>Body Harness/Life Line के बिना ऊँचाई पर काम न करें</li>
+      <li>क्षतिग्रस्त या Calibration Period समाप्त Hot Stick का उपयोग न करें</li>
+      <li>तेज हवा (>30 km/h), बारिश या बिजली कड़कते समय Tower पर न रहें</li>
+      <li>Zero Disc की सटीक पहचान किए बिना Replacement न करें</li>
+      <li>बिना Work Permit के Shutdown न लें और न ही Line Restore करें</li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <h2>🌧️ मौसम अनुसार परीक्षण नियम</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>मौसम</th><th>Tong Test (Live)</th><th>IR Thermography</th><th>Shutdown Work</th></tr></thead>
+        <tbody>
+          <tr><td>☀️ साफ, शांत</td><td>✅ अनुमत</td><td>✅ अनुमत</td><td>✅ अनुमत</td></tr>
+          <tr><td>⛅ हल्के बादल</td><td>✅ अनुमत</td><td>✅ उत्तम</td><td>✅ अनुमत</td></tr>
+          <tr><td>🌧️ वर्षा</td><td>❌ निषिद्ध</td><td>⚠️ परिणाम अविश्वसनीय</td><td>❌ निषिद्ध</td></tr>
+          <tr><td>⛈️ तूफान/बिजली</td><td>❌ निषिद्ध</td><td>❌ निषिद्ध</td><td>❌ निषिद्ध</td></tr>
+          <tr><td>🌫️ घना कोहरा</td><td>⚠️ सावधानी</td><td>❌ False Reading</td><td>⚠️ सावधानी</td></tr>
+          <tr><td>🌪️ हवा >30 km/h</td><td>⚠️ सावधानी</td><td>✅ अनुमत</td><td>❌ निषिद्ध</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── SECTION 5: PPE ─── -->
+<div id="sec-ppe" class="section">
+
+  <div class="card card-signal">
+    <h2>🦺 PPE — व्यक्तिगत सुरक्षा उपकरण</h2>
+    <p>CEA नियम 44 के अनुसार उचित PPE प्रदान करना <strong>नियोक्ता की अनिवार्य जिम्मेदारी</strong> है। Live Line Testing के लिए ISI/IEC प्रमाणित PPE अनिवार्य है।</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>PPE</th><th>मानक</th><th>परीक्षण अवधि</th><th>जीवनकाल</th><th>विशेष जाँच</th></tr></thead>
+        <tbody>
+          <tr><td>⛑️ Safety Helmet (EEI Type)</td><td>IS 2925 / EN 50365</td><td>वार्षिक</td><td>5 वर्ष</td><td>Dielectric Test</td></tr>
+          <tr><td>🧤 Rubber Insulating Gloves</td><td>IS 4770 / IEC 60903</td><td>6 माह</td><td>3 वर्ष</td><td>Air Inflation Test</td></tr>
+          <tr><td>👟 Insulating Boots</td><td>IS 5557 / IEC 60832</td><td>6 माह</td><td>5 वर्ष</td><td>Withstand Test</td></tr>
+          <tr><td>😎 Face Shield</td><td>IS 8521 / ANSI Z87.1</td><td>Visual</td><td>3 वर्ष</td><td>दरार जाँच</td></tr>
+          <tr><td>👕 FR Suit (Arc Flash)</td><td>IEC 61482 / NFPA 70E</td><td>वार्षिक</td><td>5 वर्ष</td><td>Arc Rating जाँच</td></tr>
+          <tr><td>🔒 Full Body Harness</td><td>IS 3521 / EN 361</td><td>6 माह</td><td>5 वर्ष (या Fall)</td><td>Static Load Test</td></tr>
+          <tr><td>⛓️ Life Line / Lanyard</td><td>IS 3521 / EN 354</td><td>6 माह</td><td>5 वर्ष</td><td>Shock Absorber जाँच</td></tr>
+          <tr><td>💛 Safety Vest</td><td>IS 15809 / EN 471</td><td>Visual</td><td>2 वर्ष</td><td>Reflectivity जाँच</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-steel">
+    <h2>🔧 Hot Line Tools एवं Testing Equipment</h2>
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="micon">🪄</div>
+        <h4>Hot Stick (Insulated Stick)</h4>
+        <p>Fiberglass निर्मित। IS 8263 / IEC 60900 अनुसार। 6 माह में Dielectric Test अनिवार्य।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">⚡</div>
+        <h4>Tong Tester / Disc Testing Tool</h4>
+        <p>Calibrated Voltage Tester जो Hot Stick पर लगाकर Disc पर वोल्टेज मापता है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🌡️</div>
+        <h4>Thermal Imaging Camera</h4>
+        <p>FLIR या समकक्ष। Resolution ≥ 320×240. Emissivity Setting Porcelain = 0.9 रखें।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🔊</div>
+        <h4>Ultrasonic Detector</h4>
+        <p>Corona Discharge Detection। 40 kHz Frequency Range। Parabolic Dish Attachment।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">📡</div>
+        <h4>UV/DayCor Camera</h4>
+        <p>Bi-spectral camera जो UV और Visible Light दोनों देता है। Corona को Day में देखता है।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🔌</div>
+        <h4>Megger (Insulation Resistance Tester)</h4>
+        <p>Shutdown पर उपयोग। 5 kV या 10 kV Megger से IR Value मापें। Zero = Punctured।</p>
+      </div>
+    </div>
+
+    <div class="callout c-warn">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-body">
+        <strong>Hot Stick का अनिवार्य रखरखाव</strong>
+        Hot Stick का प्रत्येक उपयोग से पूर्व Visual Inspection करें। दरार, नमी, गंदगी होने पर उपयोग न करें। प्रत्येक 6 माह में IS 8263 / IEC 60900 के अनुसार Electrical Test अनिवार्य है।
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── SECTION 6: CEA REGULATIONS ─── -->
+<div id="sec-cea" class="section">
+
+  <div class="card card-signal">
+    <h2>⚖️ CEA एवं विद्युत कानूनी ढाँचा</h2>
+
+    <div class="grid-2">
+      <div class="mini-card">
+        <div class="micon">📖</div>
+        <h4>Electricity Act 2003</h4>
+        <p>धारा 53 CEA को सुरक्षा नियम बनाने की शक्ति देती है। धारा 161 में दंड का प्रावधान।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">📋</div>
+        <h4>CEA Regulations 2010</h4>
+        <p>Measures relating to Safety and Electric Supply — विद्युत सुरक्षा के विस्तृत नियम।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🏭</div>
+        <h4>Factories Act 1948</h4>
+        <p>Section 7A में विद्युत खतरों से सुरक्षा का प्रावधान — Employer की जिम्मेदारी।</p>
+      </div>
+      <div class="mini-card">
+        <div class="micon">🌐</div>
+        <h4>IEC/IS Standards</h4>
+        <p>IEC 60305, IS 731 (Cap & Pin), IEC 60433 (Long Rod) — इंसुलेटर गुणवत्ता मानक।</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-steel">
+    <h2>📌 प्रमुख CEA नियम — Insulator Testing</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>नियम</th><th>विषय</th><th>मुख्य प्रावधान</th></tr></thead>
+        <tbody>
+          <tr><td><strong>नियम 3</strong></td><td>Precautions against Shock</td><td>विद्युत झटके से बचाव के सामान्य उपाय</td></tr>
+          <tr><td><strong>नियम 29</strong></td><td>Earthing</td><td>Maintenance के दौरान उचित Earthing अनिवार्य</td></tr>
+          <tr><td><strong>नियम 44</strong></td><td>PPE Provision</td><td>नियोक्ता द्वारा IS/IEC मानक PPE प्रदान करना अनिवार्य</td></tr>
+          <tr><td><strong>नियम 67</strong></td><td>HV Installation Safety</td><td>उच्च वोल्टेज प्रतिष्ठान पर विशेष सुरक्षा आवश्यकताएँ</td></tr>
+          <tr><td><strong>नियम 91</strong></td><td>Hot Line Maintenance</td><td>Live Line पर कार्य — केवल प्रशिक्षित व्यक्ति, विशेष उपकरण</td></tr>
+          <tr><td><strong>नियम 92</strong></td><td>Permit to Work</td><td>सभी विद्युत कार्यों के लिए लिखित PTW अनिवार्य</td></tr>
+          <tr><td><strong>नियम 106</strong></td><td>Accident Reporting</td><td>24 घंटे में CEA को दुर्घटना की लिखित सूचना अनिवार्य</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-safe">
+    <h2>🎓 प्रशिक्षण और लाइसेंस आवश्यकताएँ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>कार्य</th><th>आवश्यक Certificate</th><th>Refresher</th></tr></thead>
+        <tbody>
+          <tr><td>Live Line Insulator Testing</td><td>Hot Line Maintainer Cert. (CPRI/NPTI)</td><td>3 वर्ष</td></tr>
+          <tr><td>Infrared Thermography</td><td>Thermographer Level I/II (ITC/Similar)</td><td>3 वर्ष</td></tr>
+          <tr><td>Tower Climbing</td><td>Height Work + Rescue Training</td><td>वार्षिक</td></tr>
+          <tr><td>Shutdown Maintenance</td><td>Electrical Supervisor License (CEA)</td><td>5 वर्ष</td></tr>
+          <tr><td>UV/Ultrasonic Testing</td><td>NDT Level I (BARC/NDE-Board)</td><td>3 वर्ष</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card card-amber">
+    <h2>🔴 Inspection Schedule — CEA अनुशंसा</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Inspection प्रकार</th><th>आवृत्ति</th><th>विधि</th><th>दस्तावेज़ीकरण</th></tr></thead>
+        <tbody>
+          <tr><td>Aerial Patrolling</td><td>साप्ताहिक</td><td>Ground Visual / Drone</td><td>Patrol Log Book</td></tr>
+          <tr><td>IR Thermography Survey</td><td>6 माह में</td><td>Thermal Camera</td><td>Thermal Report</td></tr>
+          <tr><td>Disc Testing (Tong Test)</td><td>वार्षिक</td><td>Hot Stick + Tong Tester</td><td>Disc Test Report</td></tr>
+          <tr><td>Insulation Resistance Test</td><td>5 वर्ष में</td><td>Megger (Shutdown)</td><td>Megger Test Report</td></tr>
+          <tr><td>Special After Lightning</td><td>Lightning के 48 घंटे में</td><td>Visual + Tong Test</td><td>Lightning Patrol Report</td></tr>
+          <tr><td>Post-Monsoon Survey</td><td>वार्षिक</td><td>Visual + IR</td><td>Monsoon Report</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout c-danger">
+      <span class="callout-icon">⚖️</span>
+      <div class="callout-body">
+        <strong>दंड का प्रावधान — Electricity Act 2003</strong>
+        CEA नियमों का उल्लंघन: ₹5,000 से ₹5,00,000 तक जुर्माना | जानलेवा लापरवाही: 1–3 वर्ष कारावास | मृत्यु होने पर: IPC धारा 304A के तहत मुकदमा | बिना लाइसेंस के कार्य: लाइसेंस रद्द
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── SECTION 7: QUIZ ─── -->
+<div id="sec-quiz" class="section">
+<div class="quiz-wrap">
+
+  <!-- QUIZ START -->
+  <div id="qstate-start" class="show">
+    <div class="quiz-header">
+      <h2>📝 सुरक्षा ज्ञान परीक्षा</h2>
+      <p>पंक्चर्ड इंसुलेटर डिटेक्शन पर अपनी जानकारी परखें और प्रमाण पत्र प्राप्त करें</p>
+      <div class="quiz-meta-grid">
+        <div class="qm-item"><div class="qm-num">15</div><div class="qm-label">प्रश्न</div></div>
+        <div class="qm-item"><div class="qm-num">20</div><div class="qm-label">मिनट</div></div>
+        <div class="qm-item"><div class="qm-num">60%</div><div class="qm-label">पास अंक</div></div>
+        <div class="qm-item"><div class="qm-num">CEA</div><div class="qm-label">Guidelines</div></div>
+      </div>
+      <label style="display:block;font-size:0.85rem;color:rgba(255,255,255,0.7);margin-bottom:10px">प्रमाण पत्र के लिए अपना नाम दर्ज करें</label>
+      <input type="text" id="userName" class="name-field" placeholder="आपका पूरा नाम यहाँ लिखें...">
+      <br>
+      <button class="btn btn-signal" onclick="beginQuiz()" style="font-size:1rem;padding:14px 44px;">🚀 परीक्षा शुरू करें</button>
+    </div>
+  </div>
+
+  <!-- QUIZ ACTIVE -->
+  <div id="qstate-active">
+    <div class="progress-bar-wrap"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+    <div id="questionArea"></div>
+    <div class="q-nav">
+      <span class="q-counter" id="qCounter"></span>
+      <button class="btn btn-steel" id="nextBtn" onclick="advanceQ()" style="display:none">अगला प्रश्न →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ DONE -->
+  <div id="qstate-done">
+    <div class="score-display" id="scoreDisplay"></div>
+    <div class="cert-outer" id="certWrapper">
+      <div class="certificate">
+        <div class="cert-bg-pattern"></div>
+        <div class="cert-border">
+          <div class="cert-corner cert-corner-tl"></div>
+          <div class="cert-corner cert-corner-tr"></div>
+          <div class="cert-corner cert-corner-bl"></div>
+          <div class="cert-corner cert-corner-br"></div>
+          <div class="cert-header-band">
+            <div class="cert-logo-row">⚡🏭⚡</div>
+            <div class="cert-org-name">SAFETY GURUKUL | CEA SAFETY MANUAL | THERMAL POWER PLANT</div>
+            <div class="cert-main-title">Certificate of Competency</div>
+            <div class="cert-sub-title">सुरक्षा योग्यता प्रमाण पत्र</div>
+          </div>
+          <div class="cert-gold-line"></div>
+          <div class="cert-present-text">यह प्रमाण पत्र सप्रमाण प्रदान किया जाता है</div>
+          <div class="cert-name-wrap">
+            <div class="cert-name-display" id="certNameDisp">—</div>
+          </div>
+          <div class="cert-description">
+            विषय: <strong>पंक्चर्ड इंसुलेटर की पहचान — विद्युत लाइनों में</strong><br>
+            (Punctured Insulator Detection for Electric Lines — Thermal Power Plant Safety Manual)<br>
+            <strong>CEA (Measures relating to Safety &amp; Electric Supply) Regulations 2010</strong>
+          </div>
+          <div class="cert-score-ring" id="certRing">
+            <div class="csr-num" id="certScoreNum">-</div>
+            <div class="csr-label">SCORE</div>
+          </div>
+          <div class="cert-gold-line"></div>
+          <div class="cert-date-row" id="certDateRow">—</div>
+          <div class="cert-seal">🛡️</div>
+        </div>
+      </div>
+      <div class="cert-actions">
+        <button class="btn btn-steel" onclick="doPrint()">🖨️ प्रिंट करें</button>
+        <button class="btn btn-outline" onclick="doRetry()">🔄 दोबारा दें</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ─── SECTION 8: FAQ ─── -->
+<div id="sec-faq" class="section">
+
+  <div class="card card-signal">
+    <h2>❓ अक्सर पूछे जाने वाले प्रश्न</h2>
+    <p>पंक्चर्ड इंसुलेटर डिटेक्शन से संबंधित सामान्य प्रश्न और विशेषज्ञ उत्तर।</p>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>पंक्चर्ड इंसुलेटर और क्षतिग्रस्त इंसुलेटर में क्या अंतर है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer"><strong>महत्वपूर्ण अंतर:</strong> एक <em>क्षतिग्रस्त (Broken/Cracked) इंसुलेटर</em> बाहरी रूप से दिखता है — दरारें, टूटे हुए हिस्से आदि दिखाई देते हैं। जबकि <em>पंक्चर्ड इंसुलेटर</em> बाहरी रूप से बिल्कुल सामान्य दिखता है परन्तु अंदर से विद्युत रोधन नष्ट हो गया होता है। इसीलिए Punctured Insulator अधिक खतरनाक है — इसे केवल Electrical Testing (Tong Test, Megger, Thermal Imaging) से ही पकड़ा जा सकता है।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>Tong Test में Zero Reading आने का क्या अर्थ है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer">Tong Tester को जब किसी Disc के Pin और Cap पर रखा जाता है और <strong>Voltage Reading शून्य (0 kV) आती है</strong>, तो इसका अर्थ है कि उस Disc का प्रतिरोध शून्य हो गया है — अर्थात् वह Disc <strong>Punctured / Zero Disc</strong> है। एक सामान्य Disc पर वोल्टेज स्तर के अनुसार 8–20 kV Reading आनी चाहिए। Zero Reading का अर्थ है — String में इस Disc का कोई Insulation नहीं बचा।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>220 kV String में कितनी Zero Disc होने पर तुरंत Replacement लेनी चाहिए?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer">220 kV String (जिसमें सामान्यतः 13-14 Disc होती हैं) में <strong>2 या अधिक Zero Disc</strong> होने पर Planned Replacement अनिवार्य है। यदि String में 3 या अधिक Zero Disc हों तो <strong>Emergency Shutdown लेकर तत्काल Replacement</strong> करनी चाहिए। ऐसी String किसी भी समय Flashover कर सकती है। CBIP Manual एवं CEA Maintenance Guidelines इसकी पुष्टि करते हैं।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>Infrared Thermography के लिए सबसे अच्छा समय कौन सा है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer">Infrared Thermography के लिए <strong>सर्वोत्तम परिस्थितियाँ</strong>:<br><br>
+    • <strong>समय:</strong> सूर्योदय के पहले या बाद, शाम को, या बादलयुक्त मौसम में<br>
+    • <strong>Load:</strong> लाइन पर कम से कम 75% Rated Current प्रवाहित होनी चाहिए<br>
+    • <strong>तापमान अंतर:</strong> Ambient Temperature और Component Temperature में ΔT ≥ 10°C<br>
+    • <strong>मौसम:</strong> हवा कम हो, वर्षा न हो, सीधी धूप न हो<br><br>
+    तेज धूप में Solar Radiation से False Hot Spots दिख सकते हैं जो वास्तविक दोष नहीं होते। Camera की Emissivity को Porcelain के लिए 0.9 पर Set करें।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>क्या Punctured Insulator को Field में Repair किया जा सकता है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer"><strong>नहीं।</strong> Punctured Insulator को किसी भी प्रकार से Field में Repair नहीं किया जा सकता। एक बार जब Porcelain का Dielectric Breakdown हो जाता है तो वह Permanent होता है। केवल <strong>पूर्ण प्रतिस्थापन (Complete Replacement)</strong> ही समाधान है। Punctured Disc को String से निकालकर नई IS/IEC Approved Disc लगानी होती है। निकाली गई Disc को प्रयोगशाला में जाँचकर नष्ट किया जाना चाहिए — इसे पुनः उपयोग नहीं किया जा सकता।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>Tong Test के लिए Hot Line Maintainer Certificate क्यों अनिवार्य है?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer">CEA Regulation 2010 का <strong>नियम 91</strong> स्पष्ट रूप से कहता है कि Live Line Maintenance कार्य केवल ऐसे व्यक्ति द्वारा किया जा सकता है जिसने <strong>CPRI (Central Power Research Institute) या NPTI (National Power Training Institute)</strong> से Hot Line Maintainer Training प्राप्त की हो।<br><br>
+    Tong Test में सैकड़ों kV की Live Line के समीप जाना होता है — न्यूनतम 2-8 मीटर की MAD बनाए रखनी होती है। गलती से MAD भंग होने पर विद्युत चाप (Arc) लग सकता है। इसीलिए विशेष प्रशिक्षण अनिवार्य है।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>Lightning के बाद कितने समय में Insulator की जाँच करनी चाहिए?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer">CEA Maintenance Guidelines एवं CBIP Manual के अनुसार <strong>बिजली गिरने (Lightning Strike) के 48 घंटे के भीतर</strong> प्रभावित Tower एवं आस-पास के Towers का <strong>Lightning Patrol</strong> अनिवार्य है। इस Patrol में:<br><br>
+    • Ground Patrol से Visual Inspection<br>
+    • Drone Survey से ऊपरी भागों की जाँच<br>
+    • Tong Test से Zero Disc की पहचान<br>
+    • Thermal Imaging से Hot Spot की पहचान<br><br>
+    Lightning Puncture को जल्दी नहीं पकड़ने पर अगली बारिश या Load Variation में Flashover हो सकता है।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>Composite Polymer Insulator का Testing कैसे करें?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer">Composite/Polymer Insulators के लिए Tong Test उतना प्रभावी नहीं होता क्योंकि इनमें Disc नहीं होती। इनके लिए:<br><br>
+    • <strong>Infrared Thermography:</strong> Housing Material में Hot Spot की पहचान<br>
+    • <strong>UV Camera:</strong> Corona Discharge की पहचान<br>
+    • <strong>Ultrasonic Detection:</strong> Partial Discharge का पता<br>
+    • <strong>Visual Inspection:</strong> Tracking Lines, Erosion, Brittle Fracture की जाँच<br>
+    • <strong>FRP Core Test (Shutdown):</strong> Dry Band Arcing के निशान<br><br>
+    IEC 62217 एवं IEC 61109 के अनुसार Composite Insulator की Periodical Testing Schedule तय करें।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>Tong Test का रिकॉर्ड कैसे और कहाँ रखें?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer">CEA नियम 92 एवं 106 के अनुसार सभी Electrical Test का रिकॉर्ड रखना अनिवार्य है।<br><br>
+    <strong>Tong Test Report में दर्ज करें:</strong><br>
+    • Line Name और Voltage Level<br>
+    • Tower Number और Location<br>
+    • String Type (Tension/Suspension) और Phase (R/Y/B)<br>
+    • Disc Number (Conductor से Tower की ओर क्रमांक)<br>
+    • प्रत्येक Disc की Reading (kV)<br>
+    • Zero Disc की संख्या और स्थिति<br>
+    • Testing Date, Time, मौसम, Tester का नाम और Signature<br><br>
+    यह Record कम से कम <strong>5 वर्ष</strong> तक सुरक्षित रखना अनिवार्य है।</div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="openFaq(this)"><span>विद्युत दुर्घटना होने पर CEA को कब और कैसे रिपोर्ट करें?</span><span class="faq-arrow">▼</span></div>
+    <div class="faq-answer">CEA Regulation 2010 के <strong>नियम 106</strong> के अनुसार:<br><br>
+    • <strong>तुरंत (Immediate):</strong> Plant Safety Officer एवं Shift Engineer को मौखिक सूचना<br>
+    • <strong>24 घंटे के भीतर:</strong> CEA के क्षेत्रीय कार्यालय को <em>लिखित सूचना</em><br>
+    • <strong>7 दिनों के भीतर:</strong> विस्तृत Accident Investigation Report CEA को भेजना<br><br>
+    Report में शामिल करें: दुर्घटना का समय/स्थान/कारण, घायल व्यक्ति का विवरण, प्राथमिक उपचार का विवरण, Root Cause Analysis, Corrective और Preventive Actions। यह Record Plant के Safety Register में भी दर्ज करें।</div>
+  </div>
+
+</div>
+
+</main>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="sb-card">
+    <h3>📑 विषय सूची</h3>
+    <div class="toc-link active" onclick="goTo('intro')">01 परिचय एवं महत्व</div>
+    <div class="toc-link" onclick="goTo('what')">02 पंक्चर्ड इंसुलेटर</div>
+    <div class="toc-link" onclick="goTo('detection')">03 पहचान विधियाँ</div>
+    <div class="toc-link" onclick="goTo('procedure')">04 कार्य प्रक्रिया</div>
+    <div class="toc-link" onclick="goTo('ppe')">05 PPE & उपकरण</div>
+    <div class="toc-link" onclick="goTo('cea')">06 CEA नियम</div>
+    <div class="toc-link" onclick="goTo('quiz')">07 क्विज़ + Certificate</div>
+    <div class="toc-link" onclick="goTo('faq')">08 FAQ</div>
+  </div>
+
+  <div class="sb-card">
+    <h3>⚡ मुख्य तथ्य</h3>
+    <div class="quick-ref-item">
+      <span class="qr-icon">🔴</span>
+      <div class="qr-text"><strong>Zero Disc क्या है?</strong>वह Disc जिस पर Tong Test में 0 kV आए — आंतरिक Short Circuit</div>
+    </div>
+    <div class="quick-ref-item">
+      <span class="qr-icon">📏</span>
+      <div class="qr-text"><strong>220 kV MAD</strong>Live Line से न्यूनतम 3.0 मीटर की दूरी</div>
+    </div>
+    <div class="quick-ref-item">
+      <span class="qr-icon">🌡️</span>
+      <div class="qr-text"><strong>IR Hot Spot Alert</strong>ΔT > 30°C = Emergency Replacement</div>
+    </div>
+    <div class="quick-ref-item">
+      <span class="qr-icon">📋</span>
+      <div class="qr-text"><strong>CEA नियम 91</strong>Hot Line Work — केवल प्रशिक्षित व्यक्ति</div>
+    </div>
+    <div class="quick-ref-item">
+      <span class="qr-icon">⏰</span>
+      <div class="qr-text"><strong>Lightning के बाद</strong>48 घंटे में Inspection अनिवार्य</div>
+    </div>
+  </div>
+
+  <div class="sb-card">
+    <h3>🚨 आपातकालीन क्रम</h3>
+    <div style="font-size:0.8rem;color:var(--muted)">
+      <div style="padding:7px 0;border-bottom:1px solid var(--paper);display:flex;gap:8px"><span>1️⃣</span><span>घबराएँ नहीं — शांत रहें</span></div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--paper);display:flex;gap:8px"><span>2️⃣</span><span>Power बंद करें / Emergency Off</span></div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--paper);display:flex;gap:8px"><span>3️⃣</span><span>सुरक्षित दूरी बनाएँ</span></div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--paper);display:flex;gap:8px"><span>4️⃣</span><span>Emergency Call करें</span></div>
+      <div style="padding:7px 0;border-bottom:1px solid var(--paper);display:flex;gap:8px"><span>5️⃣</span><span>CPR / First Aid दें</span></div>
+      <div style="padding:7px 0;display:flex;gap:8px"><span>6️⃣</span><span>Medical Team का इंतजार</span></div>
+    </div>
+  </div>
+
+  <div class="sb-card" style="background:linear-gradient(135deg,var(--steel),var(--steel-mid));border:none">
+    <h3 style="color:rgba(255,255,255,0.9);border-bottom-color:rgba(255,255,255,0.15)">🔗 मानक संदर्भ</h3>
+    <div style="font-size:0.78rem">
+      <div style="color:rgba(255,255,255,0.7);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.1)">📋 CEA Regulations 2010</div>
+      <div style="color:rgba(255,255,255,0.7);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.1)">⚡ IS 731 / IEC 60305</div>
+      <div style="color:rgba(255,255,255,0.7);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.1)">🌐 IEC 60433: Long Rod</div>
+      <div style="color:rgba(255,255,255,0.7);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.1)">🏭 IEC 61109: Composite</div>
+      <div style="color:rgba(255,255,255,0.7);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.1)">🧤 IEC 60900: Hot Tools</div>
+      <div style="color:rgba(255,255,255,0.7);padding:5px 0">📘 CPRI Hot Line Manual</div>
+    </div>
+  </div>
+
+</aside>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <p>© 2024 | पंक्चर्ड इंसुलेटर डिटेक्शन सुरक्षा मैनुअल | CEA Guidelines Compliant</p>
+  <p class="small">यह सामग्री केवल शैक्षणिक एवं प्रशिक्षण उद्देश्य के लिए है। कार्य करने से पूर्व अपने Electrical Supervisor एवं Safety Officer से परामर्श अवश्य लें।</p>
+  <div>
+    <a href="https://www.youtube.com/@safetygurukul?sub_confirmation=1" target="_blank" rel="noopener" class="powered-link">
+      <span class="yt-icon"></span>
+      Powered by Safety Gurukul
+    </a>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+// ── NAVIGATION ──
+const SECTION_IDS = ['intro','what','detection','procedure','ppe','cea','quiz','faq'];
+
+function goTo(id) {
+  SECTION_IDS.forEach(s => {
+    const el = document.getElementById('sec-' + s);
+    if (el) el.classList.remove('active');
+  });
+  const target = document.getElementById('sec-' + id);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach((btn, i) => {
+    btn.classList.toggle('active', SECTION_IDS[i] === id);
+  });
+  document.querySelectorAll('.toc-link').forEach((lnk, i) => {
+    lnk.classList.toggle('active', SECTION_IDS[i] === id);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// TOC links already have onclick; nav items too.
+
+// ── FAQ ──
+function openFaq(btn) {
+  const ans = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.faq-question.open').forEach(b => {
+    b.classList.remove('open');
+    b.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    btn.classList.add('open');
+    ans.classList.add('open');
+  }
+}
+
+// ── QUIZ DATA ──
+const QUESTIONS = [
+  {
+    q: "पंक्चर्ड इंसुलेटर की सबसे विशिष्ट पहचान क्या है?",
+    opts: ["बाहरी दरारें दिखती हैं", "बाहर से सामान्य दिखता है, परन्तु आंतरिक रूप से विद्युत रोधन नष्ट है", "इंसुलेटर टूट जाता है", "इंसुलेटर का रंग बदल जाता है"],
+    ans: 1,
+    exp: "पंक्चर्ड इंसुलेटर का सबसे खतरनाक पहलू यह है कि वह बाहर से बिल्कुल सामान्य दिखता है परन्तु अंदर से Pin से Cap तक एक विद्युत चालक पथ बन जाता है — इसीलिए केवल Electrical Testing से इसे पकड़ा जा सकता है।"
+  },
+  {
+    q: "Tong Test में किसी Disc पर Zero Voltage Reading का क्या अर्थ है?",
+    opts: ["इंसुलेटर नया है", "Tong Tester खराब है", "Disc Punctured / Zero Disc है — आंतरिक Short Circuit", "कोई Current नहीं है"],
+    ans: 2,
+    exp: "Zero Voltage Reading का अर्थ है कि उस Disc का विद्युत प्रतिरोध शून्य हो गया है — यह Punctured Insulator है। सामान्य Disc पर वोल्टेज स्तर के अनुसार 8–20 kV Reading आनी चाहिए।"
+  },
+  {
+    q: "220 kV Transmission Line की एक String में कितनी Disc होती हैं?",
+    opts: ["5–6 Disc", "8–10 Disc", "13–14 Disc", "25–30 Disc"],
+    ans: 2,
+    exp: "220 kV Line की String में सामान्यतः 13–14 Cap & Pin Disc होती हैं। इसमें 2 Zero Disc तक Planned Replacement और 3 या अधिक होने पर Emergency Replacement आवश्यक है।"
+  },
+  {
+    q: "CEA Regulation 2010 का कौन सा नियम Live Line पर Hot Line Maintenance से संबंधित है?",
+    opts: ["नियम 29", "नियम 44", "नियम 91", "नियम 106"],
+    ans: 2,
+    exp: "CEA Regulation 2010 का नियम 91 Hot Line Maintenance के बारे में है। इसके अनुसार Live Line पर कार्य केवल CPRI/NPTI से प्रशिक्षित Hot Line Maintainers द्वारा ही किया जाना चाहिए।"
+  },
+  {
+    q: "Infrared Thermography में किस तापमान अंतर (ΔT) पर Emergency Replacement आवश्यक है?",
+    opts: ["5°C से अधिक", "15°C से अधिक", "25°C से अधिक", "30°C से अधिक"],
+    ans: 3,
+    exp: "Infrared Thermography में ΔT > 30°C होने पर Emergency Replacement आवश्यक है। 5–15°C पर निगरानी, 15–30°C पर Planned Action और 30°C से अधिक पर तत्काल Shutdown एवं Replacement करनी चाहिए।"
+  },
+  {
+    q: "Cap & Pin (Disc) Insulator का भारतीय मानक क्या है?",
+    opts: ["IS 2544", "IS 731 / IEC 60305", "IS 1445", "IS 5350"],
+    ans: 1,
+    exp: "Cap & Pin (Disc) Insulator का भारतीय मानक IS 731 है जो अंतर्राष्ट्रीय मानक IEC 60305 के समतुल्य है। Post Insulator का IS 2544, Shackle Insulator का IS 1445 और Long Rod Insulator का IS 5350 है।"
+  },
+  {
+    q: "Lightning गिरने के बाद Insulator Inspection कितने समय में करना अनिवार्य है?",
+    opts: ["7 दिनों में", "72 घंटों में", "48 घंटों में", "1 महीने में"],
+    ans: 2,
+    exp: "CEA Maintenance Guidelines एवं CBIP Manual के अनुसार Lightning Strike के 48 घंटे के भीतर प्रभावित Tower का Lightning Patrol अनिवार्य है। Lightning से Insulator Puncture हो सकता है जो अगली बारिश में Flashover कर सकता है।"
+  },
+  {
+    q: "Tong Test में Porcelain Insulator की Emissivity किस मान पर Set करनी चाहिए (Thermal Camera के लिए)?",
+    opts: ["0.5", "0.7", "0.9", "1.0"],
+    ans: 2,
+    exp: "Porcelain का Emissivity मान 0.9 होता है। Thermal Camera की Emissivity Setting को सही रखना आवश्यक है — गलत Setting से Hot Spot का Temperature Measurement अशुद्ध हो सकता है और False Reading से गलत निर्णय हो सकता है।"
+  },
+  {
+    q: "Composite Polymer Insulator की जाँच के लिए सबसे उपयुक्त विधि कौन सी है?",
+    opts: ["Tong Tester", "Megger", "UV Camera + Infrared Thermography", "Visual Inspection केवल"],
+    ans: 2,
+    exp: "Composite Polymer Insulators में Disc नहीं होती इसलिए Tong Test प्रभावी नहीं होता। इनके लिए UV Camera (Corona Detection) + Infrared Thermography सबसे उपयुक्त विधि है। Ultrasonic Detector भी उपयोग किया जाता है।"
+  },
+  {
+    q: "Insulator Testing के रिकॉर्ड कितने वर्षों तक रखना अनिवार्य है?",
+    opts: ["1 वर्ष", "3 वर्ष", "5 वर्ष", "10 वर्ष"],
+    ans: 2,
+    exp: "CEA Regulation 2010 के अनुसार सभी Electrical Test Records कम से कम 5 वर्ष तक सुरक्षित रखना अनिवार्य है। यह Records CEA Inspection के दौरान प्रस्तुत करने होते हैं।"
+  },
+  {
+    q: "विद्युत दुर्घटना होने पर CEA को लिखित सूचना कितने समय में देनी होती है?",
+    opts: ["6 घंटे", "24 घंटे", "48 घंटे", "7 दिन"],
+    ans: 1,
+    exp: "CEA Regulation 2010 के नियम 106 के अनुसार विद्युत दुर्घटना होने पर 24 घंटे के भीतर CEA के क्षेत्रीय कार्यालय को लिखित सूचना देना अनिवार्य है। 7 दिनों में विस्तृत Report भेजनी होती है।"
+  },
+  {
+    q: "Infrared Thermography के लिए सबसे अनुकूल परिस्थिति कौन सी है?",
+    opts: ["तेज धूप में दोपहर के समय", "बादलयुक्त मौसम में लाइन पर 75%+ Load के साथ", "वर्षा के दौरान", "रात को बिना Load के"],
+    ans: 1,
+    exp: "Infrared Thermography के लिए बादलयुक्त मौसम सबसे अनुकूल है क्योंकि सीधी धूप से False Hot Spots आ सकते हैं। साथ ही लाइन पर कम से कम 75% Load होना चाहिए ताकि दोषपूर्ण Disc पर पर्याप्त Heat उत्पन्न हो।"
+  },
+  {
+    q: "Punctured Insulator की पहचान के बाद Field में क्या करना चाहिए?",
+    opts: ["उसे Superglue से बंद करें", "उसे गर्म करें", "Shutdown लेकर नई IS/IEC Approved Disc से Replace करें", "कुछ समय प्रतीक्षा करें"],
+    ans: 2,
+    exp: "Punctured Insulator को Field में Repair नहीं किया जा सकता। एक बार Dielectric Breakdown हो जाने पर वह Permanent होता है। Shutdown लेकर नई IS 731/IEC 60305 Approved Disc से Complete Replacement ही एकमात्र समाधान है।"
+  },
+  {
+    q: "CEA Regulation 2010 का नियम 44 किससे संबंधित है?",
+    opts: ["Lightning Protection", "Earthing", "PPE प्रदान करना नियोक्ता की जिम्मेदारी", "Accident Reporting"],
+    ans: 2,
+    exp: "CEA Regulation 2010 का नियम 44 PPE (Personal Protective Equipment) से संबंधित है। इसके अनुसार IS/IEC मानक के अनुरूप उचित PPE प्रदान करना नियोक्ता की अनिवार्य जिम्मेदारी है।"
+  },
+  {
+    q: "Corona Discharge का पता लगाने के लिए कौन सा उपकरण उपयोग किया जाता है?",
+    opts: ["Megger", "Tong Tester", "Ultrasonic Detector / UV Camera", "Thermal Camera केवल"],
+    ans: 2,
+    exp: "Corona Discharge का पता Ultrasonic Detector और UV (DayCor) Camera से लगाया जाता है। Ultrasonic Detector Corona की 40 kHz Frequency की ध्वनि पकड़ता है जबकि UV Camera Corona की UV Radiation को दृश्यमान बनाता है।"
+  }
+];
+
+let qIndex = 0, score = 0, hasAnswered = false, playerName = '';
+
+function beginQuiz() {
+  playerName = document.getElementById('userName').value.trim();
+  if (!playerName) { alert('कृपया अपना नाम दर्ज करें।'); return; }
+  qIndex = 0; score = 0;
+  document.getElementById('qstate-start').classList.remove('show');
+  document.getElementById('qstate-active').classList.add('show');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  hasAnswered = false;
+  const q = QUESTIONS[qIndex];
+  const pct = (qIndex / QUESTIONS.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('qCounter').textContent = `प्रश्न ${qIndex + 1} / ${QUESTIONS.length}`;
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const html = `
+    <div class="q-card">
+      <div class="q-label">प्रश्न ${qIndex + 1} — CEA Safety Manual</div>
+      <div class="q-text">${q.q}</div>
+      ${q.opts.map((o, i) => `
+        <button class="opt-btn" onclick="handleAnswer(${i})" id="opt${i}">
+          <span class="opt-letter">${['A','B','C','D'][i]}</span>
+          ${o}
+        </button>`).join('')}
+      <div class="q-explain" id="qExplain">💡 ${q.exp}</div>
+    </div>`;
+  document.getElementById('questionArea').innerHTML = html;
+}
+
+function handleAnswer(chosen) {
+  if (hasAnswered) return;
+  hasAnswered = true;
+  const q = QUESTIONS[qIndex];
+  document.querySelectorAll('.opt-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add('correct');
+    else if (i === chosen && chosen !== q.ans) btn.classList.add('wrong');
+  });
+  if (chosen === q.ans) score++;
+  document.getElementById('qExplain').style.display = 'block';
+  const nb = document.getElementById('nextBtn');
+  nb.style.display = 'inline-flex';
+  nb.textContent = qIndex < QUESTIONS.length - 1 ? 'अगला प्रश्न →' : '🏆 परिणाम देखें';
+}
+
+function advanceQ() {
+  qIndex++;
+  if (qIndex < QUESTIONS.length) renderQuestion();
+  else showResults();
+}
+
+function showResults() {
+  document.getElementById('qstate-active').classList.remove('show');
+  document.getElementById('qstate-done').classList.add('show');
+  document.getElementById('progressBar').style.width = '100%';
+
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+  const passed = pct >= 60;
+
+  const levels = [
+    { min: 90, emoji: '🏆', msg: 'उत्कृष्ट! आप सुरक्षा विशेषज्ञ हैं!', color: '#237804' },
+    { min: 75, emoji: '🌟', msg: 'बहुत अच्छा! सराहनीय ज्ञान।', color: '#1d3557' },
+    { min: 60, emoji: '✅', msg: 'अच्छा प्रदर्शन! और अभ्यास करें।', color: '#0077b6' },
+    { min: 0,  emoji: '📚', msg: 'पुनः अध्ययन करें और दोबारा प्रयास करें।', color: '#d4380d' },
+  ];
+  const level = levels.find(l => pct >= l.min);
+
+  document.getElementById('scoreDisplay').innerHTML = `
+    <div class="score-emoji">${level.emoji}</div>
+    <div class="score-pct">${pct}%</div>
+    <div class="score-msg" style="color:${level.color}">${level.msg}</div>
+    <div class="score-sub">${QUESTIONS.length} में से <strong>${score}</strong> सही उत्तर</div>
+    ${passed
+      ? `<p style="margin-top:16px;color:#237804;font-weight:700;font-size:1rem">🎉 बधाई हो! आप प्रमाण पत्र के योग्य हैं।</p>`
+      : `<p style="margin-top:14px;color:#d4380d;font-size:0.9rem">उत्तीर्ण अंक 60% — कृपया मैनुअल पुनः पढ़ें।</p>`}
+    <div style="margin-top:18px">
+      ${!passed ? '<button class="btn btn-signal" onclick="doRetry()">🔄 दोबारा प्रयास करें</button>' : ''}
+    </div>`;
+
+  if (passed) {
+    const cw = document.getElementById('certWrapper');
+    cw.classList.add('visible');
+    document.getElementById('certNameDisp').textContent = playerName;
+    document.getElementById('certScoreNum').textContent = pct + '%';
+    const now = new Date();
+    document.getElementById('certDateRow').textContent =
+      `दिनांक: ${now.toLocaleDateString('hi-IN', { day:'numeric', month:'long', year:'numeric' })}  |  Safety Gurukul  |  CEA Safety Manual 2024`;
+  }
+}
+
+function doRetry() {
+  qIndex = 0; score = 0;
+  document.getElementById('qstate-done').classList.remove('show');
+  document.getElementById('qstate-start').classList.add('show');
+  document.getElementById('userName').value = '';
+  document.getElementById('certWrapper').classList.remove('visible');
+}
+
+function doPrint() {
+  const certHTML = document.querySelector('.certificate').outerHTML;
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Certificate — ${playerName}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Noto Sans Devanagari','JetBrains Mono',sans-serif;background:#fff;margin:30px;display:flex;justify-content:center}
+    .certificate{background:#fff;border-radius:18px;padding:0;position:relative;overflow:hidden;max-width:680px;width:100%}
+    .cert-bg-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(29,53,87,.02) 40px,rgba(29,53,87,.02) 41px)}
+    .cert-border{border:4px solid #1d3557;border-radius:16px;margin:12px;padding:40px 44px;position:relative}
+    .cert-corner{position:absolute;width:32px;height:32px;border-color:#d4a017;border-style:solid}
+    .cert-corner-tl{top:-2px;left:-2px;border-width:3px 0 0 3px}.cert-corner-tr{top:-2px;right:-2px;border-width:3px 3px 0 0}
+    .cert-corner-bl{bottom:-2px;left:-2px;border-width:0 0 3px 3px}.cert-corner-br{bottom:-2px;right:-2px;border-width:0 3px 3px 0}
+    .cert-header-band{background:linear-gradient(135deg,#1d3557,#2d5282);margin:-40px -44px 32px;padding:28px 44px;text-align:center;color:#fff}
+    .cert-logo-row{font-size:2.8rem;margin-bottom:6px}
+    .cert-org-name{font-size:.78rem;color:rgba(255,255,255,.7);letter-spacing:1px}
+    .cert-main-title{font-size:1.6rem;font-weight:800;margin-top:8px}
+    .cert-sub-title{font-size:.85rem;color:rgba(255,255,255,.7)}
+    .cert-gold-line{height:3px;background:linear-gradient(90deg,transparent,#d4a017,transparent);margin:20px 0}
+    .cert-present-text{text-align:center;font-size:.88rem;color:#5c6b7a;margin-bottom:8px}
+    .cert-name-wrap{text-align:center}
+    .cert-name-display{font-size:2.2rem;font-weight:800;color:#1d3557;border-bottom:3px solid #d4a017;padding-bottom:10px;margin:0 auto 16px;display:inline-block}
+    .cert-description{text-align:center;font-size:.88rem;color:#5c6b7a;line-height:1.7;margin:16px 0}
+    .cert-score-ring{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#1d3557,#2d5282);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto;color:#fff}
+    .csr-num{font-size:1.7rem;font-weight:900}.csr-label{font-size:.6rem;opacity:.8;letter-spacing:1px}
+    .cert-date-row{text-align:center;font-size:.78rem;color:#5c6b7a;margin-top:20px}
+    .cert-seal{position:absolute;bottom:50px;right:50px;font-size:4rem;opacity:.08;transform:rotate(-20deg)}
+  </style></head>
+  <body>${certHTML}
+  <p style="text-align:center;color:#999;font-size:.75rem;margin-top:20px;font-family:'JetBrains Mono',monospace">Powered by Safety Gurukul | CEA Safety Manual | safetygurukul</p>
+  </body></html>`);
+  win.document.close();
+  setTimeout(() => win.print(), 800);
+}
+</script>
+</body>
+</html>
